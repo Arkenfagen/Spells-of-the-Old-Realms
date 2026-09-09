@@ -1271,6 +1271,18 @@
     <string id="sotor_mcm_armor_recharge_hint" text="改变护甲重量对魔法之风回复速度的减缓程度。" />
     <string id="sotor_mcm_armor_recharge_pct" text="护甲对风力回复的影响" />
     <string id="sotor_mcm_armor_recharge_pct_hint" text="-100%可移除护甲带来的减益，0%保持默认，200%则使护甲减益增至三倍。" />
+    <string id="sotor_mcm_clean" text="清理未使用的魔法物品" />
+    <string id="sotor_mcm_clean_btn" text="清理" />
+    <string id="sotor_mcm_clean_hint" text="移除未被存放、携带或出售的附魔物品。玩家附魔的物品永不删除。" />
+    <string id="sotor_mcm_clean_title" text="魔法物品" />
+    <string id="sotor_mcm_clean_failed" text="无法清理魔法物品。详见 SOTOR 日志。" />
+    <string id="sotor_mcm_clean_none" text="无需清理。全部 {LIVE} 件魔法物品均有归属。" />
+    <string id="sotor_mcm_clean_confirm" text="有 {COUNT} 件魔法物品无人持有，可以移除。你亲手附魔的物品始终保留。外出办事之人携带的装备算作已持有，因此是安全的。要移除它们吗？" />
+    <string id="sotor_mcm_clean_yes" text="移除" />
+    <string id="sotor_mcm_clean_no" text="取消" />
+    <string id="sotor_mcm_clean_done" text="已移除 {COUNT} 件未使用的魔法物品。仍有 {LIVE} 件在记录中。" />
+    <string id="sotor_mcm_spellcraft_xp_rate" text="魔法经验倍率" />
+    <string id="sotor_mcm_spellcraft_xp_rate_hint" text="调整施法获得的全部魔法经验，以默认速率的百分比表示。" />
     <string id="sotor_mcm_battle_regen" text="战斗中风力回复" />
     <string id="sotor_mcm_battle_regen_hint" text="在战斗或城镇场景中为你、盟友与敌人回复魔法之风。回复速度取决于衍生属性。仅在启用了如Time Pass这类实时计时模组时才会生效。" />
     <string id="sotor_mcm_burning_deck" text="燃烧甲板伤害船员" />
@@ -1296,6 +1308,7 @@
     <string id="sotor_mcm_gore_shatter" text="骷髅碎裂几率" />
     <string id="sotor_mcm_gore_shatter_hint" text="调整法术击杀使骷髅打散成碎骨的频率。130%为默认几率，0%则关闭此效果。" />
     <string id="sotor_mcm_grp_armor" text="护甲对风力回复的影响" />
+    <string id="sotor_mcm_grp_xp" text="魔法经验" />
     <string id="sotor_mcm_grp_eff" text="法术效力" />
     <string id="sotor_mcm_grp_enchanting" text="附魔" />
     <string id="sotor_mcm_grp_features" text="功能" />

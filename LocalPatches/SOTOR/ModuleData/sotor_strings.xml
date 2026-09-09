@@ -390,6 +390,14 @@
   <string id="sotor_mcm_defaults_done" text="{=sotor_mcm_defaults_done}Rival Wizards settings restored to their defaults. The boxes on screen may still show the old numbers, but the defaults are what will be saved. Press Done to apply them and rebuild your world. Pressing Cancel discards this." />
   <string id="sotor_mcm_defaults_failed" text="{=sotor_mcm_defaults_failed}Could not restore the defaults. See the SOTOR log for details." />
 
+  <string id="sotor_mcm_clean_title" text="{=sotor_mcm_clean_title}Magic Items" />
+  <string id="sotor_mcm_clean_failed" text="{=sotor_mcm_clean_failed}Could not clean up the magic items. See the SOTOR log for details." />
+  <string id="sotor_mcm_clean_none" text="{=sotor_mcm_clean_none}Nothing to clean up. All {LIVE} magic items are accounted for." />
+  <string id="sotor_mcm_clean_confirm" text="{=sotor_mcm_clean_confirm}{COUNT} magic items are not held by anyone and can be removed. Anything you enchanted yourself is always kept. Gear carried by someone away on an errand counts as held, so it is safe. Remove them?" />
+  <string id="sotor_mcm_clean_yes" text="{=sotor_mcm_clean_yes}Remove" />
+  <string id="sotor_mcm_clean_no" text="{=sotor_mcm_clean_no}Cancel" />
+  <string id="sotor_mcm_clean_done" text="{=sotor_mcm_clean_done}Removed {COUNT} unused magic items. {LIVE} are still tracked." />
+
   <string id="sotor_mc_lost_men" text="{=sotor_mc_lost_men}{COUNT} of your men march with {PARTY} now, their minds no longer their own." />
 
   <string id="sotor_hm_interrogate" text="{=sotor_hm_interrogate}They say someone in these lands practices forbidden magic. What do you know of it?" />

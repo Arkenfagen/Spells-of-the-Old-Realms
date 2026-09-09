@@ -83,6 +83,8 @@ namespace SOTOR.Items
             CopyProp(item, other, "IsFood");
             CopyProp(item, other, "ScaleFactor");
             CopyProp(item, other, "WeaponDesign");
+
+            CopyProp(item, other, "NotMerchandise");
             item.Type = other.Type;
         }
 

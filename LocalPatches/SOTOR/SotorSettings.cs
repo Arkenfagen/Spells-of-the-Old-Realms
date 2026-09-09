@@ -30,6 +30,8 @@ namespace SOTOR
         public static bool EnableArmorWomRechargeTweak = false;
         public static float ArmorWomRechargeEffectPercent = 0f;
 
+        public static int SpellcraftXpRatePercent = 100;
+
         public static float ArmorWomRechargeEffectMultiplier =>
             EnableArmorWomRechargeTweak ? 1f + ArmorWomRechargeEffectPercent / 100f : 1f;
 

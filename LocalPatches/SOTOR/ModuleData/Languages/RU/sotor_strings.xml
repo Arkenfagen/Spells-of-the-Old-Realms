@@ -739,6 +739,18 @@
     <string id="sotor_mcm_armor_recharge_hint" text="Меняет то, насколько вес брони замедляет восполнение Ветров магии." />
     <string id="sotor_mcm_armor_recharge_pct" text="Влияние брони на восполнение Ветров" />
     <string id="sotor_mcm_armor_recharge_pct_hint" text="-100% полностью убирает штраф от брони. 0% оставляет по умолчанию. 200% утраивает штраф от брони." />
+    <string id="sotor_mcm_clean" text="Очистить неиспользуемые магические предметы" />
+    <string id="sotor_mcm_clean_btn" text="Очистить" />
+    <string id="sotor_mcm_clean_hint" text="Удаляет зачарованные предметы, которые не хранятся, не носятся и не продаются. Предметы, зачарованные игроком, никогда не удаляются." />
+    <string id="sotor_mcm_clean_title" text="Магические предметы" />
+    <string id="sotor_mcm_clean_failed" text="Не удалось очистить магические предметы. Подробности в журнале SOTOR." />
+    <string id="sotor_mcm_clean_none" text="Очищать нечего. Все {LIVE} магических предметов на учёте." />
+    <string id="sotor_mcm_clean_confirm" text="{COUNT} магических предметов никем не удерживаются и могут быть удалены. Всё, что вы зачаровали сами, всегда сохраняется. Снаряжение того, кто отправлен на поручение, считается удерживаемым, поэтому оно в безопасности. Удалить их?" />
+    <string id="sotor_mcm_clean_yes" text="Удалить" />
+    <string id="sotor_mcm_clean_no" text="Отмена" />
+    <string id="sotor_mcm_clean_done" text="Удалено {COUNT} неиспользуемых магических предметов. Ещё {LIVE} на учёте." />
+    <string id="sotor_mcm_spellcraft_xp_rate" text="Скорость опыта Магии" />
+    <string id="sotor_mcm_spellcraft_xp_rate_hint" text="Масштабирует весь опыт Магии от заклинаний, в процентах от базовой скорости." />
     <string id="sotor_mcm_battle_regen" text="Ветра восполняются в бою" />
     <string id="sotor_mcm_battle_regen_hint" text="Восполняет Ветра магии вам, союзникам и врагам, пока вы находитесь в бою или в городской сцене. Скорость восполнения зависит от производных характеристик. Работает только при включённом моде реального времени вроде Time Pass." />
     <string id="sotor_mcm_burning_deck" text="Горящие палубы ранят экипаж" />
@@ -768,6 +780,7 @@
     <string id="sotor_mcm_gore_shatter" text="Шанс рассыпания скелета" />
     <string id="sotor_mcm_gore_shatter_hint" text="Задаёт, как часто убийство заклинанием рассыпает скелет на кости. 130% это значение по умолчанию, 0% отключает эффект." />
     <string id="sotor_mcm_grp_armor" text="Влияние брони на восполнение Ветров" />
+    <string id="sotor_mcm_grp_xp" text="Опыт Магии" />
     <string id="sotor_mcm_grp_eff" text="Эффективность заклинаний" />
     <string id="sotor_mcm_grp_enchanting" text="Зачарование" />
     <string id="sotor_mcm_grp_features" text="Возможности" />

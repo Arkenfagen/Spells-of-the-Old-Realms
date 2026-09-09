@@ -33,24 +33,24 @@
   <PropertyGroup Condition="'$(GameVersion)'=='1315'">
 
     <OutputPath>bin\Win64_Shipping_Client_bl13\</OutputPath>
-    <GameBin>$(Bannerlord1315Dir)\bin\Win64_Shipping_Client</GameBin>
-    <NativeBin>$(Bannerlord1315Dir)\Modules\Native\bin\Win64_Shipping_Client</NativeBin>
-    <SandBoxBin>$(Bannerlord1315Dir)\Modules\SandBox\bin\Win64_Shipping_Client</SandBoxBin>
-    <HarmonyBin>$(Bannerlord1315Dir)\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client</HarmonyBin>
-    <UiExtenderBin>$(Bannerlord1315Dir)\Modules\Bannerlord.UIExtenderEx\bin\Win64_Shipping_Client</UiExtenderBin>
-    <McmBin>$(Bannerlord1315Dir)\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client</McmBin>
-    <NavalBin>$(Bannerlord1315Dir)\Modules\NavalDLC\bin\Win64_Shipping_Client</NavalBin>
+    <GameBin>$(Bannerlord1315Dir)\GameBin</GameBin>
+    <NativeBin>$(Bannerlord1315Dir)\NativeBin</NativeBin>
+    <SandBoxBin>$(Bannerlord1315Dir)\SandBoxBin</SandBoxBin>
+    <HarmonyBin>$(Bannerlord1315Dir)\HarmonyBin</HarmonyBin>
+    <UiExtenderBin>$(Bannerlord1315Dir)\UiExtenderBin</UiExtenderBin>
+    <McmBin>$(Bannerlord1315Dir)\McmBin</McmBin>
+    <NavalBin>$(Bannerlord1315Dir)\NavalBin</NavalBin>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(GameVersion)'=='145'">
     <OutputPath>bin\Win64_Shipping_Client_145\</OutputPath>
-    <GameBin>$(Bannerlord145Dir)\bin\Win64_Shipping_Client</GameBin>
-    <NativeBin>$(Bannerlord145Dir)\Modules\Native\bin\Win64_Shipping_Client</NativeBin>
-    <SandBoxBin>$(Bannerlord145Dir)\Modules\SandBox\bin\Win64_Shipping_Client</SandBoxBin>
-    <HarmonyBin>$(Bannerlord145Dir)\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client</HarmonyBin>
-    <UiExtenderBin>$(Bannerlord145Dir)\Modules\Bannerlord.UIExtenderEx\bin\Win64_Shipping_Client</UiExtenderBin>
-    <McmBin>$(Bannerlord145Dir)\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client</McmBin>
-    <NavalBin>$(Bannerlord145Dir)\Modules\NavalDLC\bin\Win64_Shipping_Client</NavalBin>
+    <GameBin>$(Bannerlord145Dir)\GameBin</GameBin>
+    <NativeBin>$(Bannerlord145Dir)\NativeBin</NativeBin>
+    <SandBoxBin>$(Bannerlord145Dir)\SandBoxBin</SandBoxBin>
+    <HarmonyBin>$(Bannerlord145Dir)\HarmonyBin</HarmonyBin>
+    <UiExtenderBin>$(Bannerlord145Dir)\UiExtenderBin</UiExtenderBin>
+    <McmBin>$(Bannerlord145Dir)\McmBin</McmBin>
+    <NavalBin>$(Bannerlord145Dir)\NavalBin</NavalBin>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(EditorBuild)'=='true'">

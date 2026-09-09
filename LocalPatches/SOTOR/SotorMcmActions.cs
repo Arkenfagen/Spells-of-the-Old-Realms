@@ -64,6 +64,71 @@ namespace SOTOR
             }
         }
 
+        public static void CleanMagicItems()
+        {
+            try
+            {
+
+                var behavior = Campaign.Current != null ? CampaignBehaviors.SotorEnchantingBehavior.Instance : null;
+                if (behavior == null)
+                {
+                    ShowDialog(SotorText.Rendered("sotor_mcm_no_campaign",
+                        "No campaign is loaded. Start or load a game first."), CleanTitle);
+                    return;
+                }
+
+                var preview = behavior.SweepUnownedClones(dryRun: true);
+                if (preview.Removed <= 0)
+                {
+                    var none = SotorText.GetObject("sotor_mcm_clean_none");
+                    none.SetTextVariable("LIVE", preview.Live);
+                    none.SetTextVariable("KEPT", preview.KeptCrafted);
+                    ShowDialog(none.ToString(), CleanTitle);
+                    return;
+                }
+
+                var ask = SotorText.GetObject("sotor_mcm_clean_confirm");
+                ask.SetTextVariable("COUNT", preview.Removed);
+                ask.SetTextVariable("KEPT", preview.KeptCrafted);
+                ask.SetTextVariable("LIVE", preview.Live);
+
+                InformationManager.ShowInquiry(new InquiryData(
+                    CleanTitle, ask.ToString(),
+                    isAffirmativeOptionShown: true, isNegativeOptionShown: true,
+                    affirmativeText: SotorText.Rendered("sotor_mcm_clean_yes"),
+                    negativeText: SotorText.Rendered("sotor_mcm_clean_no"),
+                    affirmativeAction: () => ApplyClean(behavior),
+                    negativeAction: null));
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Error($"MCM: Clean magic items failed: {ex.GetType().Name}: {ex.Message}");
+                ShowDialog(SotorText.Rendered("sotor_mcm_clean_failed",
+                    "Could not clean up the magic items. See the SOTOR log for details."), CleanTitle);
+            }
+        }
+
+        private static void ApplyClean(CampaignBehaviors.SotorEnchantingBehavior behavior)
+        {
+            try
+            {
+                var done = behavior.SweepUnownedClones(dryRun: false);
+                var msg = SotorText.GetObject("sotor_mcm_clean_done");
+                msg.SetTextVariable("COUNT", done.Removed);
+                msg.SetTextVariable("KEPT", done.KeptCrafted);
+                msg.SetTextVariable("LIVE", done.Live);
+                ShowDialog(msg.ToString(), CleanTitle);
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Error($"MCM: Clean magic items apply failed: {ex.GetType().Name}: {ex.Message}");
+                ShowDialog(SotorText.Rendered("sotor_mcm_clean_failed",
+                    "Could not clean up the magic items. See the SOTOR log for details."), CleanTitle);
+            }
+        }
+
+        private static string CleanTitle => SotorText.Rendered("sotor_mcm_clean_title", "Magic Items");
+
         private static void ShowDialog(string body, string title = null)
         {
             InformationManager.ShowInquiry(new InquiryData(

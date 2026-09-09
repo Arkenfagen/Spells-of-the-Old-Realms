@@ -37,6 +37,24 @@ namespace SOTOR.Items
             return pct != 0f ? Math.Max(0.1f, 1f + pct / 100f) : 1f;
         }
 
+        public static string DescribeWindsMaxSources(Hero hero)
+        {
+            var equipment = hero?.BattleEquipment;
+            if (equipment == null) return "no equipment";
+            var parts = new System.Collections.Generic.List<string>();
+            for (var i = EquipmentIndex.WeaponItemBeginSlot; i < EquipmentIndex.NumEquipmentSetSlots; i++)
+            {
+                var item = equipment[i].Item;
+                if (item == null || !SotorExtendedItemManager.HasTraits(item)) continue;
+                foreach (var t in SotorExtendedItemManager.GetTraitsOfItem(item))
+                {
+                    if (t.StatsTuple == null || t.StatsTuple.StatType != SotorItemTraitStatType.WindsOfMagicMax) continue;
+                    parts.Add($"{(int)i}:{item.Name}[{t.ItemTraitStringId}]+{t.StatsTuple.Value}");
+                }
+            }
+            return parts.Count == 0 ? "none" : string.Join(", ", parts);
+        }
+
         public static string DescribeSpellRadiusSources(Hero hero)
         {
             var equipment = hero?.BattleEquipment;

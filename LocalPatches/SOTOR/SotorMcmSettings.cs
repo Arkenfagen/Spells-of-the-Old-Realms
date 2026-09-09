@@ -21,6 +21,7 @@ namespace SOTOR
         private const string GrpEff = "{=sotor_mcm_grp_tweaks}Magic Tweaks/{=sotor_mcm_grp_eff}Spell Effectiveness";
         private const string GrpWindsKill = "{=sotor_mcm_grp_tweaks}Magic Tweaks/{=sotor_mcm_grp_winds_kill}Winds on Magic Kill";
         private const string GrpArmor = "{=sotor_mcm_grp_tweaks}Magic Tweaks/{=sotor_mcm_grp_armor}Armor Effect on Winds Recharge";
+        private const string GrpXp = "{=sotor_mcm_grp_tweaks}Magic Tweaks/{=sotor_mcm_grp_xp}Spellcraft Experience";
 
         private const string GroupGore = "{=sotor_mcm_grp_gore}Spell Gore";
 
@@ -177,6 +178,13 @@ namespace SOTOR
         public float ArmorWomRechargeEffectPercent { get; set; } = 0f;
 
         [SettingPropertyInteger(
+            "{=sotor_mcm_spellcraft_xp_rate}Spellcraft experience rate",
+            25, 1000, "0'%'", Order = 0, RequireRestart = false,
+            HintText = "{=sotor_mcm_spellcraft_xp_rate_hint}Scales all Spellcraft experience from casting as a percent of the default rate.")]
+        [SettingPropertyGroup(GrpXp)]
+        public int SpellcraftXpRatePercent { get; set; } = 100;
+
+        [SettingPropertyInteger(
             "{=sotor_mcm_deaths_at_once}Spell deaths resolved at once",
             2, 24, "0", Order = 0, RequireRestart = false,
             HintText = "{=sotor_mcm_deaths_at_once_hint}Lag and crash protection. Lower it if huge spells stutter or freeze. Higher resolves big spells faster, but is the riskiest setting here.")]
@@ -280,6 +288,13 @@ namespace SOTOR
             HintText = "{=sotor_mcm_reagent_rate_hint}How many enchanting reagents defeated enemies drop, as a percent of the default rate.")]
         [SettingPropertyGroup(GroupEnchanting, GroupOrder = 4)]
         public int ReagentDropRatePercent { get; set; } = 100;
+
+        [SettingPropertyButton(
+            "{=sotor_mcm_clean}Clean up unused magic items", Content = "{=sotor_mcm_clean_btn}Clean up",
+            Order = 5, RequireRestart = false,
+            HintText = "{=sotor_mcm_clean_hint}Removes enchanted items that are not stored, carried, or sold. Items enchanted by the player are never deleted.")]
+        [SettingPropertyGroup(GroupEnchanting, GroupOrder = 4)]
+        public Action EnchantCleanup { get; set; } = () => SotorMcmActions.CleanMagicItems();
 
         [SettingPropertyBool(
             "{=sotor_mcm_rival_casters}Enable Rival Wizards",
@@ -732,6 +747,7 @@ namespace SOTOR
             SotorSettings.WindsOnMagicKillAmount = WindsOnMagicKillAmount;
             SotorSettings.EnableArmorWomRechargeTweak = EnableArmorWomRechargeTweak;
             SotorSettings.ArmorWomRechargeEffectPercent = ArmorWomRechargeEffectPercent;
+            SotorSettings.SpellcraftXpRatePercent = SpellcraftXpRatePercent;
 
             SotorSettings.EnableSpellGore = EnableSpellGore;
             SotorSettings.SpellGoreGibScale = SpellGoreGibPercent / 100f;
