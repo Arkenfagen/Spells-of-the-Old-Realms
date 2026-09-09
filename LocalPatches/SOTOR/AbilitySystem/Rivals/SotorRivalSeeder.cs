@@ -325,10 +325,11 @@ namespace SOTOR.AbilitySystem.Rivals
                 var skill = SotorSkills.Spellcraft;
                 if (skill == null || hero.HeroDeveloper == null) return;
 
+                float roll = HeroRoll(hero, SotorTraditions.SaltSpellcraft);
                 int target = memberOnly
-                    ? SotorTraditions.SpellcraftMax
 
-                    : SotorTraditions.SpellcraftForLevel(casterLevel, HeroRoll(hero, SotorTraditions.SaltSpellcraft));
+                    ? SotorTraditions.SpellcraftForHiddenMaster(roll)
+                    : SotorTraditions.SpellcraftForLevel(casterLevel, roll);
 
                 if (hero.GetSkillValue(skill) < target)
                 {

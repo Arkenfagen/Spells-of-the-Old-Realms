@@ -113,6 +113,12 @@ namespace SOTOR.AbilitySystem
         [XmlAttribute]
         public float Radius { get; set; } = 1f;
 
+        public const float SelfOnlyRadius = 1f;
+
+        [XmlIgnore]
+        public bool BuffsOnlyTheCaster =>
+            AbilityTargetType == AbilityTargetType.Self && Radius <= SelfOnlyRadius;
+
         [XmlAttribute]
         public float TickInterval { get; set; } = 0.1f;
 

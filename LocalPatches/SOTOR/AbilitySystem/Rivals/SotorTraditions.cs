@@ -244,7 +244,16 @@ namespace SOTOR.AbilitySystem.Rivals
         private static readonly int[] SpellcraftByLevel = { 0, 30, 60, 110, 160, 230, 300 };
         public const int SpellcraftJitter = 40;
         public const int SpellcraftMin = 10;
-        public const int SpellcraftMax = 300;
+
+        public const int SpellcraftMax = 330;
+
+        public const int ArchmageSpellcraftFloor = 300;
+
+        public static int SpellcraftForHiddenMaster(float roll01)
+        {
+            int value = SpellcraftForLevel(MaxCasterLevel, roll01);
+            return value < ArchmageSpellcraftFloor ? ArchmageSpellcraftFloor : value;
+        }
 
         public static int SpellcraftForLevel(int level, float roll01)
         {

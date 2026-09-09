@@ -52,6 +52,8 @@ namespace SOTOR.AbilitySystem.AI
                 return;
             }
 
+            SotorAimDiagnostics.LogCombatPosture(Agent, CurrentCastingBehavior);
+
             CurrentCastingBehavior?.TacticalBehavior?.Execute();
             CurrentCastingBehavior?.Execute();
         }

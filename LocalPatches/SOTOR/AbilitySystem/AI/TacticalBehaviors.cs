@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TaleWorlds.Core;
 using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
@@ -168,11 +169,35 @@ namespace SOTOR.AbilitySystem.AI
 
         public override void ApplyBehaviorParams()
         {
+            if (HasUsableRangedWeapon())
+            {
+                return;
+            }
+
             var orderType = GetMovementOrderType();
             if (!orderType.HasValue || (orderType.Value != OrderType.FollowMe && orderType.Value != OrderType.FollowEntity))
             {
                 AIComponent.SetBehaviorValueSet((HumanAIComponent.BehaviorValueSet)5);
             }
+        }
+
+        public bool HasUsableRangedWeapon()
+        {
+            return AgentHasUsableRangedWeapon(Agent);
+        }
+
+        public static bool AgentHasUsableRangedWeapon(Agent agent)
+        {
+            if (agent == null) return false;
+            bool ranged = false, ammo = false;
+            for (var i = EquipmentIndex.WeaponItemBeginSlot; i < EquipmentIndex.NumAllWeaponSlots; i++)
+            {
+                var w = agent.Equipment[i];
+                if (w.IsEmpty) continue;
+                if (w.CurrentUsageItem?.IsRangedWeapon ?? false) ranged = true;
+                if (w.IsAnyConsumable() && w.Amount > 0) ammo = true;
+            }
+            return ranged && ammo;
         }
 
         public override void SetCurrentTarget(Target target)

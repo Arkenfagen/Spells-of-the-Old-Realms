@@ -50,12 +50,18 @@ namespace SOTOR.AbilitySystem.Rivals
                 case AbilityEffectType.Heal:
                     return Objective.HealedHitPoints;
                 case AbilityEffectType.Augment:
-                    return Objective.AlliesBuffed;
+
+                    return BuffsOnlyTheCaster(template) ? Objective.Casts : Objective.AlliesBuffed;
                 case AbilityEffectType.Hex:
                     return Objective.EnemiesAfflicted;
                 default:
                     return Objective.Casts;
             }
+        }
+
+        private static bool BuffsOnlyTheCaster(AbilityTemplate template)
+        {
+            return template != null && template.BuffsOnlyTheCaster;
         }
 
         public static int TargetFor(AbilityTemplate template)

@@ -482,9 +482,14 @@ namespace SOTOR.AbilitySystem
 
         private Agent ResolveExplicitTarget(Agent casterAgent, SotorTarget preferredTarget)
         {
-            if (Template.AbilityTargetType == AbilityTargetType.Self)
+
+            if (Template.BuffsOnlyTheCaster)
             {
                 return casterAgent;
+            }
+            if (Template.AbilityTargetType == AbilityTargetType.Self)
+            {
+                return null;
             }
             if (Template.AbilityTargetType == AbilityTargetType.SingleAlly
                 || Template.AbilityTargetType == AbilityTargetType.SingleEnemy)

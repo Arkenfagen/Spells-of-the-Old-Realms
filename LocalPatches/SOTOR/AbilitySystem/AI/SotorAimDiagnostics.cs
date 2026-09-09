@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SOTOR.Extensions;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
@@ -59,6 +60,76 @@ namespace SOTOR.AbilitySystem.AI
             keys[index] = key;
             times[index] = now;
             return true;
+        }
+
+        private static readonly Dictionary<int, string> _lastPosture = new Dictionary<int, string>();
+        private static readonly Dictionary<int, float> _lastPostureTime = new Dictionary<int, float>();
+
+        public static void LogCombatPosture(Agent agent, AbstractAgentCastingBehavior current)
+        {
+            try
+            {
+                if (agent == null || !agent.IsActive()) return;
+
+                var wieldedIndex = agent.GetPrimaryWieldedItemIndex();
+                string wielded = "(none)";
+                bool wieldedIsRanged = false;
+                if (wieldedIndex != EquipmentIndex.None)
+                {
+                    var w = agent.Equipment[wieldedIndex];
+                    if (!w.IsEmpty)
+                    {
+                        wieldedIsRanged = w.CurrentUsageItem?.IsRangedWeapon ?? false;
+                        wielded = $"{(int)wieldedIndex}:{w.Item?.Name}{(wieldedIsRanged ? " (ranged)" : "")}";
+                    }
+                }
+
+                var slots = new List<string>();
+                bool hasRanged = false, hasAmmo = false;
+                for (var i = EquipmentIndex.WeaponItemBeginSlot; i < EquipmentIndex.NumAllWeaponSlots; i++)
+                {
+                    var w = agent.Equipment[i];
+                    if (w.IsEmpty) continue;
+                    bool ranged = w.CurrentUsageItem?.IsRangedWeapon ?? false;
+                    bool consumable = w.IsAnyConsumable();
+                    if (ranged) hasRanged = true;
+                    if (consumable && w.Amount > 0) hasAmmo = true;
+                    slots.Add($"{(int)i}:{w.Item?.Name}{(ranged ? "(ranged)" : "")}{(consumable ? $" x{w.Amount}" : "")}");
+                }
+
+                string move = "(no formation)", fire = "-";
+                bool overrideFires;
+                var formation = agent.Formation;
+                if (formation != null)
+                {
+                    ref readonly MovementOrder order = ref formation.GetReadonlyMovementOrderReference();
+                    move = order.OrderType.ToString();
+                    fire = formation.FiringOrder.OrderType.ToString();
+                    overrideFires = order.OrderType != OrderType.FollowMe && order.OrderType != OrderType.FollowEntity;
+                }
+                else
+                {
+                    overrideFires = true;
+                }
+
+                if (KeepSafeAgentTacticalBehavior.AgentHasUsableRangedWeapon(agent))
+                {
+                    overrideFires = false;
+                }
+
+                string key = $"{wielded}|{move}|{fire}|{overrideFires}|{agent.HasMount}";
+                if (!ShouldLog(_lastPosture, _lastPostureTime, agent.Index, key, 5f)) return;
+
+                SotorLog.Debug(
+                    $"WizardPosture {agent.Name}: wielding {wielded}; mounted={agent.HasMount}; "
+                    + $"hasRangedWeapon={hasRanged} hasAmmo={hasAmmo}; order={move} firing={fire}; "
+                    + $"DefaultDetached override {(overrideFires ? "APPLIED" : "skipped")}; "
+                    + $"casting={current?.AbilityTemplate?.StringID ?? "(none)"}; slots=[{string.Join(", ", slots)}].");
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Warn($"LogCombatPosture failed harmlessly: {ex.GetType().Name}: {ex.Message}");
+            }
         }
 
         public static void LogTargetPick(Agent caster, AbilityTemplate template, string branch,

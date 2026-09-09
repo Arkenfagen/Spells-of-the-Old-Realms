@@ -54,6 +54,8 @@ namespace SOTOR.AbilitySystem
 
         private static bool _missionPatchesApplied;
 
+        private float _battleStartMaxWinds;
+
         public override void OnRemoveBehavior()
         {
 
@@ -68,8 +70,43 @@ namespace SOTOR.AbilitySystem
                 SotorLog.Info($"BattleWindsRegen: mission over, campaign time advanced {elapsed:0.00}h; {what}.");
             }
 
+            BleedOverMaxWinds(_battleStartMaxWinds);
             RemoveMissionOnlyPatches();
             base.OnRemoveBehavior();
+        }
+
+        private static void BleedOverMaxWinds(float startMax)
+        {
+            try
+            {
+                if (Campaign.Current == null)
+                {
+                    return;
+                }
+                var hero = Hero.MainHero;
+                if (hero == null)
+                {
+                    return;
+                }
+
+                float nowMax = hero.GetMaxWindsOfMagic();
+                if (startMax > 0f && nowMax < startMax - 0.01f)
+                {
+                    SotorLog.Warn($"Max Winds FELL during the mission: {startMax:0.##} -> {nowMax:0.##}. "
+                                  + "Spellcraft cannot fall, so the equipment term moved; the bleed is using the "
+                                  + $"start value. Pieces granting max Winds now: [{SOTOR.Items.SotorItemTraitCampaign.DescribeWindsMaxSources(hero)}].");
+                }
+
+                float bled = hero.BleedWindsToMax(startMax);
+                if (bled > 0.01f)
+                {
+                    SotorLog.Info($"Winds above the ceiling retired at mission end: -{bled:0} -> {hero.GetWindsOfMagic():0} / {System.Math.Max(nowMax, startMax):0}.");
+                }
+            }
+            catch (System.Exception ex)
+            {
+                SotorLog.Warn($"BleedOverMaxWinds failed: {ex.Message}");
+            }
         }
 
         public override void OnMissionResultReady(MissionResult missionResult)
@@ -1031,6 +1068,12 @@ namespace SOTOR.AbilitySystem
                 {
                     return;
                 }
+
+                _battleStartMaxWinds = hero.GetMaxWindsOfMagic();
+
+                SotorLog.Info($"Winds ceiling at battle start: {_battleStartMaxWinds:0.##} "
+                              + $"(pool {hero.GetWindsOfMagic():0.##}, Spellcraft {hero.GetSkillValue(SotorSkills.Spellcraft)}); "
+                              + $"gear granting max Winds: [{SOTOR.Items.SotorItemTraitCampaign.DescribeWindsMaxSources(hero)}].");
 
                 if (SOTOR.Extensions.ExtendedInfoSystem.HeroExtendedInfo.TestingMaxWindsOverride >= 0f)
                 {
