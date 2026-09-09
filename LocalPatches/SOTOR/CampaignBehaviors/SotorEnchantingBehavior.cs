@@ -38,14 +38,23 @@ namespace SOTOR.CampaignBehaviors
             CampaignEvents.OnPlayerBattleEndEvent.AddNonSerializedListener(this, AwardIngredientLoot);
             CampaignEvents.RaidCompletedEvent.AddNonSerializedListener(this, AwardRaidScrolls);
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, TickRaidScrolls);
-            CampaignEvents.WeeklyTickEvent.AddNonSerializedListener(this, WeeklySweep);
+
         }
 
-        private void WeeklySweep()
+        public struct SweepResult
         {
+            public int Removed;
+            public int KeptCrafted;
+            public int Live;
+        }
+
+        public SweepResult SweepUnownedClones(bool dryRun)
+        {
+            var result = new SweepResult();
             try
             {
-                if (_enchantedItems.Count == 0) return;
+                result.Live = _enchantedItems.Count;
+                if (_enchantedItems.Count == 0) return result;
                 var owned = new HashSet<ItemObject>();
 
                 foreach (var settlement in Settlement.All)
@@ -58,32 +67,29 @@ namespace SOTOR.CampaignBehaviors
                 {
                     CollectRoster(party.ItemRoster, owned);
                 }
-                foreach (var hero in Hero.AllAliveHeroes)
-                {
 
-                    CollectEquipment(hero.BattleEquipment, owned);
-                    CollectEquipment(hero.CivilianEquipment, owned);
-                    CollectEquipment(hero.StealthEquipment, owned);
-                }
+                CollectHeroes(Hero.AllAliveHeroes, owned);
+                CollectHeroes(Hero.DeadOrDisabledHeroes, owned);
 
-                int removed = 0;
-                int keptCrafted = 0;
                 foreach (var pair in _enchantedItems.ToList())
                 {
                     if (owned.Contains(pair.Key)) continue;
-                    if (pair.Value != null && pair.Value.IsPlayerCrafted) { keptCrafted++; continue; }
+                    if (pair.Value != null && pair.Value.IsPlayerCrafted) { result.KeptCrafted++; continue; }
+                    result.Removed++;
+                    if (dryRun) continue;
                     ForgetEnchantedItem(pair.Key);
                     MBObjectManager.Instance.UnregisterObject(pair.Key);
-                    removed++;
                 }
-                if (removed > 0 || keptCrafted > 0)
-                    SotorLog.Info($"Weekly enchant sweep: unregistered {removed} unowned clone(s), "
-                                  + $"kept {keptCrafted} unowned player-crafted; {_enchantedItems.Count} live");
+                result.Live = _enchantedItems.Count;
+                SotorLog.Info($"Enchant sweep ({(dryRun ? "preview" : "applied")}): "
+                              + $"{result.Removed} unowned clone(s){(dryRun ? " would be removed" : " unregistered")}, "
+                              + $"kept {result.KeptCrafted} unowned player-crafted; {result.Live} live");
             }
             catch (Exception ex)
             {
-                SotorLog.Warn($"WeeklySweep failed: {ex.Message}");
+                SotorLog.Warn($"SweepUnownedClones({(dryRun ? "preview" : "apply")}) failed: {ex.Message}");
             }
+            return result;
         }
 
         private void CollectRoster(ItemRoster roster, HashSet<ItemObject> owned)
@@ -93,6 +99,19 @@ namespace SOTOR.CampaignBehaviors
             {
                 var item = element.EquipmentElement.Item;
                 if (item != null && _enchantedItems.ContainsKey(item)) owned.Add(item);
+            }
+        }
+
+        private void CollectHeroes(IEnumerable<Hero> heroes, HashSet<ItemObject> owned)
+        {
+            if (heroes == null) return;
+            foreach (var hero in heroes)
+            {
+                if (hero == null) continue;
+
+                CollectEquipment(hero.BattleEquipment, owned);
+                CollectEquipment(hero.CivilianEquipment, owned);
+                CollectEquipment(hero.StealthEquipment, owned);
             }
         }
 

@@ -139,7 +139,8 @@ namespace SOTOR.AbilitySystem
                 return;
             }
 
-            int xp = System.Math.Max(1, Template.WindsOfMagicCost) * 20;
+            int baseXp = System.Math.Max(1, Template.WindsOfMagicCost) * 20;
+            int xp = baseXp;
 
             bool librarian = SotorPerks.Librarian != null && hero.GetPerkValue(SotorPerks.Librarian);
             if (librarian)
@@ -147,8 +148,13 @@ namespace SOTOR.AbilitySystem
                 xp = (int)(xp * 1.25f);
             }
 
+            xp = SotorSpellcraftHelper.ScaleXp(xp);
+
             hero.AddSkillXp(skill, xp);
-            SotorLog.Info($"Spellcraft XP: {StringID} +{xp} (librarian={librarian}) -> skill now {hero.GetSkillValue(skill)}.");
+
+            SotorLog.Info($"Spellcraft XP: {StringID} base {baseXp}"
+                          + (librarian ? " x1.25 librarian" : "")
+                          + $" x{SotorSettings.SpellcraftXpRatePercent / 100f:0.##} rate = +{xp} -> skill now {hero.GetSkillValue(skill)}.");
         }
     }
 }

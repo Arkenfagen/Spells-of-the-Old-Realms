@@ -167,9 +167,25 @@ namespace SOTOR.AbilitySystem
             {
                 return;
             }
-            int xp = singleTarget ? rawXp * 5 : rawXp;
+            int preRate = singleTarget ? rawXp * 5 : rawXp;
+            int xp = ScaleXp(preRate);
             caster.AddSkillXp(skill, xp);
-            SotorLog.Debug($"Spellcraft outcome XP: +{xp} (raw={rawXp}, singleTarget={singleTarget}) -> skill now {caster.GetSkillValue(skill)}.");
+            SotorLog.Debug($"Spellcraft outcome XP: base {preRate} (raw {rawXp}{(singleTarget ? " x5 single-target" : "")})"
+                           + $" x{SotorSettings.SpellcraftXpRatePercent / 100f:0.##} rate = +{xp} -> skill now {caster.GetSkillValue(skill)}.");
+        }
+
+        public static int ScaleXp(int xp)
+        {
+            if (xp <= 0)
+            {
+                return xp;
+            }
+            int pct = SotorSettings.SpellcraftXpRatePercent;
+            if (pct == 100)
+            {
+                return xp;
+            }
+            return System.Math.Max(1, (int)System.Math.Round(xp * (pct / 100f)));
         }
     }
 }

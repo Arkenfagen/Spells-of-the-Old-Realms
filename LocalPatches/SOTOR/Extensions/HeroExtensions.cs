@@ -92,6 +92,11 @@ namespace SOTOR.Extensions
             hero.GetExtendedInfo()?.SetWindsOfMagic(amount);
         }
 
+        public static float BleedWindsToMax(this Hero hero, float atLeastMax = 0f)
+        {
+            return hero.GetExtendedInfo()?.BleedWindsToMax(atLeastMax) ?? 0f;
+        }
+
         public static int GetEffectiveWindsCostForSpell(this Hero hero, AbilitySystem.AbilityTemplate template)
         {
             int baseCost = template?.WindsOfMagicCost ?? 0;

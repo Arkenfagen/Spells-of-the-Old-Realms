@@ -162,7 +162,8 @@ namespace SOTOR.AbilitySystem
                     {
                         var template = AbilityFactory.GetTemplate("AmberSpearThrown");
                         int cost = template != null ? hero.GetEffectiveWindsCostForSpell(template) : 3;
-                        hero.SetWindsOfMagic(Math.Max(0f, hero.GetWindsOfMagic() - cost));
+
+                        hero.AddWindsOfMagic(-cost);
                     }
                 }
             }

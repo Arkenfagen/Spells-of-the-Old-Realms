@@ -165,9 +165,22 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
             float v = Math.Max(0f, _windsOfMagic + amount);
             if (!allowOverMax)
             {
-                v = Math.Min(MaxWindsOfMagic, v);
+                v = Math.Min(v, Math.Max(MaxWindsOfMagic, _windsOfMagic));
             }
             _windsOfMagic = v;
+        }
+
+        public float BleedWindsToMax(float atLeastMax = 0f)
+        {
+            EnsureWindsInitialized();
+            float max = Math.Max(MaxWindsOfMagic, atLeastMax);
+            if (_windsOfMagic <= max)
+            {
+                return 0f;
+            }
+            float bled = _windsOfMagic - max;
+            _windsOfMagic = max;
+            return bled;
         }
 
         public void SetWindsOfMagic(float amount)

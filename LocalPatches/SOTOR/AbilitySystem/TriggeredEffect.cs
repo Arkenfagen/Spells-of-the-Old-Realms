@@ -212,6 +212,14 @@ namespace SOTOR.AbilitySystem
 
                 AbilitySystem.Rivals.SotorPracticeTracker.NoteAllyBuffed(triggererAgent, OwnerSpellName, allies);
                 AbilitySystem.Rivals.SotorPracticeTracker.NoteEnemyAfflicted(triggererAgent, OwnerSpellName, enemies);
+
+                if (Mission.Current != null && triggererAgent == Mission.Current.MainAgent)
+                {
+                    bool selfIncluded = targets.Contains(triggererAgent);
+                    SotorLog.Debug($"Ward '{OwnerSpellName}': landed on {allies} ally/allies, {enemies} enemy/enemies, "
+                                  + $"self={selfIncluded} (targets={targets.Count}, effect='{_template?.StringID}', "
+                                  + $"effectRadius={_template?.Radius}).");
+                }
             }
             catch (System.Exception ex)
             {

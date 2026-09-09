@@ -98,15 +98,36 @@ namespace SOTOR.CampaignBehaviors
 
         private List<string> _acceptedStudentOf = new List<string>();
 
+        private List<string> _provenTo = new List<string>();
+
         public override void SyncData(IDataStore dataStore)
         {
             dataStore.SyncData("SotorTeachFailedAt", ref _teachFailedAt);
             dataStore.SyncData("SotorTeachAcceptedStudentOf", ref _acceptedStudentOf);
             dataStore.SyncData("SotorTeachForgottenBy", ref _forgottenBy);
+            dataStore.SyncData("SotorTeachProvenTo", ref _provenTo);
 
             if (_teachFailedAt == null) _teachFailedAt = new Dictionary<string, CampaignTime>();
             if (_acceptedStudentOf == null) _acceptedStudentOf = new List<string>();
             if (_forgottenBy == null) _forgottenBy = new List<string>();
+
+            if (_provenTo == null) _provenTo = new List<string>();
+        }
+
+        private bool IsProvenTo(Hero master)
+        {
+            return master != null && _provenTo != null && _provenTo.Contains(master.StringId);
+        }
+
+        private void MarkProvenTo(Hero master)
+        {
+            if (master == null) return;
+            if (_provenTo == null) _provenTo = new List<string>();
+            if (_provenTo.Contains(master.StringId)) return;
+
+            _provenTo.Add(master.StringId);
+            SotorLog.Info($"RivalTeach: the player has proved himself to {master.Name}; "
+                          + $"no further duels are owed to him ({_provenTo.Count} master(s) now).");
         }
 
         private bool IsAcceptedStudent(Hero master)
@@ -234,7 +255,13 @@ namespace SOTOR.CampaignBehaviors
 
                 starter.AddPlayerLine("sotor_teach_spell_pick_" + slot, "sotor_teach_spell_pick", "sotor_teach_spell_offer",
                     "{SOTOR_TEACH_SPELL_" + slot + "}",
-                    () => SpellSlotExists(slot), () => PickSpellSlot(slot), 100 - slot);
+                    () => SpellSlotExists(slot) && !IsProvenTo(Hero.OneToOneConversationHero),
+                    () => PickSpellSlot(slot), 100 - slot);
+
+                starter.AddPlayerLine("sotor_teach_spell_pick_proven_" + slot, "sotor_teach_spell_pick", "sotor_teach_blurb",
+                    "{SOTOR_TEACH_SPELL_" + slot + "}",
+                    () => SpellSlotExists(slot) && IsProvenTo(Hero.OneToOneConversationHero),
+                    () => { PickSpellSlot(slot); OnProvenSpellTaught(); }, 100 - slot);
             }
 
             starter.AddPlayerLine("sotor_teach_spell_none", "sotor_teach_spell_pick", "lord_pretalk",
@@ -584,24 +611,41 @@ namespace SOTOR.CampaignBehaviors
             var quest = master == null ? null : SotorApprenticeDuelQuest.ActiveFor(master);
             if (quest == null) return;
 
-            string spellId = quest.SpellId;
+            MarkProvenTo(master);
+
+            PayOutSpell(master, quest.SpellId, quest.LoreId, quest, "the duel reward");
+        }
+
+        private void OnProvenSpellTaught()
+        {
+            var master = Hero.OneToOneConversationHero;
+            if (master == null || _offeredSpellId == null) return;
+
+            PayOutSpell(master, _offeredSpellId, _offeredLoreId, null, "an already-proven student's request");
+        }
+
+        private void PayOutSpell(Hero master, string spellId, string loreId,
+                                 SotorApprenticeDuelQuest quest, string why)
+        {
+            if (master == null || string.IsNullOrEmpty(spellId)) return;
+
             GrantSingleSpell(Hero.MainHero, spellId);
 
             ChangeRelationAction.ApplyPlayerRelation(master, 2, affectRelatives: false, showQuickNotification: true);
             if (SotorRivalStanding.IsReady)
             {
-                SotorRivalStanding.ApplyLearningInfluence(SotorTraditions.TradForLore(quest.LoreId), isLore: false);
+                SotorRivalStanding.ApplyLearningInfluence(SotorTraditions.TradForLore(loreId), isLore: false);
             }
 
-            SetUnlockBlurbText("sotor_unlock_spell_" + spellId, master, quest.LoreId, spellId);
+            SetUnlockBlurbText("sotor_unlock_spell_" + spellId, master, loreId, spellId);
 
             var pi = Hero.MainHero.GetExtendedInfo();
-            SotorLog.Info($"RivalTeach: {master.Name} paid out the duel reward SPELL '{spellId}'. "
+            SotorLog.Info($"RivalTeach: {master.Name} paid out SPELL '{spellId}' ({why}). "
                           + $"owned={pi?.HasSpell(spellId)} castable={Hero.MainHero.HasAbility(spellId)} "
                           + $"EQUIPPED={pi?.IsAbilitySelected(spellId)}");
 
-            quest.OnRewardPaid();
-            IssuePracticeQuest(master, spellId, quest.LoreId);
+            quest?.OnRewardPaid();
+            IssuePracticeQuest(master, spellId, loreId);
 
             _offeredSpellId = null;
             _offeredLoreId = null;
@@ -667,7 +711,10 @@ namespace SOTOR.CampaignBehaviors
 
                     result.Add(new SpellSlot
                     {
-                        SpellId = spellId, LoreId = loreId, Lore = t, KnownByMaster = true,
+                        SpellId = spellId,
+                        LoreId = loreId,
+                        Lore = t,
+                        KnownByMaster = true,
                     });
                 }
             }
@@ -885,8 +932,8 @@ namespace SOTOR.CampaignBehaviors
             int penalty;
             switch (_refusalOutcome)
             {
-                case TeachOutcome.VetoStanding:  penalty = RefusalRelationPenaltyStanding; break;
-                case TeachOutcome.VetoDoctrine:  penalty = RefusalRelationPenaltyDoctrine; break;
+                case TeachOutcome.VetoStanding: penalty = RefusalRelationPenaltyStanding; break;
+                case TeachOutcome.VetoDoctrine: penalty = RefusalRelationPenaltyDoctrine; break;
                 case TeachOutcome.VetoIgnorance: penalty = RefusalRelationPenaltyIgnorance; break;
                 case TeachOutcome.VetoWar:
                 case TeachOutcome.VetoRecentFailure:
@@ -946,7 +993,8 @@ namespace SOTOR.CampaignBehaviors
                 atWar, houseTrad, playerHostile, masterKnowsLore: hasSomethingToTeach,
                 masterClanTier: masterTier,
                 playerClanTier: Clan.PlayerClan?.Tier ?? 0,
-                masterCasterLevel: SotorRivalSeeder.HeroCasterLevel(master, masterTier),
+
+                masterCasterLevel: ArcaneRank(master),
                 playerCasterLevel: PlayerCasterLevel(),
                 playerMasteredHighMagic: PlayerIsFullLoremaster());
         }
@@ -974,22 +1022,13 @@ namespace SOTOR.CampaignBehaviors
 
         private static int PlayerCasterLevel()
         {
-            var info = Hero.MainHero.GetExtendedInfo();
-            if (info == null || info.AcquiredLores == null) return 1;
+            return ArcaneRank(Hero.MainHero);
+        }
 
-            int level = 1;
-            bool hasMemberOnly = false;
-            foreach (var loreId in info.AcquiredLores)
-            {
-                var t = SotorTraditions.TradForLore(loreId);
-                if (t == Trad.None) continue;
-                level += 1;
-                if (SotorTraditions.IsMemberOnly(t)) hasMemberOnly = true;
-            }
-            if (hasMemberOnly) level += 1;
-
-            if (level > 6) level = 6;
-            return level;
+        private static int ArcaneRank(Hero hero)
+        {
+            int level = (int)AbilitySystem.SotorSpellcraftHelper.GetCastingLevel(hero);
+            return level < 1 ? 1 : level;
         }
 
         private void StartTeachingPersuasion()
