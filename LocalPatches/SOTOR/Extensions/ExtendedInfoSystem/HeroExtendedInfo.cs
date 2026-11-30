@@ -88,6 +88,7 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
             if (traitId != null && !KnownBlueprints.Contains(traitId))
             {
                 KnownBlueprints.Add(traitId);
+                SotorMythicHooks.OnStudied(_baseCharacter?.HeroObject);
             }
         }
 
@@ -99,6 +100,9 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
                 return KnownBlueprints;
             }
         }
+
+        [SaveableField(10)]
+        public List<string> HeldPowers;
 
         private void EnsureSpells()
         {
@@ -117,6 +121,7 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
             if (abilityId != null && !AcquiredSpells.Contains(abilityId))
             {
                 AcquiredSpells.Add(abilityId);
+                SotorMythicHooks.OnStudied(_baseCharacter?.HeroObject);
             }
         }
 

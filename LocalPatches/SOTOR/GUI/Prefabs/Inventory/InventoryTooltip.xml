@@ -23,6 +23,8 @@
 									</Children>
 								</BrushWidget>
 								<InventoryTooltipInnerContent Parameter.ItemFlagsDataSource="{TargetItemFlagList}" Parameter.PropertiesDataSource="{TargetItemProperties}" MarginTop="5"/>
+								<TextWidget Text="@BookKnownLine" IsVisible="@IsBookKnown" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="280" MarginTop="6" MarginLeft="20" MarginRight="20" HorizontalAlignment="Center" Brush="SotorInventoryBookKnownBrush" Brush.TextVerticalAlignment="Center" Brush.TextHorizontalAlignment="Center"/>
+								<TextWidget Text="@BookKnownLine" IsVisible="@IsBookUnknown" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="280" MarginTop="6" MarginLeft="20" MarginRight="20" HorizontalAlignment="Center" Brush="SotorInventoryBookUnknownBrush" Brush.TextVerticalAlignment="Center" Brush.TextHorizontalAlignment="Center"/>
 								<TextWidget Text="@ItemEffectsLabel" IsVisible="@IsMagicItem" DoNotAcceptEvents="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" MaxWidth="280" SuggestedHeight="40" MarginTop="5" MarginLeft="20" MarginRight="20" HorizontalAlignment="Center" Brush="SotorInventoryMagicItemBrush" Brush.TextVerticalAlignment="Center" Brush.TextHorizontalAlignment="Center"/>
 								<ListPanel DataSource="{ItemTraitList}" DoNotAcceptEvents="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" StackLayout.LayoutMethod="HorizontalLeftToRight" MarginBottom="5">
 									<ItemTemplate>

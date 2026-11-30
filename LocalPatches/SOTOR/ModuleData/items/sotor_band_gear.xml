@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_dancer_dress" name="{=sotor_item_sotor_dancer_dress}Dancer Dress" mesh="rhyonar_dress2" culture="Culture.aserai" weight="0.4" appearance="1" Type="BodyArmor" is_merchandise="false">
+    <ItemComponent>
+      <Armor body_armor="10" leg_armor="5" arm_armor="5" covers_body="false" modifier_group="cloth_unarmoured" material_type="Cloth" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" Civilian="true" />
+  </Item>
+</Items>

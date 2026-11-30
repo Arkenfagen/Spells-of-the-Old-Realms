@@ -6,6 +6,7 @@
   </tags>
   <strings>
 
+    <string id="str_item_category.sotor_dragon_blood" text="Кровь дракона" />
     <string id="sotor_commission_deliver_text" text="Выберите предмет для передачи. Он останется у мастера в счёт платы за уроки." />
     <string id="sotor_commission_deliver_title" text="Предъявите работу" />
     <string id="sotor_commission_delivered_msg" text="Вы отдали {MASTER} предмет: {ITEM}." />
@@ -157,6 +158,8 @@
     <string id="sotor_teach_hub_success" text="Довольно. Что ж, слушай внимательно..." />
     <string id="sotor_teach_learned_lore" text="{MASTER} открыл тебе {LORE}. Вернись, чтобы изучить его заклинания." />
     <string id="sotor_teach_learned_spell" text="{MASTER} обучил тебя заклинанию {SPELL}." />
+    <string id="sotor_learned_spell" text="Ты изучил заклинание {SPELL}." />
+    <string id="sotor_learned_lore" text="Ты изучил {LORE}." />
     <string id="sotor_teach_offer" text="{SOTOR_TEACH_OFFER}" />
     <string id="sotor_teach_offer_lore" text="Значит, хочешь изучить {LORE}. Убеди меня, что стоишь риска." />
     <string id="sotor_teach_offer_lore_loremaster" text="Ты? Просишь меня? Ты владеешь всеми восемью ветрами разом, а хочешь получить {LORE} из моих рук. ...Ты меня проверяешь? Убеди меня, что говоришь всерьёз." />
@@ -187,10 +190,12 @@
     <string id="sotor_unlock_lore_LoreOfHeavens" text="Астромантия это искусство читать и подчинять небеса. Бури, кометы, час смерти человека... всё это уже записано, и всем этим можно управлять. Ах, Азир, самый далёкий из ветров. Он собирается высоко над нашими головами и не признаёт границ времени. Научись направлять его, и ты увидишь проблеск моря возможностей... лишь проблеск. Ничьи глаза не устроены достаточно широко для большего. Человек, знающий очертания завтрашнего дня, никогда по-настоящему не воюет: он всегда оказывается в нужном месте в нужный час." />
     <string id="sotor_unlock_lore_LoreOfLife" text="Мы, друиды, практики Учения жизни, но в нашей магии нет ничего по-настоящему особенного. Уверен, ты слышал легенды о том, как мы исцеляем больных и раненых, останавливаем мор, избавляем от голода. Чепуха, мы просто направляем естественный круговорот жизни. Ведь рост и гниение это один и тот же процесс, если смотреть с разных концов, и Гиран заботится о них одинаково, без предпочтений. Твои друзья, твои враги, твоё собственное тело, всё это будет расти, и всё это умрёт. Природе всё равно, и я давно с этим смирился." />
     <string id="sotor_unlock_lore_LoreOfLight" text="Встань там. Ноги врозь, руки опущены, взгляд вперёд. Это называют Учением света, но свет здесь наименьшая из частей. Я вобью этот урок в тебя намертво. Хиш был первым из ветров, и всё, что создано с тех пор, обязано уступать его присутствию. Наш свет нельзя выдержать сопротивлением. Ему нельзя отказать. Отныне ты Иерофант. Ты не хватаешь. Ты держишь. Ты не двигаешься. Овладей неподвижностью, и почти ничему в мироздании не будет позволено спорить. Стоп! Ты уже ёрзаешь." />
+    <string id="sotor_unlock_lore_LoreOfBeastsHidden" text="" />
     <string id="sotor_unlock_lore_LoreOfMetal" text="Значит, хочешь стать Алхимиком? Моим учеником? Должен предупредить: иногда я забалтываюсь, и ты вправе меня перебить. Тихо! Учение металла, как его называют. Алхимия. То, чем мы здесь занимаемся, не совсем магия, это ближе к натурфилософии, только мне дозволено жульничать! Хамон это тяжёлый ветер, и он льнёт к металлу, как чернила к бумаге. То есть надёжно! Ну, в восьми случаях из десяти. Знаешь, насколько это редкость среди волшебников? Я могу провести один и тот же опыт одиннадцать раз и одиннадцать раз получить один и тот же результат, как бы ни ёрзали испытуемые. Остальным это кажется скучным. Скучным! В их спутанных головах полно расплывчатых пророчеств, а я тем временем документирую эмпирическую истину." />
     <string id="sotor_unlock_lore_LoreOfNecromancy" text="А, да! Присаживайся, где приглянётся. Не обращай внимания на запах, это я. Тебе, наверное, говорили, что некромантия вся про мёртвых. Чепуха! Всё ровно наоборот! Это про власть над всей жизнью и преодоление тирании смерти! И, поверь, я преодолел её, уже давным-давно. Ха! Посмотри на мои руки, лакомый кусочек. Давай, смотри. Вот чего стоит Девятая книга, и я с радостью заплатил бы эту цену снова хоть завтра. Некромантия это не та жиденькая практика Шииша, которую потягивают Магистры. Наш Дхар берёт и берёт, но потом отдаёт тебе всё, включая время! А время единственное, что действительно стоит иметь, и у тебя, мой маленький лакомый кусочек, его всё меньше, чем дольше мы тратим его на любезности. Тик-так. Так что приступим!" />
     <string id="sotor_unlock_lore_MinorMagic" text="Не знаю, как тебе удалось уговорить меня учить тебя малой магии, но это «учение» настолько простое, что обычно ему учат детей. Уж это ты точно не испортишь?" />
     <string id="sotor_unlock_spell_Amaranth" text="Амарант хранит свой цвет и после того, как срезан и высох.{newline}Цветок, что не признаёт дня, в который сам зачах.{newline}Прими в себя это упрямство, и яд пройдёт стороною,{newline}и мор, и гниль, и мутная вода тебя обойдут волною.{newline}Но помни хорошенько, вот тебе весь и честный сказ:{newline}сказал я: хворь не тронет. Про увяданье не было сказано ни разу." />
+    <string id="sotor_unlock_spell_AmberSpearThrown" text="" />
     <string id="sotor_unlock_spell_AmberSpear" text="Копьё. Да, самое настоящее копьё. Я видел, как взрослые волшебники морщили нос при виде этого заклинания. Влей Гур в древко, пока оно не загудит, а затем метни так, будто действительно этого хочешь. Проходит сквозь доспех, проходит сквозь человека, и летит дальше. Не могли же две тысячи поколений охотников ошибаться все разом." />
     <string id="sotor_unlock_spell_Apotheosis" text="Вспомни, что я говорил тебе о серебристой дымке. Это ближе всего, что кому-либо удавалось подойти к её восстановлению. Сплети все восемь ветров во временное равновесие и влей эту энергию в раненого, и он будет... исправлен. Возвращён к тому состоянию, в котором и должно было пребывать его тело. Сильнее и быстрее, чем он когда-либо был или когда-либо будет снова. Но это лишь мимолётное ощущение, ведь, увы, совершенство не может удержаться в природе. Я заметил, что большинство после этого плачут, и никогда толком не могут объяснить почему." />
     <string id="sotor_unlock_spell_AshesAndDust" text="Тебе не нужно целиться хитро, искать прореху в кольчуге.{newline}Стали всё равно, что придёт, ни щиту, ни чешуйчатой куге.{newline}Призови его на землю, и всё, что там стояло, станет серым.{newline}Ни раны, ни крови, ни тела. Лишь пепел, что уносит ветром." />
@@ -640,6 +645,8 @@
     <string id="sotor_item_sotor_vc_mount_horse_skeleton_horse_001" text="Скакун-скелет" />
     <string id="sotor_item_sotor_vc_mount_horse_skeleton_horse_002" text="Скакун-скелет" />
     <string id="sotor_item_sotor_vc_mountarmor_horsearmor_black_knight_001" text="Конская сбруя Чёрного рыцаря" />
+    <string id="sotor_item_sotor_vc_mountarmor_horsearmor_vampire_003" text="Вампирская конская сбруя" />
+    <string id="sotor_item_sotor_vc_mountarmor_horsearmor_vampire_001" text="Вампирская конская сбруя" />
     <string id="str_black_knight_lance_001_blade" text="Наконечник копья Чёрного рыцаря" />
     <string id="str_black_knight_lance_001_guard" text="Гарда копья Чёрного рыцаря" />
     <string id="str_black_knight_lance_001_handle" text="Древко копья Чёрного рыцаря" />
@@ -733,8 +740,11 @@
     <string id="sotor_mcm_amber_thrown" text="Улучшенное янтарное копьё" />
     <string id="sotor_mcm_amber_thrown_hint" text="Заменяет Янтарное копьё на магический дротик, чья сила зависит от навыков Метание и Магия." />
     <string id="sotor_mcm_apply_done" text="Мир перестроен: магия убрана у {REMOVED} персонажей, сгенерирован новый набор волшебников." />
-    <string id="sotor_mcm_arcane_conduit" text="Магический канал" />
-    <string id="sotor_mcm_arcane_conduit_hint" text="Позволяет заклинателям направлять поток, восполняя Ветра магии ценой замедления и уязвимости во время этого. Чем выше уровень заклинателя, тем слабее недостатки. Действует и на вражеских, и на спутников-волшебников." />
+    <string id="sotor_mcm_winds_regen" text="Восстановление Ветров магии" />
+    <string id="sotor_mcm_winds_regen_hint" text="Как заклинатели восполняют Ветра магии в бою. Магический канал: любой заклинатель может направлять поток, чтобы восполнить их, но в это время замедлен и уязвим. Некромантский чемпион: вы поднимаете скелета-чемпиона, чьи убийства восполняют ваши Ветра, а все остальные заклинатели сохраняют Магический канал. Чем выше уровень заклинателя, тем сильнее оба способа. Нет: в бою восполнения нет." />
+    <string id="sotor_mcm_winds_regen_none" text="Нет" />
+    <string id="sotor_mcm_winds_regen_conduit" text="Магический канал" />
+    <string id="sotor_mcm_winds_regen_champion" text="Некромантский чемпион" />
     <string id="sotor_mcm_armor_recharge" text="Влияние брони на восполнение Ветров" />
     <string id="sotor_mcm_armor_recharge_hint" text="Меняет то, насколько вес брони замедляет восполнение Ветров магии." />
     <string id="sotor_mcm_armor_recharge_pct" text="Влияние брони на восполнение Ветров" />
@@ -775,10 +785,8 @@
     <string id="sotor_mcm_gore_at_once" text="Тел разрывается за раз" />
     <string id="sotor_mcm_gore_at_once_hint" text="Сколько тел может разрываться одновременно. Ограничено настройкой «Смертей от заклинаний за раз» в разделе «Производительность»." />
     <string id="sotor_mcm_gore_gib" text="Шанс разрыва тела" />
-    <string id="sotor_mcm_gore_gib_hint" text="Задаёт, как часто убийство заклинанием разрывает тело. 100% это значение по умолчанию, 0% отключает эффект." />
+    <string id="sotor_mcm_gore_gib_mult_hint" text="Как часто убийство заклинанием разрывает тело. 1x обычно, 2x вдвое чаще, 0 отключает." />
     <string id="sotor_mcm_gore_hint" text="Мощные убийства заклинаниями могут разорвать тело или рассыпать скелет на кости. Больше всего эффекта дают бомбардировки, а сглазы никогда не расчленяют. Героев это никогда не затрагивает." />
-    <string id="sotor_mcm_gore_shatter" text="Шанс рассыпания скелета" />
-    <string id="sotor_mcm_gore_shatter_hint" text="Задаёт, как часто убийство заклинанием рассыпает скелет на кости. 130% это значение по умолчанию, 0% отключает эффект." />
     <string id="sotor_mcm_grp_armor" text="Влияние брони на восполнение Ветров" />
     <string id="sotor_mcm_grp_xp" text="Опыт Магии" />
     <string id="sotor_mcm_grp_eff" text="Эффективность заклинаний" />
@@ -860,6 +868,34 @@
     <string id="sotor_mcm_shopmaterials_hint" text="Квартал зачарователя еженедельно завозит небольшой запас реагентов для зачарования. Отключите, чтобы реагенты только выпадали с врагов." />
     <string id="sotor_mcm_skeleton_armies" text="Армии скелетов" />
     <string id="sotor_mcm_skeleton_armies_hint" text="Включает воскрешение павших врагов в виде скелетов после победных сражений." />
+    <string id="sotor_mcm_grp_undead" text="Некромантия и нежить" />
+    <string id="sotor_mcm_grp_restless" text="Неупокоенные мертвецы" />
+    <string id="sotor_mcm_dead_no_prisoners" text="Неупокоенные мертвецы не берут пленных" />
+    <string id="sotor_mcm_dead_no_prisoners_hint" text="Неупокоенные мертвецы и некроманты-отступники убивают вас, а не берут в плен. Без наследника игра закончится." />
+    <string id="sotor_mcm_necro_lords_no_prisoners" text="Лорды-некроманты не берут пленных" />
+    <string id="sotor_mcm_necro_lords_no_prisoners_hint" text="Лорды-некроманты убивают вас, а не берут в плен. Без наследника игра закончится." />
+    <string id="sotor_mcm_restless" text="Неупокоенные мертвецы" />
+    <string id="sotor_mcm_restless_hint" text="Скелеты-дезертиры сбиваются в отряды неупокоенных мертвецов. Они охотятся на живых и пополняют свои ряды." />
+    <string id="sotor_mcm_restless_rise" text="Процент убитых, встающих скелетами" />
+    <string id="sotor_mcm_restless_rise_hint" text="Шанс в процентах, что каждый солдат, убитый неупокоенными, поднимется и вступит в их отряд." />
+    <string id="sotor_mcm_restless_max_band" text="Макс. размер отряда неупокоенных" />
+    <string id="sotor_mcm_restless_max_band_hint" text="Предельный размер отряда неупокоенных: достигнув его, отряд делится надвое." />
+    <string id="sotor_mcm_restless_max_bands" text="Макс. отрядов неупокоенных" />
+    <string id="sotor_mcm_restless_max_bands_hint" text="Наибольшее число отрядов неупокоенных, что могут одновременно бродить по миру." />
+    <string id="sotor_mcm_rogue_necro_at" text="Некроманты-отступники появляются при" />
+    <string id="sotor_mcm_rogue_necro_at_hint" text="Размер, при котором отряд неупокоенных переходит под власть некроманта. 0 отключает некромантов-отступников." />
+    <string id="sotor_mcm_restless_crypts" text="Курганы" />
+    <string id="sotor_mcm_restless_crypts_hint" text="Некроманты-отступники захватывают убежища и превращают их в курганы." />
+    <string id="sotor_crypt_description" text="Древние камни выступают здесь из земли, а почва разрыта так, будто что-то прокапывало себе путь наружу." />
+    <string id="sotor_crypt_text_guarded" text="{HIDEOUT_DESCRIPTION} Среди камней неподвижно стоят скелеты в ржавых доспехах. Откуда-то снизу доносится тихое пение." />
+    <string id="sotor_crypt_text_hidden" text="{HIDEOUT_DESCRIPTION} То, что шевелится внизу, пока затихло, но мертвецы так и будут выползать отсюда, пока с этим не покончат." />
+    <string id="sotor_crypt_text_empty" text="{HIDEOUT_DESCRIPTION} Внутри ничто не шевелится." />
+    <string id="sotor_crypt_dead_name" text="Мертвецы кургана" />
+    <string id="sotor_barrow_name" text="Курган" />
+    <string id="sotor_barrow_boss_necromancer" text="Ты сломал довольно моих детей, ничтожество. Сразись со мной один на один и избавь нас обоих от этого месива." />
+    <string id="sotor_barrow_boss_duel" text="Да будет так." />
+    <string id="sotor_barrow_boss_battle" text="Я не дерусь на дуэлях с такими, как ты." />
+    <string id="sotor_barrow_boss_no_men" text="У тебя нет людей." />
     <string id="sotor_mcm_spare_civilians" text="Заклинания щадят мирных жителей" />
     <string id="sotor_mcm_spare_civilians_hint" text="Урон от заклинаний не затрагивает случайных свидетелей, зрителей арены, горожан и торговцев. Все, кто активно сражается против вас, остаются законной целью." />
     <string id="sotor_mcm_spell_dmg_log" text="Журнал урона заклинаний" />
@@ -870,6 +906,24 @@
     <string id="sotor_mcm_spell_eff_pct_hint" text="Процент, добавляемый к эффективности заклинаний. -100% означает, что заклинания не наносят урона, 0% без изменений, 200% утраивает эффект." />
     <string id="sotor_mcm_spellbook_masters" text="Учиться магии только у мастеров" />
     <string id="sotor_mcm_spellbook_masters_hint" text="Экран книги заклинаний больше не продаёт ничего сверх малой магии. Ищите лордов-волшебников и учитесь у них. Ничего не делает, пока «Соперники-волшебники» отключены." />
+    <string id="sotor_mcm_grp_learning" text="Изучение магии" />
+    <string id="sotor_mcm_grp_lore_prices" text="Цены учений" />
+    <string id="sotor_mcm_grp_spell_prices" text="Цены заклинаний" />
+    <string id="sotor_mcm_grp_masters" text="Мастера" />
+    <string id="sotor_mcm_lore_price_hint" text="Золото за открытие этого учения в книге заклинаний." />
+    <string id="sotor_mcm_price_tier_hint" text="Золото за изучение каждого заклинания этого ранга. Отдельному заклинанию можно задать свою цену в sotor_spell_prices.xml." />
+    <string id="sotor_mcm_price_minor" text="Малые заклинания" />
+    <string id="sotor_mcm_price_entry" text="Начальные заклинания" />
+    <string id="sotor_mcm_price_adept" text="Заклинания адепта" />
+    <string id="sotor_mcm_price_master" text="Заклинания мастера" />
+    <string id="sotor_mcm_refuse_clans" text="Отказывать намного меньшим кланам" />
+    <string id="sotor_mcm_refuse_clans_hint" text="Волшебник, чей клан на 3 и более уровня выше вашего, прогонит вас. Ничего не делает, пока «Соперники-волшебники» отключены." />
+    <string id="sotor_mcm_refuse_casters" text="Отказывать намного более слабым магам" />
+    <string id="sotor_mcm_refuse_casters_hint" text="Волшебник, который на 2 и более ранга выше вас как маг, прогонит вас. Ничего не делает, пока «Соперники-волшебники» отключены." />
+    <string id="sotor_mcm_friends_overlook" text="Друзья не смотрят на ранг" />
+    <string id="sotor_mcm_friends_overlook_hint" text="Волшебник, который достаточно хорошо к вам относится, не обращает внимания на оба отказа выше. Ненавистное ему учение и война по-прежнему в силе." />
+    <string id="sotor_mcm_friend_relation" text="Нужное отношение" />
+    <string id="sotor_mcm_friend_relation_hint" text="Какое отношение к вам нужно волшебнику, чтобы он не смотрел на ваш ранг. 51 — собственная граница игры для друга." />
     <string id="sotor_mcm_spellcraft_attr" text="Атрибут магии" />
     <string id="sotor_mcm_spellcraft_attr_hint" text="Какой атрибут определяет скорость роста навыка Магия. Вступает в силу после перезапуска. По умолчанию используется Интеллект." />
     <string id="sotor_mcm_std_assist" text="Сражаться на стороне ордена" />
@@ -901,7 +955,6 @@
     <string id="sotor_attr_social" text="Общительность" />
     <string id="sotor_attr_vigor" text="Сила" />
     <string id="sotor_blueprint_learned" text="{HERO} изучает {TRAIT}." />
-    <string id="sotor_blueprint_not_kept" text="Книга о {TRAIT} покинула отряд. Ничего не изучено." />
     <string id="sotor_culture_sotor_dryad" text="Лесной дух" />
     <string id="sotor_culture_sotor_skeleton" text="Скелеты" />
     <string id="sotor_enc_hero_tradition_label" text="Традиция" />
@@ -921,11 +974,8 @@
     <string id="sotor_enchanted_default_name" text="{MODIFIER} {ITEM}" />
     <string id="sotor_enchanter_disenchant" text="Расколдовать предмет" />
     <string id="sotor_enchanter_disenchant_done" text="Возвращено: {ITEMS}." />
-    <string id="sotor_enchanter_disenchant_hint" text="Предмет разрушен. Часть реагентов возвращается." />
-    <string id="sotor_enchanter_disenchant_line" text="{ITEM}: вернёт {REFUND}" />
     <string id="sotor_enchanter_disenchant_none" text="У вас нет зачарованных предметов." />
     <string id="sotor_enchanter_disenchant_row_hint" text="Разрушение вернёт: {ITEMS}." />
-    <string id="sotor_enchanter_disenchant_running" text="Вы возвращаете: {ITEMS}." />
     <string id="sotor_enchanter_disenchant_text" text="Выберите зачарованные предметы для расколдовывания. Возвращается половина стоимости каждого реагента, а если предмет изготовили вы сами, то треть." />
     <string id="sotor_enchanter_disenchant_title" text="Расколдовывание" />
     <string id="sotor_enchanter_intro" text="Между лавкой писца и закрытой аптекой вы находите квартал зачарователя {SETTLEMENT_NAME}. Полки заставлены банками с реагентами, а воздух едва уловимо пахнет палёной медью." />
@@ -937,9 +987,7 @@
     <string id="sotor_enchanter_pick_ready" text="Может наложить зачарований: {COUNT}." />
     <string id="sotor_enchanter_pick_text" text="Выберите, кто из вашего отряда применит свои навыки для зачарования снаряжения." />
     <string id="sotor_enchanter_pick_title" text="Выберите зачарователя" />
-    <string id="sotor_enchanter_reagent_line" text="{ITEM}: {PRICE} золота" />
     <string id="sotor_enchanter_refund_nothing" text="ничего" />
-    <string id="sotor_enchanter_refund_row" text="{AMOUNT}  {ITEM}" />
     <string id="sotor_enchanter_screen_locked" text="Пока никто в вашем отряде не знает ни одного зачарования. Книги и мастера могут вас научить." />
     <string id="sotor_enchanter_shop" text="Торговать с зачарователем" />
     <string id="sotor_enchanter_shop_closed" text="Зачарователю нечего продать." />
@@ -954,7 +1002,6 @@
     <string id="sotor_enchanting_no_blueprints_hero" text="{HERO} не знает зачарования для этого предмета." />
     <string id="sotor_enchanting_no_description" text="Описание отсутствует." />
     <string id="sotor_enchanting_no_traits_selected" text="Зачарование не выбрано." />
-    <string id="sotor_enchanting_sort_lore" text="Учение" />
     <string id="sotor_enchanting_sort_name" text="Название" />
     <string id="sotor_enchanting_sort_type" text="Тип" />
     <string id="sotor_enchanting_success" text="Работа удалась. Предмет в вашем инвентаре." />
@@ -1001,6 +1048,10 @@
     <string id="sotor_inventory_item_effects" text="Свойства предмета" />
     <string id="sotor_inventory_magic_item" text="Магический предмет" />
     <string id="sotor_inventory_trait_hint" text="{NAME}: {EFFECT}" />
+    <string id="sotor_inventory_book_known_by" text="Знают: {NAMES}" />
+    <string id="sotor_inventory_book_unknown" text="Пока никто не знает" />
+    <string id="sotor_inventory_book_you" text="Вы" />
+    <string id="sotor_inventory_book_more" text="и ещё {COUNT}" />
     <string id="sotor_inventory_use_item" text="Использовать предмет" />
     <string id="sotor_loot_item_name" text="{MODIFIER} {ITEM}" />
     <string id="sotor_loot_rarity_1" text="Необычный" />
@@ -1038,38 +1089,38 @@
     <string id="sotor_perk_adept_spellcaster_desc" text="Открывает доступ к заклинаниям уровня адепта. Разблокирует возможность изучить Учение некромантии." />
     <string id="sotor_perk_adept_spellcaster_name" text="Опытный чародей" />
     <string id="sotor_perk_arcane_link_desc" text="Любые баффы, наложенные вами на союзного бойца, теперь действуют и на вас, даже если вы вне радиуса действия." />
-    <string id="sotor_perk_arcane_link_desc2" text="Будучи капитаном построения, все бойцы вашего построения наносят на 10% больше магического урона." />
+    <string id="sotor_perk_arcane_link_desc2" text="Будучи капитаном построения, все бойцы вашего построения наносят на {DAMAGE}% больше магического урона." />
     <string id="sotor_perk_arcane_link_name" text="Магическая связь" />
     <string id="sotor_perk_archmage_desc" text="Становитесь Архимагом. Разблокирует ограниченные учения Высшей и Тёмной магии, а также позволяет накладывать два зачарования на один предмет." />
     <string id="sotor_perk_archmage_name" text="Архимаг" />
-    <string id="sotor_perk_catalyst_desc" text="За каждый зачарованный предмет в ваших слотах экипировки вы получаете +5 к Ветрам магии в начале боя." />
-    <string id="sotor_perk_catalyst_desc2" text="Вы получаете +20% к восполнению Ветров магии, пока ждёте в городе." />
+    <string id="sotor_perk_catalyst_desc" text="За каждый зачарованный предмет в ваших слотах экипировки вы получаете +{WINDS} к Ветрам магии в начале боя." />
+    <string id="sotor_perk_catalyst_desc2" text="Вы получаете +{REGEN}% к восполнению Ветров магии, пока ждёте в городе." />
     <string id="sotor_perk_catalyst_name" text="Катализатор" />
-    <string id="sotor_perk_dampener_desc" text="Урон от ваших наносящих урон заклинаний снижен на 15%, но бойцы вашего построения получают на 30% меньше урона от заклинаний." />
-    <string id="sotor_perk_dampener_desc2" text="Вы получаете 5% защитного спасброска." />
+    <string id="sotor_perk_dampener_desc" text="Урон от ваших наносящих урон заклинаний снижен на {DAMAGE}%, но бойцы вашего построения получают на {RESIST}% меньше урона от заклинаний." />
+    <string id="sotor_perk_dampener_desc2" text="Вы получаете {WARD}% защитного спасброска." />
     <string id="sotor_perk_dampener_name" text="Гаситель" />
-    <string id="sotor_perk_efficient_spellcaster_desc" text="Ваши мгновенные заклинания урона и лечения на 20% менее эффективны, но стоят на 30% меньше Ветров магии." />
+    <string id="sotor_perk_efficient_spellcaster_desc" text="Ваши мгновенные заклинания урона и лечения на {EFFECT}% менее эффективны, но стоят на {WINDS}% меньше Ветров магии." />
     <string id="sotor_perk_efficient_spellcaster_name" text="Экономный чародей" />
-    <string id="sotor_perk_improvision_desc" text="Ваши Ветра магии устанавливаются на 25, если в начале боя их было меньше." />
-    <string id="sotor_perk_improvision_desc2" text="+10% к шансу убеждения в разговорах." />
+    <string id="sotor_perk_improvision_desc" text="Ваши Ветра магии устанавливаются на {WINDS}, если в начале боя их было меньше." />
+    <string id="sotor_perk_improvision_desc2" text="+{CHANCE}% к шансу убеждения в разговорах." />
     <string id="sotor_perk_improvision_name" text="Импровизация" />
-    <string id="sotor_perk_librarian_desc" text="Вы получаете на 25% больше опыта магии за чтение заклинаний." />
-    <string id="sotor_perk_librarian_desc2" text="Изучение заклинаний и учений стоит на 50% меньше золота." />
+    <string id="sotor_perk_librarian_desc" text="Вы получаете на {XP}% больше опыта магии за чтение заклинаний." />
+    <string id="sotor_perk_librarian_desc2" text="Изучение заклинаний и учений стоит на {DISCOUNT}% меньше золота." />
     <string id="sotor_perk_librarian_name" text="Библиотекарь" />
     <string id="sotor_perk_master_spellcaster_desc" text="Открывает доступ к заклинаниям уровня мастера." />
     <string id="sotor_perk_master_spellcaster_name" text="Мастер-чародей" />
     <string id="sotor_perk_novice_spellcaster_desc" text="Открывает доступ к начальным заклинаниям." />
     <string id="sotor_perk_novice_spellcaster_name" text="Начинающий чародей" />
-    <string id="sotor_perk_overcaster_desc" text="Ваши мгновенные заклинания урона и лечения на 20% эффективнее, но стоят на 30% больше Ветров магии." />
+    <string id="sotor_perk_overcaster_desc" text="Ваши мгновенные заклинания урона и лечения на {EFFECT}% эффективнее, но стоят на {WINDS}% больше Ветров магии." />
     <string id="sotor_perk_overcaster_name" text="Сверхчародей" />
-    <string id="sotor_perk_selfish_desc" text="Ваши атакующие заклинания наносят вам на 90% меньше урона." />
-    <string id="sotor_perk_selfish_desc2" text="Ваши усиления на себя длятся на 50% дольше." />
+    <string id="sotor_perk_selfish_desc" text="Ваши атакующие заклинания наносят вам на {REDUCTION}% меньше урона." />
+    <string id="sotor_perk_selfish_desc2" text="Ваши усиления на себя длятся на {DURATION}% дольше." />
     <string id="sotor_perk_selfish_name" text="Эгоист" />
-    <string id="sotor_perk_storyteller_desc" text="Каждый спутник в вашем отряде получает 1000 опыта в случайном навыке за день." />
-    <string id="sotor_perk_storyteller_desc2" text="Ваш отряд получает постоянные +5 к боевому духу." />
+    <string id="sotor_perk_storyteller_desc" text="Каждый спутник в вашем отряде получает {XP} опыта в случайном навыке за день." />
+    <string id="sotor_perk_storyteller_desc2" text="Ваш отряд получает постоянные +{MORALE} к боевому духу." />
     <string id="sotor_perk_storyteller_name" text="Сказитель" />
-    <string id="sotor_perk_well_controlled_desc" text="Ваши наносящие урон заклинания причиняют на 30% меньше урона бойцам вашего отряда." />
-    <string id="sotor_perk_well_controlled_desc2" text="Вы получаете 5% преимущества в смоделированных боях." />
+    <string id="sotor_perk_well_controlled_desc" text="Ваши наносящие урон заклинания причиняют на {REDUCTION}% меньше урона бойцам вашего отряда." />
+    <string id="sotor_perk_well_controlled_desc2" text="Вы получаете {ADVANTAGE}% преимущества в смоделированных боях." />
     <string id="sotor_perk_well_controlled_name" text="Точный контроль" />
     <string id="sotor_practice_counter_afflicted" text="Поражено врагов" />
     <string id="sotor_practice_counter_buffed" text="Защищено союзников" />
@@ -1097,6 +1148,10 @@
     <string id="sotor_sb_lbl_casting_level" text="Уровень чародея:" />
     <string id="sotor_sb_lbl_catalyst" text="Катализатор (легендарное снаряжение):" />
     <string id="sotor_sb_lbl_conduit_many" text="Магический канал (зарядов: {COUNT}):" />
+    <string id="sotor_sb_lbl_champion" text="{TROOP}:" />
+    <string id="sotor_sb_val_champion_winds" text="{PCT}% Ветров за убийство" />
+    <string id="sotor_sb_val_champion_drain" text="Рассыпается: {HP} ОЗ/с" />
+    <string id="sotor_sb_val_champion_cd" text="Перезарядка {SEC} с" />
     <string id="sotor_sb_lbl_conduit_one" text="Магический канал (заряд: {COUNT}):" />
     <string id="sotor_sb_lbl_cooldown" text="Перезарядка:" />
     <string id="sotor_sb_lbl_duration" text="Длительность заклинания:" />
@@ -1115,6 +1170,7 @@
     <string id="sotor_sb_lbl_winds_current" text="Текущие Ветра магии:" />
     <string id="sotor_sb_lbl_winds_max" text="Максимум Ветров магии:" />
     <string id="sotor_sb_lbl_winds_recharge" text="Восполнение Ветров магии:" />
+    <string id="sotor_sb_val_no_armor_penalty" text="без штрафа за доспех" />
     <string id="sotor_sb_learning_rate" text="Скорость обучения: x {RATE}" />
     <string id="sotor_sb_val_none" text="Нет" />
     <string id="sotor_shelf_known_hint" text="Вы уже знаете это зачарование." />
@@ -1126,6 +1182,7 @@
     <string id="sotor_spell_AmberSpearThrown" text="Янтарное копьё" />
     <string id="sotor_spell_Apotheosis" text="Апофеоз" />
     <string id="sotor_spell_ArcaneConduit" text="Магический канал" />
+    <string id="sotor_spell_NecromanticChampion" text="Некромантский чемпион" />
     <string id="sotor_spell_AshesAndDust" text="Пепел и прах" />
     <string id="sotor_spell_AuraOfResistance" text="Аура сопротивления" />
     <string id="sotor_spell_Barkskin" text="Кора" />
@@ -1210,6 +1267,12 @@
     <string id="sotor_spell_WindOfDeath" text="Ветер смерти" />
     <string id="sotor_spellbook_needs_master" text="Найдите мастера или спутника, который научит вас" />
     <string id="sotor_spellbook_needs_you_first" text="Никто в вашем клане не знает этого учения" />
+    <string id="sotor_spellbook_spell_find_master" text="Найдите мастера" />
+    <string id="sotor_explain_undead_no_food" text="Нежить (без еды)" />
+    <string id="sotor_explain_undead_no_wages" text="Нежить (без жалованья)" />
+    <string id="sotor_explain_undead_retinue" text="Некромантия (свита нежити)" />
+    <string id="sotor_spellbook_spell_master_note_you" text="Никто в вашем клане не знает этого заклинания. Найдите мастера, который научит вас, или снимите ограничение на обучение." />
+    <string id="sotor_spellbook_spell_master_note_companion" text="Никто другой в вашем клане ещё не знает этого заклинания. Сначала выучите его сами или снимите ограничение на обучение." />
     <string id="sotor_standing_fought_alongside" text="+{AMOUNT} к положению в {TRADITION} за то, что сражались плечом к плечу с {NAME}." />
     <string id="sotor_standing_learn_gained" text="Вы улучшили отношения с {TRADITIONS} и с {LORD_COUNT} лордами, следующими этим традициям." />
     <string id="sotor_standing_learn_lost" text="Вы ухудшили отношения с {TRADITIONS} и с {LORD_COUNT} лордами, следующими этим традициям." />
@@ -1220,10 +1283,11 @@
     <string id="sotor_stat_enchanted_gear" text="Зачарованное снаряжение" />
     <string id="sotor_stealth_attack" text="Скрытая атака!" />
     <string id="sotor_str_accept" text="Принять" />
-    <string id="sotor_str_buy" text="Купить" />
     <string id="sotor_str_cancel" text="Отмена" />
     <string id="sotor_str_ok" text="ОК" />
     <string id="sotor_summon_over_water" text="Нельзя поднимать мёртвых над открытой водой." />
+    <string id="sotor_summon_no_room" text="Поле боя слишком переполнено, чтобы поднять ещё мёртвых. Попробуйте позже." />
+    <string id="sotor_champion_still_fights" text="Ваш чемпион ещё сражается." />
     <string id="sotor_trad_name_beasts" text="Шаманы" />
     <string id="sotor_trad_name_dark" text="Ткачи рока" />
     <string id="sotor_trad_name_death" text="Магистры духов" />
@@ -1362,7 +1426,12 @@
     <string id="sotor_trait_lesser_loot_weapon_reloadspeed_name" text="Аспект перезарядки" />
     <string id="sotor_trait_lesser_loot_weapon_swiftness_name" text="Аспект скорости" />
     <string id="sotor_trait_needs_line" text="Требуется {REQ}." />
-    <string id="sotor_trait_req_lore" text="{LORE} · Spellcraft {THRESHOLD}" />
+    <string id="sotor_voice_sample_1" text="Приветствую, путник. После заката дороги опасны." />
+    <string id="sotor_voice_sample_2" text="Я пережил здесь три зимы, и ни одна не была ласковой." />
+    <string id="sotor_voice_sample_3" text="Неси вино, да поживее." />
+    <string id="sotor_voice_sample_4" text="Это кровь у тебя на сапогах, или ты вляпался во что похуже?" />
+    <string id="sotor_voice_sample_5" text="Помяни моё слово, могильное вече кончится слезами." />
+    <string id="sotor_trait_req_lore" text="{LORE} · Магия {THRESHOLD}" />
     <string id="sotor_trait_req_skill" text="{SKILLS} {THRESHOLD}" />
     <string id="sotor_trait_vc_enchant_bonds_darkness_name" text="Узы тьмы" />
     <string id="sotor_trait_vc_enchant_bulwark_blood_keep_name" text="Оплот Кровавой Крепости" />
@@ -1395,19 +1464,322 @@
     <string id="sotor_trait_we_enchant_trickery_loec_name" text="Хитрость Лоэка" />
     <string id="sotor_trait_we_enchant_trueflight_name" text="Стрелы верного полёта" />
     <string id="sotor_troop_sotor_black_knight" text="Чёрный рыцарь" />
+    <string id="sotor_troop_sotor_crypt_archer" text="Лучник склепа" />
     <string id="sotor_troop_sotor_crypt_guard" text="Страж склепа" />
     <string id="sotor_troop_sotor_crypt_warrior" text="Воин склепа" />
     <string id="sotor_troop_sotor_dryad" text="Дриада" />
+    <string id="sotor_troop_sotor_grave_guard_archer" text="Лучник могильной стражи" />
+    <string id="sotor_troop_sotor_grave_marksman" text="Могильный стрелок" />
     <string id="sotor_troop_sotor_grave_guard_seneschal" text="Сенешаль могильной стражи" />
     <string id="sotor_troop_sotor_grave_guard_spearman" text="Копейщик могильной стражи" />
     <string id="sotor_troop_sotor_grave_guard_warrior" text="Воин могильной стражи" />
     <string id="sotor_troop_sotor_grave_guardian" text="Хранитель могил" />
     <string id="sotor_troop_sotor_hell_knight" text="Адский рыцарь" />
+    <string id="sotor_troop_sotor_skeleton_champion" text="Сержант нежити" />
+    <string id="sotor_troop_sotor_grave_champion" text="Капитан нежити" />
+    <string id="sotor_troop_sotor_dread_champion" text="Маршал нежити" />
+    <string id="sotor_troop_sotor_undead_champion" text="Чемпион нежити" />
     <string id="sotor_troop_sotor_skeleton" text="Скелет" />
+    <string id="sotor_troop_sotor_skeleton_musician" text="Скелет-музыкант" />
+    <string id="sotor_troop_sotor_skeleton_dancer" text="Скелет-танцовщица" />
+    <string id="sotor_troop_sotor_skeleton_archer" text="Скелет-лучник" />
+    <string id="sotor_troop_sotor_skeleton_horse_archer" text="Конный лучник склепа" />
+    <string id="sotor_troop_sotor_grave_horse_archer" text="Могильный конный лучник" />
     <string id="sotor_troop_sotor_skeleton_guard" text="Скелет-страж" />
     <string id="sotor_troop_sotor_skeleton_spearman" text="Скелет-копейщик" />
     <string id="sotor_troop_sotor_skeleton_swordsman" text="Скелет-мечник" />
     <string id="sotor_troop_sotor_skeleton_warrior" text="Скелет-воин" />
     <string id="sotor_ward_revive" text="Оберег Владычицы возвращает вас от смерти." />
-  </strings>
+    <string id="sotor_skel_guard_duty_1" text="Должен... стеречь..." />
+    <string id="sotor_skel_guard_duty_2" text="Служить." />
+    <string id="sotor_skel_guard_duty_3" text="Ворота... держать..." />
+    <string id="sotor_skel_guard_duty_4" text="Должен... стоять." />
+    <string id="sotor_skel_guard_flash_1" text="Мира? ...Нет." />
+    <string id="sotor_skel_guard_flash_2" text="Уже... весна?" />
+    <string id="sotor_skel_guard_flash_3" text="Помню... хлеб..." />
+    <string id="sotor_skel_guard_flash_4" text="Помоги мне... ...Служить." />
+    <string id="sotor_skel_guard_flash_5" text="Дай мне... уснуть..." />
+    <string id="sotor_skel_guard_flash_6" text="Кем... я был..." />
+    <string id="sotor_skel_guard_owner_1" text="Ваши... приказы." />
+    <string id="sotor_skel_guard_owner_2" text="Хозяин..." />
+    <string id="sotor_skel_guard_lowsec_1" text="Ножи... спрятаны..." />
+    <string id="sotor_skel_guard_highsec_1" text="Тихо... тихо..." />
+    <string id="sotor_skel_gate_speak" text="Говори." />
+    <string id="sotor_skel_gate_guilty_1" text="Виновен..." />
+    <string id="sotor_skel_gate_empty" text="Пусто..." />
+    <string id="sotor_skel_gate_pass" text="Проходи." />
+    <string id="sotor_skel_gate_nameless" text="Без имени..." />
+    <string id="sotor_skel_gate_gold" text="Золото..." />
+    <string id="sotor_skel_band_greet" text="Нет хозяина..." />
+    <string id="sotor_skel_band_threat" text="Отдай..." />
+    <string id="sotor_skel_band_pay" text="Золото..." />
+    <string id="sotor_skel_band_paid" text="Уходи..." />
+    <string id="sotor_skel_band_fight" text="К нам..." />
+    <string id="sotor_skel_band_no_surrender" text="Прошу... смерти..." />
+    <string id="sotor_skel_band_surrender" text="Хозяин...?" />
+    <string id="sotor_skel_band_refused" text="Покой... покой..." />
+    <string id="sotor_skel_band_leave_ok" text="Бродить..." />
+    <string id="sotor_skel_band_leave_no" text="Останься..." />
+    <string id="sotor_skel_lads_serve" text="Служить..." />
+    <string id="sotor_restless_dead_name" text="Неупокоенные мертвецы" />
+    <string id="sotor_troop_sotor_rogue_necromancer" text="Некромант" />
+    <string id="sotor_item_sotor_necromancer_hood" text="Капюшон некроманта" />
+    <string id="sotor_item_sotor_necromancer_robe" text="Одеяния некроманта" />
+    <string id="sotor_item_sotor_necromancer_shoulders" text="Наплечники некроманта" />
+    <string id="sotor_item_sotor_necromancer_boots" text="Сапоги некроманта" />
+    <string id="sotor_item_sotor_necromancer_staff" text="Посох некроманта" />
+    <string id="str_nm_staff_001_head" text="Навершие посоха некроманта" />
+    <string id="str_nm_staff_001_handle" text="Древко посоха некроманта" />
+    <string id="sotor_rogue_necro_greet" text="Что тут у нас? Подойди ближе, дай-ка взглянуть на твою плоть." />
+    <string id="sotor_rogue_necro_threat" text="Неси сюда своё золото. Или, может, мне снять с тебя кожу? Мне бы не помешал ещё один плащ..." />
+    <string id="sotor_rogue_necro_pay" text="И сколько же нынче стоит жизнь?" />
+    <string id="sotor_rogue_necro_paid" text="Ступай. И кушай хорошо, дорогуша. Я люблю, когда есть хоть немного мяса." />
+    <string id="sotor_rogue_necro_fight" text="Чудесно. Не волнуйся, я мигом поставлю тебя обратно на ноги." />
+    <string id="sotor_rogue_necro_no_surrender" text="Или что? Ты грозишь мне смертью? Смешно." />
+    <string id="sotor_rogue_necro_surrender" text="Погоди, не будем спешить. У меня ещё столько работы." />
+    <string id="sotor_rogue_necro_refused" text="Нет? Что ж, ладно. Закопай меня в хорошую глубокую яму. Хочу отдыхать как можно дольше." />
+    <string id="sotor_rogue_necro_leave_ok" text="Беги тогда. Рано или поздно мы тебя догоним." />
+    <string id="sotor_rogue_necro_leave_no" text="Уходишь? О нет-нет-нет. Ты ведь только что пришёл." />
+    <string id="sotor_item_sotor_empire_head_helm_bright_wizard_001" text="Шлем пироманта" />
+    <string id="sotor_item_sotor_empire_body_robe_bright_wizard_001" text="Мантия пироманта" />
+    <string id="sotor_item_sotor_empire_shoulder_cape_bright_wizard_001" text="Плащ пироманта" />
+    <string id="sotor_item_sotor_empire_arm_bracers_bright_wizard_001" text="Наручи пироманта" />
+    <string id="sotor_item_sotor_empire_leg_boots_bright_wizard_001" text="Сапоги пироманта" />
+    <string id="sotor_item_sotor_empire_head_hat_light_wizard_001" text="Шляпа иерофанта" />
+    <string id="sotor_item_sotor_empire_body_robe_light_wizard_001" text="Мантия иерофанта" />
+    <string id="sotor_item_sotor_empire_shoulder_pauldron_light_wizard_001" text="Наплечники иерофанта" />
+    <string id="sotor_item_sotor_empire_arm_bracers_light_wizard_001" text="Наручи иерофанта" />
+    <string id="sotor_item_sotor_empire_leg_boots_light_wizard_001" text="Сапоги иерофанта" />
+    <string id="sotor_item_sotor_empire_head_hat_celestial_wizard_001" text="Шляпа астроманта" />
+    <string id="sotor_item_sotor_empire_body_robe_celestial_wizard_001" text="Мантия астроманта" />
+    <string id="sotor_item_sotor_empire_shoulder_pauldron_celestial_wizard_001" text="Наплечники астроманта" />
+    <string id="sotor_item_sotor_empire_arm_bracers_celestial_wizard_001" text="Перчатки астроманта" />
+    <string id="sotor_item_sotor_empire_leg_boots_celestial_wizard_001" text="Сапоги астроманта" />
+    <string id="sotor_item_sotor_empire_head_mask_gold_wizard_001" text="Маска алхимика" />
+    <string id="sotor_item_sotor_empire_body_robe_gold_wizard_001" text="Мантия алхимика" />
+    <string id="sotor_item_sotor_empire_shoulder_cape_gold_wizard_001" text="Плащ алхимика" />
+    <string id="sotor_item_sotor_empire_arm_bracers_gold_wizard_001" text="Перчатки алхимика" />
+    <string id="sotor_item_sotor_empire_leg_boots_gold_wizard_001" text="Сапоги алхимика" />
+    <string id="sotor_item_sotor_empire_head_hat_life_wizard_001" text="Корона друида" />
+    <string id="sotor_item_sotor_empire_body_robe_life_wizard_001" text="Мантия друида" />
+    <string id="sotor_item_sotor_druid_cape" text="Плащ друида" />
+    <string id="sotor_item_sotor_druid_bracers" text="Наручи друида" />
+    <string id="sotor_item_sotor_druid_boots" text="Сапоги друида" />
+    <string id="sotor_item_sotor_druid_garb_f" text="Одеяние друидки" />
+    <string id="sotor_item_sotor_druid_armbands_f" text="Браслеты друидки" />
+    <string id="sotor_item_sotor_empire_head_hat_beast_wizard_001" text="Медвежья шапка шамана" />
+    <string id="sotor_item_sotor_empire_body_robe_beast_wizard_001" text="Мантия шамана" />
+    <string id="sotor_item_sotor_empire_staff_cw_001_combined" text="Посох мастера-астроманта" />
+    <string id="sotor_item_sotor_empire_staff_cw_002_combined" text="Посох астроманта" />
+    <string id="sotor_item_sotor_empire_staff_cw_003_combined" text="Посох астроманта-новичка" />
+    <string id="sotor_item_sotor_empire_staff_bw_001_combined" text="Посох пироманта" />
+    <string id="sotor_item_sotor_empire_staff_bw_002_combined" text="Узорчатый посох пироманта" />
+    <string id="sotor_item_sotor_empire_staff_lw_001_combined" text="Посох иерофанта" />
+    <string id="sotor_item_sotor_empire_staff_lw_002_combined" text="Узорчатый посох иерофанта" />
+    <string id="sotor_item_sotor_empire_staff_lw_003_combined" text="Простой посох иерофанта" />
+    <string id="sotor_item_sotor_empire_staff_metal_001" text="Посох алхимика-новичка" />
+    <string id="sotor_item_sotor_empire_staff_death_003" text="Посох аметистового мага" />
+    <string id="sotor_item_sotor_vc_head_armor_undead_champion" text="Шлем чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_body_armor_undead_champion" text="Доспех чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_cape_armor_undead_champion" text="Плащ чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_arms_armor_undead_champion" text="Латные рукавицы чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_leg_armor_undead_champion" text="Сапоги чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_weapon_thaxe_black_axe_of_krell" text="Древковое оружие чемпиона нежити" />
+    <string id="sotor_item_sotor_vc_weapon_thaxe_undead_champion" text="Секира чемпиона нежити" />
+    <string id="sotor_item_sotor_we_head_crown_exiled_wizard_001" text="Корона хранителя знаний" />
+    <string id="sotor_item_sotor_we_body_armour_exiled_wizard_001" text="Мантия хранителя знаний" />
+    <string id="sotor_item_sotor_we_shoulder_cape_exiled_wizard_001" text="Плащ с капюшоном хранителя знаний" />
+    <string id="sotor_item_sotor_we_arm_rings_exiled_wizard_001" text="Кольца хранителя знаний" />
+    <string id="sotor_item_sotor_we_leg_boots_exiled_wizard_001" text="Сапоги хранителя знаний" />
+    <string id="sotor_item_sotor_we_spellsinger_armor_f" text="Платье хранительницы знаний" />
+    <string id="sotor_item_sotor_we_spellsinger_neck_f" text="Воротник хранительницы знаний" />
+    <string id="sotor_item_sotor_we_spellsinger_arms_f" text="Наручи хранительницы знаний" />
+    <string id="sotor_item_sotor_we_spellsinger_legs_f" text="Поножи хранительницы знаний" />
+    <string id="sotor_item_sotor_we_weapon_staff_exiled_wizard_001" text="Драконий посох хранителя знаний" />
+    <string id="str_exiled_wizard_dragon_staff_001_head" text="Навершие драконьего посоха хранителя знаний" />
+    <string id="str_exiled_wizard_dragon_staff_001_handle" text="Древко драконьего посоха хранителя знаний" />
+    <string id="sotor_item_sotor_chaos_head_hat_chaos_cultist_003" text="Клобук ткача рока" />
+    <string id="sotor_item_sotor_chaos_body_robe_cultist_001" text="Мантия ткача рока" />
+    <string id="sotor_item_sotor_doomweaver_neckguard" text="Горжет ткача рока" />
+    <string id="sotor_item_sotor_doomweaver_gloves" text="Перчатки ткача рока" />
+    <string id="sotor_item_sotor_doomweaver_boots" text="Сапоги ткача рока" />
+    <string id="sotor_item_sotor_vc_weapon_staff_nm_002" text="Посох ткача рока" />
+    <string id="sotor_item_sotor_prophetess_staff_combined" text="Посох пророчицы" />
+    <string id="sotor_item_sotor_empire_weapon_staff_bw_001" text="Боевой посох пироманта" />
+    <string id="sotor_item_sotor_empire_weapon_staff_bw_002" text="Узорчатый боевой посох пироманта" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_001" text="Боевой посох иерофанта" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_002" text="Узорчатый боевой посох иерофанта" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_003" text="Простой боевой посох иерофанта" />
+    <string id="sotor_item_sotor_empire_weapon_staff_cl_001" text="Боевой посох астроманта" />
+    <string id="str_bw_staff_001_head" text="Навершие посоха пироманта" />
+    <string id="str_bw_staff_001_handle" text="Древко посоха пироманта" />
+    <string id="str_bw_staff_002_head" text="Узорчатое навершие посоха пироманта" />
+    <string id="str_bw_staff_002_handle" text="Узорчатое древко посоха пироманта" />
+    <string id="str_empire_celestial_wizard_head" text="Навершие посоха астроманта" />
+    <string id="str_empire_light_wizard_head" text="Навершие посоха иерофанта" />
+    <string id="str_empire_light_wizard_handle" text="Древко посоха иерофанта" />
+    <string id="str_empire_light_wizard_002_head" text="Узорчатое навершие посоха иерофанта" />
+    <string id="str_empire_light_wizard_002_handle" text="Узорчатое древко посоха иерофанта" />
+    <string id="str_empire_light_wizard_003_head" text="Простое навершие посоха иерофанта" />
+    <string id="str_empire_light_wizard_003_handle" text="Простое древко посоха иерофанта" />
+    <string id="sotor_rogue_necro_band_name" text="Некромант-отступник" />
+      <string id="sotor_item_sotor_cairn_wraith_head_001" text="Шлем могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_head_002" text="Шлем могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_head_003" text="Шлем могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_head_004" text="Капюшон могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_head_005" text="Шлем могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_head_006" text="Повязка могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_hands" text="Руки могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_body_001" text="Тело могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_body_002" text="Тело могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_body_003" text="Тело могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_001" text="Лохмотья могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_002" text="Лохмотья могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_003" text="Лохмотья могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_001" text="Мантия могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_002" text="Мантия могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_003" text="Мантия могильного призрака" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_004" text="Мантия могильного призрака" />
+    <string id="sotor_item_sotor_spectral_steed_001" text="Призрачный скакун" />
+    <string id="sotor_item_sotor_spectral_steed_002" text="Призрачный скакун" />
+    <string id="sotor_item_sotor_spectral_steed_003" text="Призрачный скакун" />
+    <string id="sotor_item_sotor_spectral_steed_harness" text="Сбруя призрачного скакуна" />
+    <string id="sotor_item_sotor_raven_scythe" text="Вороновая коса" />
+    <string id="sotor_item_sotor_vampiric_scythe" text="Вампирская коса" />
+    <string id="sotor_item_sotor_wight_king_helm" text="Шлем короля-умертвия" />
+    <string id="sotor_item_sotor_wight_king_armour" text="Доспех короля-умертвия" />
+    <string id="sotor_item_sotor_wight_king_bracers" text="Наручи короля-умертвия" />
+    <string id="sotor_item_sotor_wight_king_boots" text="Сапоги короля-умертвия" />
+    <string id="sotor_item_sotor_wight_king_pauldrons" text="Наплечники короля-умертвия" />
+    <string id="sotor_troop_sotor_cairn_wraith" text="Могильный призрак" />
+    <string id="sotor_troop_sotor_crypt_wraith" text="Склеповый призрак" />
+    <string id="sotor_troop_sotor_hex_wraith" text="Проклятый призрак" />
+    <string id="sotor_troop_sotor_hell_wraith" text="Адский призрак" />
+    <string id="sotor_troop_sotor_wight_king" text="Король-умертвие" />
+    <string id="sotor_rite_opt" text="Принести пленников в жертву" />
+    <string id="sotor_rite_need_prisoners" text="У вас нет пленников для алтаря." />
+    <string id="sotor_rite_pick_title" text="Тёмный обряд" />
+    <string id="sotor_rite_result_entry" text="{COUNT} {NAME}" />
+    <string id="sotor_rite_none" text="Душ оказалось слишком мало, чтобы кого-то призвать." />
+    <string id="sotor_barrow_rites_opt" text="Говорить с мёртвыми" />
+    <string id="sotor_barrow_rites_title" text="Курган" />
+    <string id="sotor_barrow_rites_intro" text="Мертвецы кургана узнают вас и пропускают. Ни одна живая душа не увидит, что вы здесь творите." />
+    <string id="sotor_barrow_raise_opt" text="Поднять мёртвых" />
+    <string id="sotor_barrow_raise_wait" text="Мертвецы кургана шевелятся и встают по вашему слову." />
+    <string id="sotor_barrow_rite_opt" text="Принести пленников в жертву" />
+    <string id="sotor_barrow_leave" text="Уйти" />
+    <string id="sotor_rite_altar" text="Алтарь" />
+    <string id="sotor_rite_altar_empty" text="Положите на алтарь не менее {COUNT} пленников." />
+    <string id="sotor_rite_lord_opt" text="Принести лорда в жертву на алтаре" />
+    <string id="sotor_rite_need_lord" text="У вас нет лорда для алтаря." />
+    <string id="sotor_rite_lord_title" text="Жертва лорда" />
+    <string id="sotor_rite_lord_text" text="Выберите, кого принести в жертву на алтаре." />
+    <string id="sotor_rite_lord_hint" text="{NAME} вступит в ваш клан как лорд-нежить." />
+    <string id="sotor_rite_spared" text="Остальные {COUNT} возвращаются в темницу." />
+    <string id="sotor_troop_sotor_spirit_host" text="Сонм духов" />
+    <string id="sotor_item_sotor_spirit_host_head" text="Голова сонма духов" />
+    <string id="sotor_item_sotor_spirit_host_body" text="Саван сонма духов" />
+    <string id="sotor_item_sotor_spirit_host_hands" text="Руки сонма духов" />
+    <string id="sotor_item_sotor_spirit_host_sickle" text="Серп сонма духов" />
+    <string id="sotor_rite_wait_chant" text="Кровь стекает по камню, пока вы читаете заклинание." />
+    <string id="sotor_rite_rising" text="С алтаря восстают: {RESULT}." />
+    <string id="sotor_rite_recruit_count" text="+{COUNT} {TROOP}" />
+    <string id="sotor_rite_full" text="Ваш отряд полон." />
+    <string id="sotor_champion_possess_name" text="Вселиться в чемпиона" />
+    <string id="sotor_champion_possessed" text="Вы вселились в своего чемпиона. Нажмите клавишу колеса заклинаний, чтобы вернуться в своё тело." />
+    <string id="sotor_undead_refused" text="Ткань судьбы не позволяет вам оборвать нить {NAME}." />
+    <string id="sotor_undead_obituary" text="{OBITUARY} В {YEAR} году {?CHARACTER.GENDER}её{?}его{\?} поднимает из мёртвых {RAISER.LINK}." />
+    <string id="sotor_undead_log" text="{RAISER.LINK} поднимает {HERO.LINK} из мёртвых." />
+    <string id="sotor_undead_log_notice" text="{RAISER.NAME} поднимает {HERO.NAME} из мёртвых." />
+    <string id="sotor_undead_final_death" text="{OBITUARY} В {YEAR} году {?CHARACTER.GENDER}она умерла{?}он умер{\?} окончательно." />
+    <string id="sotor_powers_title" text="Силы" />
+    <string id="sotor_item_sotor_shamshir" text="Шамшир" />
+    <string id="sotor_item_sotor_dancer_dress" text="Платье танцовщицы" />
+    <string id="sotor_trait_sotor_mythic_lich_robe_name" text="Саван Древнего" />
+    <string id="sotor_trait_sotor_mythic_lich_robe_desc" text="20% магическое сопротивление, 15% бонус к магическому урону, 10 к Ветрам магии" />
+    <string id="sotor_trait_sotor_mythic_lich_mantle_name" text="Покров могилы" />
+    <string id="sotor_trait_sotor_mythic_lich_mantle_desc" text="15% физическое сопротивление, 10 к Ветрам магии" />
+    <string id="sotor_pw_lbl_winds_back" text="Возврат Ветров:" />
+    <string id="sotor_pw_val_winds_back" text="{PCT}% ваших Ветров" />
+
+    <string id="sotor_culture_sotor_vampires" text="Вампиры" />
+    <string id="sotor_culture_sotor_vampires_text" text="Благородные мертвецы, что живут кровью живых." />
+    <string id="sotor_power_conduit_desc" text="Направьте Ветра магии, чтобы каждую секунду возвращать часть своих Ветров. Пока вы направляете их, вы двигаетесь медленно и получаете больше урона. Каждый уровень чародея добавляет заряд и смягчает эти недостатки." />
+    <string id="sotor_power_champion_desc" text="Поднимите мёртвого чемпиона, который сражается за вас. Его убийства восполняют ваши Ветра, а в него можно вселиться. Со временем он рассыпается, а после гибели ему нужно время, чтобы восстать снова. Чем выше уровень чародея, тем сильнее чемпион." />
+    <string id="sotor_power_agony" text="Взрыв агонии" />
+    <string id="sotor_power_agony_desc" text="Метните сгусток тьмы, который взрывается при попадании и наносит 80 магического урона. Чем выше Магия, тем шире взрыв." />
+    <string id="sotor_power_req_necromancy" text="Нужно Учение некромантии" />
+    <string id="sotor_power_req_player" text="Эта сила доступна только вам" />
+    <string id="sotor_pw_lbl_name" text="Название силы:" />
+    <string id="sotor_pw_lbl_charges" text="Заряды:" />
+    <string id="sotor_pw_lbl_winds" text="Восполнение Ветров:" />
+    <string id="sotor_pw_val_winds" text="{PCT}% в секунду" />
+    <string id="sotor_pw_lbl_channeling" text="При направлении:" />
+    <string id="sotor_pw_val_slow" text="Замедление {PCT}%" />
+    <string id="sotor_pw_val_weak" text="Уязвимость {PCT}%" />
+    <string id="sotor_pw_val_spell_dmg" text="+{PCT}% к урону заклинаний" />
+    <string id="sotor_pw_val_cd_resets" text="{COUNT} сек., сброс заклинаний" />
+    <string id="sotor_pw_lbl_champion" text="Ранг:" />
+    <string id="sotor_pw_lbl_health" text="Здоровье:" />
+    <string id="sotor_pw_lbl_crumbles" text="Распад:" />
+    <string id="sotor_pw_val_hp_sec" text="{HP} здоровья в секунду" />
+    <string id="sotor_sb_val_champion_nodrain" text="Не рассыпается" />
+    <string id="sotor_pw_val_never" text="Никогда" />
+    <string id="sotor_pw_lbl_winds_kill" text="Ветра за убийство:" />
+    <string id="sotor_pw_val_winds_kill" text="{PCT}% ваших Ветров" />
+    <string id="sotor_pw_lbl_damage" text="Урон:" />
+    <string id="sotor_pw_lbl_radius" text="Радиус взрыва:" />
+    <string id="sotor_sb_lbl_agony" text="Взрыв агонии:" />
+    <string id="sotor_sb_val_agony_dmg" text="{DMG} магии" />
+    <string id="sotor_sb_val_agony_radius" text="взрыв {M} м" />
+    <string id="sotor_sb_val_agony_cd" text="Перезарядка {SEC} с" />
+    <string id="sotor_pw_lbl_duration" text="Длительность:" />
+    <string id="sotor_pw_lbl_in_mist" text="В тумане:" />
+    <string id="sotor_pw_val_untouchable" text="Вас никто не видит и ничто не ранит" />
+    <string id="sotor_pw_desc_agony" text="Метните сгусток тьмы, который взрывается при попадании, наносит 80 магического урона и оставляет пораженных гореть в огне Пустоты. Магия и Плутовство расширяют взрыв." />
+    <string id="sotor_pw_val_metres" text="{M} м" />
+    <string id="sotor_pw_lbl_regain" text="Восполнение:" />
+    <string id="sotor_pw_val_regain" text="{HP} здоровья и {WINDS} Ветров магии в секунду" />
+
+    <string id="sotor_troopinfo_title" text="Свойства отряда" />
+    <string id="sotor_troopinfo_health" text="Здоровье" />
+    <string id="sotor_troopinfo_dmg_melee" text="Урон в ближнем бою" />
+    <string id="sotor_troopinfo_dmg_polearm" text="Урон древковым оружием" />
+    <string id="sotor_troopinfo_dmg_ranged" text="Урон в дальнем бою" />
+    <string id="sotor_troopinfo_amplification" text="Усиление урона" />
+    <string id="sotor_troopinfo_resistances" text="Сопротивление урону" />
+    <string id="sotor_troopinfo_ward" text="Защитный спасбросок" />
+    <string id="sotor_troopinfo_type_physical" text="Физический" />
+    <string id="sotor_troopinfo_type_magical" text="Магический" />
+    <string id="sotor_troopinfo_type_fire" text="Огненный" />
+    <string id="sotor_troopinfo_type_holy" text="Священный" />
+    <string id="sotor_troopinfo_type_lightning" text="Молния" />
+    <string id="sotor_troopinfo_type_frost" text="Ледяной" />
+    <string id="sotor_troopinfo_attr_undead" text="Нежить: без жалованья и еды" />
+    <string id="sotor_troopinfo_attr_crumble" text="Рассыпается в прах, а не бежит" />
+    <string id="sotor_troopinfo_attr_unbreakable" text="Несокрушимый: никогда не бежит с поля боя" />
+    <string id="sotor_troopinfo_attr_bloodkeep" text="Нужен доспех Кровавого рыцаря" />
+    <string id="sotor_troopinfo_attr_caster" text="Владеет всем Учением некромантии" />
+
+    <string id="sotor_item_sotor_fire_balls" text="Огненные шары" />
+
+    <string id="sotor_item_sotor_champion_helmet" text="Шлем чемпиона" />
+    <string id="sotor_item_sotor_champion_armor" text="Доспех чемпиона" />
+    <string id="sotor_item_sotor_champion_pauldrons" text="Наплечники чемпиона" />
+    <string id="sotor_item_sotor_champion_gauntlets" text="Латные рукавицы чемпиона" />
+    <string id="sotor_item_sotor_champion_boots" text="Сапоги чемпиона" />
+    <string id="sotor_item_sotor_champion_greatsword" text="Двуручный меч чемпиона" />
+    <string id="sotor_item_sotor_gravemoot_juice" text="Сок" />
+    <string id="sotor_item_sotor_gravemoot_nehushtan" text="Нехуштан" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_name" text="Медный змей" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_desc" text="30% дополнительного урона заклинаний, 35% дополнительного радиуса заклинаний" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_live_name" text="Взгляни и живи" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_live_desc" text="Каждое сотворённое заклинание исцеляет вас на свою цену в Ветрах" />
+    <string id="sotor_spell_CometOfSigmar" text="Комета Зигмара" />
+    <string id="sotor_spell_HealingHand" text="Исцеляющая длань" />
+    <string id="sotor_spell_ArmourOfRighteousness" text="Доспех праведности" />
+    <string id="sotor_spell_Vanquish" text="Сокрушение" />
+    <string id="sotor_trait_holy_weapon_30_name" text="Освящённое оружие" />
+    <string id="sotor_trait_holy_weapon_30_desc" text="Ваше оружие благословлено. Оно наносит на 30% больше урона святостью." />
+</strings>
 </base>

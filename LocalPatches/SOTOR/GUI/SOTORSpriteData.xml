@@ -43,6 +43,18 @@
       <SpriteSheetCount>1</SpriteSheetCount>
       <SpriteSheetSize ID="1" Width="128" Height="128" />
     </SpriteCategory>
+    <SpriteCategory>
+      <Name>ui_sotor_book</Name>
+      <AlwaysLoad />
+      <SpriteSheetCount>1</SpriteSheetCount>
+      <SpriteSheetSize ID="1" Width="2048" Height="2048" />
+    </SpriteCategory>
+    <SpriteCategory>
+      <Name>ui_sotor_troopinfo</Name>
+      <AlwaysLoad />
+      <SpriteSheetCount>1</SpriteSheetCount>
+      <SpriteSheetSize ID="1" Width="256" Height="256" />
+    </SpriteCategory>
   </SpriteCategories>
   <SpriteParts>
     <SpritePart>
@@ -2763,6 +2775,42 @@
       <SheetY>0</SheetY>
       <CategoryName>ui_sotor_menu</CategoryName>
     </SpritePart>
+    <SpritePart>
+      <SheetID>1</SheetID>
+      <Name>sotor_powers_tab</Name>
+      <Width>117</Width>
+      <Height>184</Height>
+      <SheetX>0</SheetX>
+      <SheetY>0</SheetY>
+      <CategoryName>ui_sotor_book</CategoryName>
+    </SpritePart>
+    <SpritePart>
+      <SheetID>1</SheetID>
+      <Name>spellbook_rightside_low</Name>
+      <Width>1084</Width>
+      <Height>768</Height>
+      <SheetX>0</SheetX>
+      <SheetY>768</SheetY>
+      <CategoryName>ui_sotor_book</CategoryName>
+    </SpritePart>
+    <SpritePart>
+      <SheetID>1</SheetID>
+      <Name>sotor_troop_info_icon</Name>
+      <Width>45</Width>
+      <Height>45</Height>
+      <SheetX>0</SheetX>
+      <SheetY>0</SheetY>
+      <CategoryName>ui_sotor_troopinfo</CategoryName>
+    </SpritePart>
+    <SpritePart>
+      <SheetID>1</SheetID>
+      <Name>sotor_troop_info_icon_large</Name>
+      <Width>100</Width>
+      <Height>100</Height>
+      <SheetX>100</SheetX>
+      <SheetY>0</SheetY>
+      <CategoryName>ui_sotor_troopinfo</CategoryName>
+    </SpritePart>
   </SpriteParts>
   <Sprites>
     <GenericSprite>
@@ -3984,6 +4032,22 @@
     <GenericSprite>
       <Name>sotor_graveyard_icon</Name>
       <SpritePartName>sotor_graveyard_icon</SpritePartName>
+    </GenericSprite>
+    <GenericSprite>
+      <Name>sotor_powers_tab</Name>
+      <SpritePartName>sotor_powers_tab</SpritePartName>
+    </GenericSprite>
+    <GenericSprite>
+      <Name>spellbook_rightside_low</Name>
+      <SpritePartName>spellbook_rightside_low</SpritePartName>
+    </GenericSprite>
+    <GenericSprite>
+      <Name>sotor_troop_info_icon</Name>
+      <SpritePartName>sotor_troop_info_icon</SpritePartName>
+    </GenericSprite>
+    <GenericSprite>
+      <Name>sotor_troop_info_icon_large</Name>
+      <SpritePartName>sotor_troop_info_icon_large</SpritePartName>
     </GenericSprite>
   </Sprites>
 </SpriteData>

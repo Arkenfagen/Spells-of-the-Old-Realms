@@ -33,6 +33,7 @@ namespace SOTOR.CampaignBehaviors
                 var skills = Skills.All;
                 if (skills == null || skills.Count == 0) return;
 
+                float xp = SotorPerkValues.StorytellerCompanionXp;
                 int taught = 0;
                 for (int i = 0; i < roster.Count; i++)
                 {
@@ -41,11 +42,11 @@ namespace SOTOR.CampaignBehaviors
                     var hero = character.HeroObject;
                     if (hero == null || hero == leader) continue;
                     var skill = skills[MBRandom.RandomInt(skills.Count)];
-                    hero.AddSkillXp(skill, 1000f);
+                    hero.AddSkillXp(skill, xp);
                     taught++;
                 }
                 if (taught > 0)
-                    SotorLog.Info($"Storyteller: 1000 XP to {taught} companion(s), each in a random skill");
+                    SotorLog.Info($"Storyteller: {xp:0.##} XP to {taught} companion(s), each in a random skill");
             }
             catch (Exception ex)
             {
@@ -64,7 +65,7 @@ namespace SOTOR.CampaignBehaviors
                 if (SotorPerks.StoryTeller == null) return;
                 var leader = mobileParty?.LeaderHero;
                 if (leader == null || !leader.GetPerkValue(SotorPerks.StoryTeller)) return;
-                __result.Add(5f, SotorPerks.StoryTeller.Name);
+                __result.Add(SotorPerkValues.StorytellerMorale, SotorPerks.StoryTeller.Name);
             }
             catch (Exception ex)
             {

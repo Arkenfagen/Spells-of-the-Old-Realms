@@ -23,6 +23,27 @@ namespace SOTOR.CampaignBehaviors
 
             CampaignEvents.OnPlayerBattleEndEvent.AddNonSerializedListener(this, OnMapEventEnded);
 
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ =>
+            {
+                SotorSkeletonFreeUpgrades.Ensure();
+
+                SotorFreedUndeadPatch.Ensure();
+
+                SotorStealthSummonPatch.Ensure();
+
+                SotorRogueNecromancerSurvival.Ensure();
+
+                SotorUnclaimedDead.Ensure();
+
+                SotorSkeletonGuardLines.Ensure();
+
+                SotorSkeletonDeserters.Ensure();
+
+                SotorFourberieCompat.Ensure();
+
+                SotorSpectralDead.RetireWightKings();
+            });
+
         }
 
         public override void SyncData(IDataStore dataStore) { }
@@ -79,6 +100,8 @@ namespace SOTOR.CampaignBehaviors
 
                 PlayerEncounter.Current.RosterToReceiveLootMembers.AddToCounts(troop, raised, false, 0, 0, true, -1);
                 SotorLog.Info($"RaiseDead: raised {raised} skeleton(s) (raiser '{raiser.Name}', chance {chance:P0}).");
+
+                SotorUnclaimedDead.NoteOffered(troop, raised, MobileParty.MainParty.Position);
             }
         }
 
@@ -232,7 +255,9 @@ namespace SOTOR.CampaignBehaviors
         public static float GetRaiseDeadChance(Hero hero)
         {
             if (!CanRaiseDead(hero)) return 0f;
-            return MBMath.ClampFloat(SpellcraftOf(hero) * 0.005f, 0.05f, 0.70f);
+
+            float bonus = SotorMythicHooks.RaiseChanceBonus(hero);
+            return MBMath.ClampFloat(SpellcraftOf(hero) * 0.005f, 0.05f, 0.70f) + bonus;
         }
 
         private static int SpellcraftOf(Hero hero)
@@ -378,9 +403,16 @@ namespace SOTOR.CampaignBehaviors
             {
                 var mp = mep.Party?.MobileParty;
                 if (mp == null || result.Contains(mp)) continue;
+                if (IsRotOthersAiParty(mp)) continue;
                 if (BestRaiserOf(mp) != null) result.Add(mp);
             }
             return result;
+        }
+
+        public static bool IsRotOthersAiParty(MobileParty party)
+        {
+            if (party == null || party == MobileParty.MainParty) return false;
+            return party.ActualClan?.Culture?.StringId == SotorUndead.RotOthersCultureId;
         }
 
         public static int PoolFor(int corpses, float share)

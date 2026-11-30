@@ -89,6 +89,7 @@ namespace SOTOR.CampaignBehaviors
             _relationPenaltyApplied = false;
             _refusalOutcome = TeachOutcome.CanNegotiate;
             _lastLoggedRefusal = TeachOutcome.CanNegotiate;
+            _lastLoggedFriendshipWaiver = TeachOutcome.CanNegotiate;
             _lastLoggedRung = null;
             _lastLoggedSpellList = null;
             _askMode = AskMode.Lore;
@@ -860,6 +861,7 @@ namespace SOTOR.CampaignBehaviors
             var info = hero.GetExtendedInfo();
             if (info == null || info.HasLore(loreId)) return;
             info.AddLore(loreId);
+            if (hero == Hero.MainHero) AbilitySystem.SotorLearnedBanner.Lore(loreId);
         }
 
         private static void GrantSingleSpell(Hero hero, string abilityId)
@@ -867,7 +869,11 @@ namespace SOTOR.CampaignBehaviors
             if (hero == null || abilityId == null) return;
             var info = hero.GetExtendedInfo();
             if (info == null) return;
-            if (!info.HasSpell(abilityId)) info.AddSpell(abilityId);
+            if (!info.HasSpell(abilityId))
+            {
+                info.AddSpell(abilityId);
+                if (hero == Hero.MainHero) AbilitySystem.SotorLearnedBanner.Spell(abilityId);
+            }
             if (!hero.HasAbility(abilityId)) hero.AddAbility(abilityId);
         }
 
@@ -988,16 +994,52 @@ namespace SOTOR.CampaignBehaviors
                 houseTrad, SotorRivalSeeder.TeachableTraditions(Hero.MainHero));
 
             int masterTier = master.Clan?.Tier ?? 0;
+            int playerTier = Clan.PlayerClan?.Tier ?? 0;
 
-            return SotorTeachingLogic.Resolve(
+            int masterRank = ArcaneRank(master);
+            int playerRank = PlayerCasterLevel();
+            bool loremaster = PlayerIsFullLoremaster();
+
+            int relation = (int)master.GetRelationWithPlayer();
+
+            int friendAt = SotorSettings.TeachFriendsOverlookRank ? SotorSettings.TeachFriendshipRelation : int.MaxValue;
+            bool refuseClans = SotorSettings.TeachRefuseSmallerClans;
+            bool refuseCasters = SotorSettings.TeachRefuseWeakerCasters;
+
+            var outcome = SotorTeachingLogic.Resolve(
                 atWar, houseTrad, playerHostile, masterKnowsLore: hasSomethingToTeach,
                 masterClanTier: masterTier,
-                playerClanTier: Clan.PlayerClan?.Tier ?? 0,
+                playerClanTier: playerTier,
+                masterCasterLevel: masterRank,
+                playerCasterLevel: playerRank,
+                playerMasteredHighMagic: loremaster,
+                relation: relation,
+                friendshipMinRelation: friendAt,
+                refuseSmallerClans: refuseClans,
+                refuseWeakerCasters: refuseCasters);
 
-                masterCasterLevel: ArcaneRank(master),
-                playerCasterLevel: PlayerCasterLevel(),
-                playerMasteredHighMagic: PlayerIsFullLoremaster());
+            if (SotorTeachingLogic.FriendshipWaivesRank(relation, friendAt))
+            {
+                var withoutFriendship = SotorTeachingLogic.Resolve(
+                    atWar, houseTrad, playerHostile, masterKnowsLore: hasSomethingToTeach,
+                    masterClanTier: masterTier, playerClanTier: playerTier,
+                    masterCasterLevel: masterRank, playerCasterLevel: playerRank,
+                    playerMasteredHighMagic: loremaster, relation: relation,
+                    friendshipMinRelation: int.MaxValue,
+                    refuseSmallerClans: refuseClans, refuseWeakerCasters: refuseCasters);
+                if (withoutFriendship != outcome && withoutFriendship != _lastLoggedFriendshipWaiver)
+                {
+                    _lastLoggedFriendshipWaiver = withoutFriendship;
+                    SotorLog.Info($"RivalTeach: {master.Name} would refuse ({withoutFriendship}) but relation {relation} "
+                                  + $">= {friendAt} waives it -> {outcome} "
+                                  + $"(masterTier={masterTier}, playerTier={playerTier}, masterRank={masterRank}, "
+                                  + $"playerRank={playerRank}).");
+                }
+            }
+            return outcome;
         }
+
+        private TeachOutcome _lastLoggedFriendshipWaiver = TeachOutcome.CanNegotiate;
 
         private static string LoremasterRefusalOrNull(Hero master)
         {

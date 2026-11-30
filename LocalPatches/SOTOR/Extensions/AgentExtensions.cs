@@ -82,6 +82,18 @@ namespace SOTOR.Extensions
                 return apprenticeAbilities;
             }
 
+            var rogueAbilities = SOTOR.AbilitySystem.SotorRogueNecromancer.AbilitiesFor(agent);
+            if (rogueAbilities != null)
+            {
+                return rogueAbilities;
+            }
+
+            var priestAbilities = SOTOR.AbilitySystem.SotorWitchHunterCasters.AbilitiesFor(agent);
+            if (priestAbilities != null)
+            {
+                return priestAbilities;
+            }
+
             var hero = agent?.GetHero();
             if (hero != null)
             {
@@ -90,9 +102,23 @@ namespace SOTOR.Extensions
                 {
                     var list = new List<string>(info.SelectedAbilities);
 
-                    if (!SOTOR.SotorSettings.EnableArcaneConduit)
+                    if (!SOTOR.AbilitySystem.SotorNecromanticChampionHelper.IsConduitActive(hero))
                     {
                         list.RemoveAll(id => id == SOTOR.AbilitySystem.SotorArcaneConduitHelper.AbilityId);
+                    }
+                    if (!SOTOR.AbilitySystem.SotorNecromanticChampionHelper.IsChampionActive(hero))
+                    {
+                        list.RemoveAll(id => id == SOTOR.AbilitySystem.SotorNecromanticChampionHelper.AbilityId);
+                    }
+
+                    foreach (var mythic in SOTOR.AbilitySystem.SotorMythicPowers.WheelPowers)
+                    {
+                        list.RemoveAll(id => id == mythic);
+                        if (SOTOR.AbilitySystem.SotorPowers.Holds(hero, mythic)
+                            && SOTOR.AbilitySystem.AbilityFactory.GetTemplate(mythic) != null)
+                        {
+                            list.Insert(0, mythic);
+                        }
                     }
                     return list;
                 }
@@ -108,6 +134,18 @@ namespace SOTOR.Extensions
             if (apprenticeAttributes != null)
             {
                 return apprenticeAttributes;
+            }
+
+            var rogueAttributes = SOTOR.AbilitySystem.SotorRogueNecromancer.AttributesFor(agent);
+            if (rogueAttributes != null)
+            {
+                return rogueAttributes;
+            }
+
+            var priestAttributes = SOTOR.AbilitySystem.SotorWitchHunterCasters.AttributesFor(agent);
+            if (priestAttributes != null)
+            {
+                return priestAttributes;
             }
 
             var list = new List<string>();

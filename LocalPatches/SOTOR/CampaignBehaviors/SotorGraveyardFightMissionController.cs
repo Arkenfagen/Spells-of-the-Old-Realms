@@ -51,7 +51,7 @@ namespace SOTOR.CampaignBehaviors
 
             try
             {
-                Mission.Scene.SetAtmosphereWithName("sotor_graveyard_night");
+                Mission.Scene.SetAtmosphereWithName(SotorGraveyardBehavior.NightAtmosphere);
             }
             catch (System.Exception ex) { SotorLog.Warn($"[SOTOR] graveyard SetAtmosphereWithName failed: {ex.Message}"); }
         }

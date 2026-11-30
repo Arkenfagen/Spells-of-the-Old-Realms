@@ -325,10 +325,12 @@ namespace SOTOR.CampaignBehaviors
                 EnsureWandererSkill();
                 int undead = SeedNecromancerArmies();
 
+                int conduits = EnsureNpcArcaneConduit();
+
                 if (!routine) AbilitySystem.Rivals.SotorRivalOverrides.WriteLookupFile();
 
                 if (routine && lordCasters == 0 && memberOnly == 0 && pinned == 0 && houseSchools == 0
-                    && archmages == 0 && wanderers == 0 && undead == 0)
+                    && archmages == 0 && wanderers == 0 && undead == 0 && conduits == 0)
                 {
                     LastBuiltFingerprint = RivalSettingsFingerprint();
                     return;
@@ -337,7 +339,7 @@ namespace SOTOR.CampaignBehaviors
                 SotorLog.Info(
                     $"RivalCasters seeded ({reason}): {lordCasters} lord caster(s), {memberOnly} hidden Dark/High master(s), " +
                     $"{pinned} from player pins, " +
-                    $"{archmages} forced to Archmage, {houseSchools} given a house school, {wanderers} tavern caster(s), {undead} skeleton(s) into necromancer parties. " +
+                    $"{archmages} forced to Archmage, {houseSchools} given a house school, {wanderers} tavern caster(s), {undead} skeleton(s) into necromancer parties, {conduits} given Arcane Conduit. " +
                     $"LordShare={SotorSettings.RivalCasterLordShare}% " +
                     $"WandererShare={SotorSettings.RivalCasterWandererShare}% MemberOnlyChance={SotorSettings.RivalMemberOnlyLoreClanChance}%.");
                 LastBuiltFingerprint = RivalSettingsFingerprint();
@@ -346,6 +348,20 @@ namespace SOTOR.CampaignBehaviors
             {
                 SotorLog.Error($"RivalCasters seeding failed ({reason}): {ex.GetType().Name}: {ex.Message}");
             }
+        }
+
+        private int EnsureNpcArcaneConduit()
+        {
+            int count = 0;
+            foreach (var hero in Hero.AllAliveHeroes)
+            {
+                if (hero == null || hero.IsChild || !hero.IsAbilityUser()) continue;
+                if (SOTOR.Extensions.ExtendedInfoSystem.ExtendedInfoManager.IsPlayerSideCaster(hero)) continue;
+                var lores = hero.GetExtendedInfo()?.AcquiredLores;
+                if (lores == null || lores.Count == 0) continue;
+                if (SotorRivalSeeder.EnsureArcaneConduit(hero)) count++;
+            }
+            return count;
         }
 
         private int SeedLords(bool quiet = false)
@@ -550,6 +566,11 @@ namespace SOTOR.CampaignBehaviors
                     bool memberOnlyPin = SotorRivalSeeder.HasMemberOnlyPin(hero);
 
                     string everydayLoreId = SotorRivalSeeder.SeededLoreFor(hero, clan);
+
+                    if (everydayLoreId == null && clan == null && hero.IsWanderer && !memberOnlyPin)
+                    {
+                        everydayLoreId = SotorTraditions.LoreIdFor(SotorRivalSeeder.WandererLoreTradition(hero));
+                    }
                     if (everydayLoreId == null && !memberOnlyPin)
                     {
                         SotorLog.Warn($"RivalCaster pin '{pin.IdOrName}': {hero.Name} has no clan to take a "
@@ -1079,7 +1100,13 @@ namespace SOTOR.CampaignBehaviors
                 {
                     continue;
                 }
-                var trad = SotorRivalSeeder.WandererTradition(hero);
+
+                if (AbilitySystem.Rivals.SotorRivalOverrides.IsMundaneCulture(hero.Culture))
+                {
+                    continue;
+                }
+
+                var trad = SotorRivalSeeder.WandererLoreTradition(hero);
                 string loreId = SotorTraditions.LoreIdFor(trad);
 
                 if (loreId == null || SotorRivalSeeder.HasLore(hero, loreId))

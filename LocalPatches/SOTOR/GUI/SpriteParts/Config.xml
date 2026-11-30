@@ -18,4 +18,10 @@
   <SpriteCategory Name="ui_sotor_menu">
     <AlwaysLoad/>
   </SpriteCategory>
+  <SpriteCategory Name="ui_sotor_book">
+    <AlwaysLoad/>
+  </SpriteCategory>
+  <SpriteCategory Name="ui_sotor_troopinfo">
+    <AlwaysLoad/>
+  </SpriteCategory>
 </Config>

@@ -21,6 +21,8 @@ namespace SOTOR.Items
         public abstract void OnHit(Agent attackingAgent, Agent attackedAgent, in Blow blow,
             in MissionWeapon missionWeapon, in AttackCollisionData collisionData);
 
+        private static readonly Dictionary<string, float> _lastTold = new Dictionary<string, float>();
+
         protected static void TriggerEffect(string effectId, Vec3 position, Agent triggerer, Agent singleTarget = null)
         {
             var template = TriggeredEffectManager.GetTemplate(effectId);
@@ -29,6 +31,18 @@ namespace SOTOR.Items
                 SotorLog.Warn($"Weapon hit script: unknown triggered effect '{effectId}'");
                 return;
             }
+
+            try
+            {
+                string key = effectId + "|" + (triggerer?.Index ?? -1);
+                float now = Mission.Current?.CurrentTime ?? 0f;
+                if (!_lastTold.TryGetValue(key, out float at) || now - at > 5f)
+                {
+                    _lastTold[key] = now;
+                    SotorLog.Info($"Enchantment: '{effectId}' set off by {triggerer?.Name ?? "?"}{(triggerer != null && triggerer.IsMainAgent ? " (YOU)" : "")} at ({position.x:0.0}, {position.y:0.0}).");
+                }
+            }
+            catch { }
             var effect = new TriggeredEffect(template);
             if (singleTarget != null)
             {
@@ -66,8 +80,8 @@ namespace SOTOR.Items
 
         protected static bool IsUndeadAgent(Agent agent)
         {
-            var culture = agent?.Character?.Culture;
-            return culture != null && culture.StringId == "sotor_skeleton";
+
+            return AbilitySystem.SotorUndead.IsUndeadAgent(agent);
         }
 
         protected static int DamageOf(in Blow blow, in AttackCollisionData collisionData)

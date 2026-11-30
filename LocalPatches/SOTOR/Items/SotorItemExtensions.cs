@@ -72,7 +72,8 @@ namespace SOTOR.Items
                 if (t.AdditionalDamageTuple != null && t.AdditionalDamageTuple.DamageType == damageType)
                     sum += t.AdditionalDamageTuple.Percent;
             }
-            return sum;
+
+            return sum + SotorNehushtan.SpellDamageBonus(agent);
         }
 
         public static float SumItemResist(Agent victim, DamageType damageType)
@@ -135,6 +136,12 @@ namespace SOTOR.Items
                 if (t.AdditionalDamageTuple != null && t.AdditionalDamageTuple.DamageType != DamageType.Invalid)
                     addByType[(int)t.AdditionalDamageTuple.DamageType] += t.AdditionalDamageTuple.Percent;
             }
+
+            SOTOR.AbilitySystem.SotorSpectralDead.AddInnateAttack(attacker, ampByType);
+
+            SotorMythicHooks.AddInnateAttack(attacker, ampByType);
+
+            SOTOR.AbilitySystem.SotorWitchHunters.AddInnateAttack(attacker, ampByType);
         }
 
         public static void SumResistTuples(Agent victim, float[] resistByType)
@@ -150,6 +157,12 @@ namespace SOTOR.Items
                 if (t.ResistanceTuple != null && t.ResistanceTuple.ResistedDamageType != DamageType.Invalid)
                     resistByType[(int)t.ResistanceTuple.ResistedDamageType] += t.ResistanceTuple.ReductionPercent;
             }
+
+            SOTOR.AbilitySystem.SotorSpectralDead.AddInnateResist(victim, resistByType);
+
+            SotorMythicHooks.AddInnateResist(victim, resistByType);
+
+            SOTOR.AbilitySystem.SotorWitchHunters.AddInnateResist(victim, resistByType);
         }
 
         public static float SumWieldedStat(Agent agent, SotorItemTraitStatType stat, bool rangedOnly = false, bool meleeOnly = false)

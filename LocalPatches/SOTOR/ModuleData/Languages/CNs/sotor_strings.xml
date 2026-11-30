@@ -6,8 +6,8 @@
   </tags>
   <strings>
 
+    <string id="str_item_category.sotor_dragon_blood" text="龙血" />
     <string id="sotor_blueprint_learned" text="{HERO}学会了{TRAIT}。" />
-    <string id="sotor_blueprint_not_kept" text="记载{TRAIT}的典籍离开了你的队伍，你什么也没学到。" />
     <string id="sotor_commission_deliver_text" text="选择要交出的物品，它将作为你学艺的报酬被留下。" />
     <string id="sotor_commission_deliver_title" text="呈上你的作品" />
     <string id="sotor_commission_delivered_msg" text="你把{ITEM}交给了{MASTER}。" />
@@ -54,11 +54,8 @@
     <string id="sotor_enchanted_default_name" text="{MODIFIER}{ITEM}" />
     <string id="sotor_enchanter_disenchant" text="解除物品附魔" />
     <string id="sotor_enchanter_disenchant_done" text="回收了{ITEMS}。" />
-    <string id="sotor_enchanter_disenchant_hint" text="物品会被拆解，你能取回部分材料。" />
-    <string id="sotor_enchanter_disenchant_line" text="{ITEM} - 返还{REFUND}" />
     <string id="sotor_enchanter_disenchant_none" text="你身上没有任何带附魔的物品。" />
     <string id="sotor_enchanter_disenchant_row_hint" text="拆解此物将返还{ITEMS}。" />
-    <string id="sotor_enchanter_disenchant_running" text="你回收了{ITEMS}。" />
     <string id="sotor_enchanter_disenchant_text" text="选择要拆解的附魔物品。每种材料成本会返还一半，若是你亲手打造的物品则返还三分之一。" />
     <string id="sotor_enchanter_disenchant_title" text="解除附魔" />
     <string id="sotor_enchanter_intro" text="在一家书吏铺子与一间关着门的药材铺之间，你找到了{SETTLEMENT_NAME}的附魔坊。架子上摆满了装材料的罐子，空气中隐约飘着烧焦铜器的气味。" />
@@ -70,9 +67,7 @@
     <string id="sotor_enchanter_pick_ready" text="能够施展{COUNT}种附魔。" />
     <string id="sotor_enchanter_pick_text" text="选择队伍中由谁施展技艺为装备附魔。" />
     <string id="sotor_enchanter_pick_title" text="选择附魔师" />
-    <string id="sotor_enchanter_reagent_line" text="{ITEM} - {PRICE}金币" />
     <string id="sotor_enchanter_refund_nothing" text="无" />
-    <string id="sotor_enchanter_refund_row" text="{AMOUNT}  {ITEM}" />
     <string id="sotor_enchanter_screen_locked" text="你队伍中还没有人知晓任何附魔。典籍与大师都能教你。" />
     <string id="sotor_enchanter_shop" text="与附魔师交易" />
     <string id="sotor_enchanter_shop_closed" text="附魔师这里没有可卖的东西。" />
@@ -87,7 +82,6 @@
     <string id="sotor_enchanting_no_blueprints_hero" text="{HERO}不知晓适合此物品的附魔。" />
     <string id="sotor_enchanting_no_description" text="暂无描述。" />
     <string id="sotor_enchanting_no_traits_selected" text="未选择任何附魔。" />
-    <string id="sotor_enchanting_sort_lore" text="法门" />
     <string id="sotor_enchanting_sort_name" text="名称" />
     <string id="sotor_enchanting_sort_type" text="类型" />
     <string id="sotor_enchanting_success" text="附魔成功了，物品已放入你的物品栏。" />
@@ -146,6 +140,10 @@
     <string id="sotor_inventory_item_effects" text="物品效果" />
     <string id="sotor_inventory_magic_item" text="魔法物品" />
     <string id="sotor_inventory_trait_hint" text="{NAME}：{EFFECT}" />
+    <string id="sotor_inventory_book_known_by" text="已掌握：{NAMES}" />
+    <string id="sotor_inventory_book_unknown" text="尚未掌握" />
+    <string id="sotor_inventory_book_you" text="你" />
+    <string id="sotor_inventory_book_more" text="等另外{COUNT}人" />
     <string id="sotor_inventory_use_item" text="使用物品" />
     <string id="sotor_loot_item_name" text="{MODIFIER}{ITEM}" />
     <string id="sotor_loot_rarity_1" text="罕见" />
@@ -214,38 +212,38 @@
     <string id="sotor_perk_adept_spellcaster_desc" text="获得施展精通级法术的能力，并解锁学习死灵法门的资格。" />
     <string id="sotor_perk_adept_spellcaster_name" text="精通施法者" />
     <string id="sotor_perk_arcane_link_desc" text="你施放在友军单位身上的任何增益效果，现在即使你不在范围内也会同时作用于你自己。" />
-    <string id="sotor_perk_arcane_link_desc2" text="作为编队队长，你所在编队的全体部队额外造成10%的魔法伤害。" />
+    <string id="sotor_perk_arcane_link_desc2" text="作为编队队长，你所在编队的全体部队额外造成{DAMAGE}%的魔法伤害。" />
     <string id="sotor_perk_arcane_link_name" text="奥秘链接" />
     <string id="sotor_perk_archmage_desc" text="成为大法师，解锁受限的高等魔法与黑暗魔法法门，并可在同一件物品上叠加两种附魔。" />
     <string id="sotor_perk_archmage_name" text="大法师" />
-    <string id="sotor_perk_catalyst_desc" text="你装备栏中每有一件附魔物品，战斗开始时便额外获得+5点魔法之风。" />
-    <string id="sotor_perk_catalyst_desc2" text="在城镇中等待时，魔法之风回复速度+20%。" />
+    <string id="sotor_perk_catalyst_desc" text="你装备栏中每有一件附魔物品，战斗开始时便额外获得+{WINDS}点魔法之风。" />
+    <string id="sotor_perk_catalyst_desc2" text="在城镇中等待时，魔法之风回复速度+{REGEN}%。" />
     <string id="sotor_perk_catalyst_name" text="催化剂" />
-    <string id="sotor_perk_dampener_desc" text="你的伤害类法术造成的伤害降低15%，但你所在编队的部队受到的法术伤害降低30%。" />
-    <string id="sotor_perk_dampener_desc2" text="你获得5%的守护豁免。" />
+    <string id="sotor_perk_dampener_desc" text="你的伤害类法术造成的伤害降低{DAMAGE}%，但你所在编队的部队受到的法术伤害降低{RESIST}%。" />
+    <string id="sotor_perk_dampener_desc2" text="你获得{WARD}%的守护豁免。" />
     <string id="sotor_perk_dampener_name" text="阻尼者" />
-    <string id="sotor_perk_efficient_spellcaster_desc" text="你的瞬发伤害与治疗类法术效力降低20%，但消耗的魔法之风减少30%。" />
+    <string id="sotor_perk_efficient_spellcaster_desc" text="你的瞬发伤害与治疗类法术效力降低{EFFECT}%，但消耗的魔法之风减少{WINDS}%。" />
     <string id="sotor_perk_efficient_spellcaster_name" text="高效施法者" />
-    <string id="sotor_perk_improvision_desc" text="若战斗开始时你的魔法之风低于25点，则将其设为25点。" />
-    <string id="sotor_perk_improvision_desc2" text="对话说服判定成功率+10%。" />
+    <string id="sotor_perk_improvision_desc" text="若战斗开始时你的魔法之风低于{WINDS}点，则将其设为{WINDS}点。" />
+    <string id="sotor_perk_improvision_desc2" text="对话说服判定成功率+{CHANCE}%。" />
     <string id="sotor_perk_improvision_name" text="即兴发挥" />
-    <string id="sotor_perk_librarian_desc" text="施放法术获得的魔法经验+25%。" />
-    <string id="sotor_perk_librarian_desc2" text="学习新法术与法门所需金币减少50%。" />
+    <string id="sotor_perk_librarian_desc" text="施放法术获得的魔法经验+{XP}%。" />
+    <string id="sotor_perk_librarian_desc2" text="学习新法术与法门所需金币减少{DISCOUNT}%。" />
     <string id="sotor_perk_librarian_name" text="藏书家" />
     <string id="sotor_perk_master_spellcaster_desc" text="获得施展大师级法术的能力。" />
     <string id="sotor_perk_master_spellcaster_name" text="大师级施法者" />
     <string id="sotor_perk_novice_spellcaster_desc" text="获得施展入门级法术的能力。" />
     <string id="sotor_perk_novice_spellcaster_name" text="新手施法者" />
-    <string id="sotor_perk_overcaster_desc" text="你的瞬发伤害与治疗类法术效力提高20%，但消耗的魔法之风增加30%。" />
+    <string id="sotor_perk_overcaster_desc" text="你的瞬发伤害与治疗类法术效力提高{EFFECT}%，但消耗的魔法之风增加{WINDS}%。" />
     <string id="sotor_perk_overcaster_name" text="超载施法者" />
-    <string id="sotor_perk_selfish_desc" text="你的伤害类法术对你自己造成的伤害降低90%。" />
-    <string id="sotor_perk_selfish_desc2" text="你以自身为目标的增益法术持续时间+50%。" />
+    <string id="sotor_perk_selfish_desc" text="你的伤害类法术对你自己造成的伤害降低{REDUCTION}%。" />
+    <string id="sotor_perk_selfish_desc2" text="你以自身为目标的增益法术持续时间+{DURATION}%。" />
     <string id="sotor_perk_selfish_name" text="自私自利" />
-    <string id="sotor_perk_storyteller_desc" text="你队伍中的每位同伴每天在随机一项技能上获得1000点经验。" />
-    <string id="sotor_perk_storyteller_desc2" text="你的队伍获得永久+5点士气加成。" />
+    <string id="sotor_perk_storyteller_desc" text="你队伍中的每位同伴每天在随机一项技能上获得{XP}点经验。" />
+    <string id="sotor_perk_storyteller_desc2" text="你的队伍获得永久+{MORALE}点士气加成。" />
     <string id="sotor_perk_storyteller_name" text="说书人" />
-    <string id="sotor_perk_well_controlled_desc" text="你的伤害类法术对你队伍中的部队造成的伤害降低30%。" />
-    <string id="sotor_perk_well_controlled_desc2" text="模拟战斗中获得5%的优势加成。" />
+    <string id="sotor_perk_well_controlled_desc" text="你的伤害类法术对你队伍中的部队造成的伤害降低{REDUCTION}%。" />
+    <string id="sotor_perk_well_controlled_desc2" text="模拟战斗中获得{ADVANTAGE}%的优势加成。" />
     <string id="sotor_perk_well_controlled_name" text="收放自如" />
     <string id="sotor_practice_counter_afflicted" text="受创敌人" />
     <string id="sotor_practice_counter_buffed" text="受护友军" />
@@ -332,6 +330,10 @@
     <string id="sotor_sb_lbl_casting_level" text="施法等级：" />
     <string id="sotor_sb_lbl_catalyst" text="催化剂（传说级装备）：" />
     <string id="sotor_sb_lbl_conduit_many" text="奥秘导管（{COUNT}层充能）：" />
+    <string id="sotor_sb_lbl_champion" text="{TROOP}：" />
+    <string id="sotor_sb_val_champion_winds" text="每次击杀{PCT}%魔法之风" />
+    <string id="sotor_sb_val_champion_drain" text="每秒崩解{HP}点生命" />
+    <string id="sotor_sb_val_champion_cd" text="冷却{SEC}秒" />
     <string id="sotor_sb_lbl_conduit_one" text="奥秘导管（{COUNT}层充能）：" />
     <string id="sotor_sb_lbl_cooldown" text="冷却时间：" />
     <string id="sotor_sb_lbl_duration" text="法术持续时间：" />
@@ -350,6 +352,7 @@
     <string id="sotor_sb_lbl_winds_current" text="当前魔法之风：" />
     <string id="sotor_sb_lbl_winds_max" text="魔法之风上限：" />
     <string id="sotor_sb_lbl_winds_recharge" text="魔法之风回复：" />
+    <string id="sotor_sb_val_no_armor_penalty" text="无护甲惩罚" />
     <string id="sotor_sb_learning_rate" text="学习速率：x {RATE}" />
     <string id="sotor_sb_val_none" text="无" />
     <string id="sotor_shelf_known_hint" text="你已经知晓这种附魔了。" />
@@ -358,6 +361,12 @@
     <string id="sotor_skill_spellcraft_name" text="魔法" />
     <string id="sotor_spellbook_needs_master" text="去寻找一位大师或同伴来教导你" />
     <string id="sotor_spellbook_needs_you_first" text="你的家族中没有人知晓这门法门" />
+    <string id="sotor_spellbook_spell_find_master" text="去寻找一位大师" />
+    <string id="sotor_explain_undead_no_food" text="亡灵（无需食物）" />
+    <string id="sotor_explain_undead_no_wages" text="亡灵（无需军饷）" />
+    <string id="sotor_explain_undead_retinue" text="死灵术（亡灵随从）" />
+    <string id="sotor_spellbook_spell_master_note_you" text="你的家族中没有人知晓这个法术。去寻找一位大师来教导你，或关闭学习限制。" />
+    <string id="sotor_spellbook_spell_master_note_companion" text="你的家族中还没有其他人知晓这个法术。请你先亲自学会它，或关闭学习限制。" />
     <string id="sotor_standing_fought_alongside" text="与{NAME}并肩作战，你与{TRADITION}的声望+{AMOUNT}。" />
     <string id="sotor_standing_learn_gained" text="你获得了与{TRADITIONS}以及追随这些宗门的{LORD_COUNT}位领主的声望。" />
     <string id="sotor_standing_learn_lost" text="你失去了与{TRADITIONS}以及追随这些宗门的{LORD_COUNT}位领主的声望。" />
@@ -368,10 +377,11 @@
     <string id="sotor_stat_enchanted_gear" text="附魔装备" />
     <string id="sotor_stealth_attack" text="偷袭！" />
     <string id="sotor_str_accept" text="接受" />
-    <string id="sotor_str_buy" text="购买" />
     <string id="sotor_str_cancel" text="取消" />
     <string id="sotor_str_ok" text="确定" />
     <string id="sotor_summon_over_water" text="你无法在开阔水面上唤醒死者。" />
+    <string id="sotor_summon_no_room" text="战场过于拥挤，无法唤醒更多死者。请稍后再试。" />
+    <string id="sotor_champion_still_fights" text="你的勇士仍在战斗。" />
     <string id="sotor_teach_accepted_student" text="你已经掌握了{LORE}，我不必再重复那些基础了。你现在是我的学生了。向我求教一个法术吧，看看你有几分本事。" />
     <string id="sotor_teach_arg_1" text="{SOTOR_TEACH_ARG_1}" />
     <string id="sotor_teach_arg_2" text="{SOTOR_TEACH_ARG_2}" />
@@ -407,6 +417,8 @@
     <string id="sotor_teach_hub_success" text="够了。很好，仔细听着……" />
     <string id="sotor_teach_learned_lore" text="{MASTER}已经向你敞开了{LORE}，回来学习其中的法术吧。" />
     <string id="sotor_teach_learned_spell" text="{MASTER}教会了你{SPELL}。" />
+    <string id="sotor_learned_spell" text="你学会了{SPELL}。" />
+    <string id="sotor_learned_lore" text="你学会了{LORE}。" />
     <string id="sotor_teach_offer" text="{SOTOR_TEACH_OFFER}" />
     <string id="sotor_teach_offer_lore" text="这么说你想学{LORE}。说服我，让我相信你值得冒这个险。" />
     <string id="sotor_teach_offer_lore_loremaster" text="你？来问我？你同时掌握着全部八风，却想从我手中得到{LORE}。……你是在试探我吗？让我相信你是认真的。" />
@@ -449,6 +461,11 @@
     <string id="sotor_trad_name_metal" text="炼金术士" />
     <string id="sotor_trad_name_necromancy" text="死灵法师" />
     <string id="sotor_trait_needs_line" text="需要{REQ}。" />
+    <string id="sotor_voice_sample_1" text="幸会，旅人。天黑后的路可不太平。" />
+    <string id="sotor_voice_sample_2" text="我在这里熬过了三个冬天，没有一个是好过的。" />
+    <string id="sotor_voice_sample_3" text="把酒拿来，动作快点。" />
+    <string id="sotor_voice_sample_4" text="你靴子上那是血，还是踩到了什么更糟的东西？" />
+    <string id="sotor_voice_sample_5" text="记住我的话，亡者大会会以泪水收场。" />
     <string id="sotor_trait_req_lore" text="{LORE} · 魔法{THRESHOLD}" />
     <string id="sotor_trait_req_skill" text="{SKILLS} {THRESHOLD}" />
     <string id="sotor_unlock_lore_DarkMagic" text="黑暗魔法，或者说「达尔」，这是它的正名。我敢说你听过更难听的称呼。别的宗门各自取用一股风，花上一辈子学着礼貌地驾驭它，可说真的，他们到底是想讨好谁呢？既然有八股风，那我们就把八股一起用。它们并不总是相处融洽，所以有时你就得硬来。这么做可能会招致一些灾难性的后果，但力量恰恰就是从那儿来的。他们管我们叫末日织者，好一个花哨的名字，说的却是件简单透顶的事。我们没有什么哲学，也不对任何东西心怀敬畏，魔法就是件工具，仅此而已。我教你的每一样东西都会打碎点什么，或是谁，若你不当心，说不定连你自己也会被打碎。所以有问题就问，仔细听着，因为接下来有你忙的了。" />
@@ -459,10 +476,12 @@
     <string id="sotor_unlock_lore_LoreOfHeavens" text="占星术，是解读与驾驭天穹的技艺。风暴、彗星、一个人死亡的时辰……这一切早已写就，而这一切也都能被掌控。啊，艾吉尔，八风之中最为遥远的一股。它在我们头顶极高之处汇聚，不承认任何时间的边界。学会引导它，你便能窥见那片可能性之海……只能窥见一眼，没有哪双眼睛生来能看得更多。一个知晓明日形貌之人，从不曾真正身陷战争，他总能在恰好的时间，出现在恰好的地方。" />
     <string id="sotor_unlock_lore_LoreOfLife" text="我们德鲁伊修习的是生命法门，但我们的魔法其实并没有什么真正特别之处。我敢说你听过关于我们治愈病患伤者、止息瘟疫、消解饥荒的传说。都是无稽之谈，我们不过是在操纵生命的自然循环罢了。因为生长与腐朽本是同一个过程的两端，而纪伦对两者一视同仁，毫无偏私。你的朋友，你的敌人，你自己的身体，一切都会生长，一切也都会死去。自然对此毫不在意，而我早已与之和解。" />
     <string id="sotor_unlock_lore_LoreOfLight" text="站到那儿去。双脚分开，双手垂下，目视前方。他们管这叫光明法门，但光明只是其中最微不足道的一部分，这一课我会给你刻进骨子里。海希是诸风之中最先出现的一股，此后被造出的万物，都必须向它的存在低头。我们的光，不可抗拒，不容拒绝。你现在是一位光明祭司了：你不是攫取，而是持守；你不是移动，而是静立。掌握静止，造物之中便几乎没有什么能与之争辩。停！你已经在扭来扭去了。" />
+    <string id="sotor_unlock_lore_LoreOfBeastsHidden" text="" />
     <string id="sotor_unlock_lore_LoreOfMetal" text="这么说你想当个炼金术士？我的学徒？我得先提醒你，我有时会说个没完，你可以随时打断我。安静！他们管这叫金属法门，炼金术。我们在这儿做的其实算不上真正的魔法，更接近自然哲学，只不过我获准可以作弊！虔门是沉重的一股风，它附着在金属上，就像墨水吸进纸里一样，也就是说，靠得住！嗯，八成靠得住吧。你知道这在法师之中有多罕见吗？同一个实验我能做十一遍，得出十一遍相同的结果，不管受试对象怎么挣扎扭动。别人都觉得这很枯燥。枯燥！他们那些糊里糊涂的脑袋里塞满了含糊其辞的预言，而我却在这儿记录着经验之实。" />
     <string id="sotor_unlock_lore_LoreOfNecromancy" text="啊，没错！随便找个地方坐下吧。别介意那股气味，是我身上的。他们告诉你死灵法术全是关于死亡的，胡说八道！恰恰完全相反！这是关于掌控一切生命，超越死亡的暴政！相信我，我已经这样活了很久很久了。哈！看看我的手，小点心，来，看看。这就是《第九之书》的代价，而我明天也会心甘情愿地再付一次。死灵法术可不是灵魂宗师们浅尝辄止的那点稀薄沙许，我们的达尔不断索取，但最终会把一切都给你，包括时间！而时间才是唯一值得拥有的东西，而你，我的小点心，我们在这儿寒暄客套得越久，你剩下的时间就越少。滴答，滴答。那么，我们开始吧！" />
     <string id="sotor_unlock_lore_MinorMagic" text="我都不知道你是怎么说服我教你初阶魔法的，不过这门「法门」简单到我们通常都是拿来教小孩子的，你总不至于连这个都能搞砸吧？" />
     <string id="sotor_unlock_spell_Amaranth" text="苋红花啊，纵使割下晒干，颜色也不曾褪去。{newline}这是一朵不肯承认自己已经死去的花。{newline}把这份倔强也披在你身上吧，毒素便会绕道而行，{newline}瘟疫、腐朽与污浊之水，都会留你安然无恙。{newline}但请听我说两遍，这便是箴言的全部真相：{newline}我说你不会生病，可没说你不会枯萎。" />
+    <string id="sotor_unlock_spell_AmberSpearThrown" text="" />
     <string id="sotor_unlock_spell_AmberSpear" text="一支长矛。没错，就是一支实实在在的长矛。我见过成年法师对着这法术皱鼻子的样子。把辜尔灌进矛杆，直到它嗡嗡作响，然后拿出真本事把它掷出去。穿透铠甲，穿透人身，还不停下。两千代猎人总不能全都错了吧。" />
     <string id="sotor_unlock_spell_Apotheosis" text="还记得我跟你说过的那片银色薄雾吗？这是有人能做到的、最接近将它复原的一件事。把八风编织成一种短暂的平衡，将那股能量灌注进一个受伤之人体内，他便会被……修正，恢复到他身体本该有的状态。比他曾经、或将来任何时候都更强、更快。但这只是转瞬即逝的感受，因为，唉，完美终究无法在自然中长存。我发现大多数人经历这一切之后都会流泪，而他们自己也说不清为什么。" />
     <string id="sotor_unlock_spell_AshesAndDust" text="这一术不需你巧妙瞄准，也不必去寻锁甲的缝隙。{newline}钢铁对将至之物毫无意义，盾牌与鳞甲也是如此。{newline}将它唤落于地面之上，凡立于其上者，皆化为灰烬。{newline}没有伤口，没有鲜血，没有尸身，只余灰烬，随风而逝。" />
@@ -750,11 +769,14 @@
     <string id="sotor_item_sotor_vc_mount_horse_skeleton_horse_001" text="骷髅坐骑" />
     <string id="sotor_item_sotor_vc_mount_horse_skeleton_horse_002" text="骷髅坐骑" />
     <string id="sotor_item_sotor_vc_mountarmor_horsearmor_black_knight_001" text="黑骑士马具" />
+    <string id="sotor_item_sotor_vc_mountarmor_horsearmor_vampire_003" text="吸血鬼马具" />
+    <string id="sotor_item_sotor_vc_mountarmor_horsearmor_vampire_001" text="吸血鬼马具" />
     <string id="sotor_spell_Amaranth" text="苋红花" />
     <string id="sotor_spell_AmberSpear" text="琥珀长枪" />
     <string id="sotor_spell_AmberSpearThrown" text="琥珀长枪" />
     <string id="sotor_spell_Apotheosis" text="神化" />
     <string id="sotor_spell_ArcaneConduit" text="奥秘导管" />
+    <string id="sotor_spell_NecromanticChampion" text="死灵勇士" />
     <string id="sotor_spell_AshesAndDust" text="灰烬尘土" />
     <string id="sotor_spell_AuraOfResistance" text="抗性光环" />
     <string id="sotor_spell_Barkskin" text="树皮护甲" />
@@ -838,15 +860,27 @@
     <string id="sotor_spell_WindBlast" text="疾风冲击" />
     <string id="sotor_spell_WindOfDeath" text="死亡之风" />
     <string id="sotor_troop_sotor_black_knight" text="黑骑士" />
+    <string id="sotor_troop_sotor_crypt_archer" text="墓穴弓手" />
     <string id="sotor_troop_sotor_crypt_guard" text="墓穴守卫" />
     <string id="sotor_troop_sotor_crypt_warrior" text="墓穴战士" />
     <string id="sotor_troop_sotor_dryad" text="树精" />
+    <string id="sotor_troop_sotor_grave_guard_archer" text="墓地守卫弓手" />
+    <string id="sotor_troop_sotor_grave_marksman" text="墓地神射手" />
     <string id="sotor_troop_sotor_grave_guard_seneschal" text="墓地守卫管家" />
     <string id="sotor_troop_sotor_grave_guard_spearman" text="墓地守卫矛兵" />
     <string id="sotor_troop_sotor_grave_guard_warrior" text="墓地守卫战士" />
     <string id="sotor_troop_sotor_grave_guardian" text="坟墓守护者" />
     <string id="sotor_troop_sotor_hell_knight" text="地狱骑士" />
+    <string id="sotor_troop_sotor_skeleton_champion" text="不死军士" />
+    <string id="sotor_troop_sotor_grave_champion" text="不死队长" />
+    <string id="sotor_troop_sotor_dread_champion" text="不死元帅" />
+    <string id="sotor_troop_sotor_undead_champion" text="不死勇士" />
     <string id="sotor_troop_sotor_skeleton" text="骷髅" />
+    <string id="sotor_troop_sotor_skeleton_musician" text="骷髅乐师" />
+    <string id="sotor_troop_sotor_skeleton_dancer" text="骷髅舞娘" />
+    <string id="sotor_troop_sotor_skeleton_archer" text="骷髅弓手" />
+    <string id="sotor_troop_sotor_skeleton_horse_archer" text="墓穴骑射手" />
+    <string id="sotor_troop_sotor_grave_horse_archer" text="墓地骑射手" />
     <string id="sotor_troop_sotor_skeleton_guard" text="骷髅守卫" />
     <string id="sotor_troop_sotor_skeleton_spearman" text="骷髅矛兵" />
     <string id="sotor_troop_sotor_skeleton_swordsman" text="骷髅剑士" />
@@ -1265,8 +1299,11 @@
     <string id="sotor_mcm_abandon_ship_hint" text="需要战帆扩展。沉没或起火船只上的船员会跑过跳板或游泳，逃往最近的安全船只，优先选择己方船只，但必要时也会登上敌船。" />
     <string id="sotor_mcm_amber_thrown" text="改良琥珀长枪" />
     <string id="sotor_mcm_amber_thrown_hint" text="将琥珀长枪替换为一支魔法标枪，其效果随投掷与魔法技能提升。" />
-    <string id="sotor_mcm_arcane_conduit" text="奥秘导管" />
-    <string id="sotor_mcm_arcane_conduit_hint" text="允许施法者引导法力以回复魔法之风，但引导期间行动迟缓且易受攻击。施法者等级越高，这些不利影响越小。此设置同样影响敌方与同伴法师。" />
+    <string id="sotor_mcm_winds_regen" text="魔法之风恢复" />
+    <string id="sotor_mcm_winds_regen_hint" text="施法者在战斗中如何回复魔法之风。奥秘导管：所有施法者都可引导法力以回复，但引导期间行动迟缓且易受攻击。死灵勇士：你唤起一名骷髅勇士，它每次击杀都会回复你的魔法之风，其他施法者则保留奥秘导管。施法者等级越高，两者都越强。无：战斗中不回复。" />
+    <string id="sotor_mcm_winds_regen_none" text="无" />
+    <string id="sotor_mcm_winds_regen_conduit" text="奥秘导管" />
+    <string id="sotor_mcm_winds_regen_champion" text="死灵勇士" />
     <string id="sotor_mcm_armor_recharge" text="护甲对风力回复的影响" />
     <string id="sotor_mcm_armor_recharge_hint" text="改变护甲重量对魔法之风回复速度的减缓程度。" />
     <string id="sotor_mcm_armor_recharge_pct" text="护甲对风力回复的影响" />
@@ -1303,10 +1340,8 @@
     <string id="sotor_mcm_gore_at_once" text="可同时炸裂的尸体数" />
     <string id="sotor_mcm_gore_at_once_hint" text="同时能被炸裂的尸体数量，此值受「性能」分类下「同时结算的法术死亡数」的上限约束。" />
     <string id="sotor_mcm_gore_gib" text="尸体爆裂几率" />
-    <string id="sotor_mcm_gore_gib_hint" text="调整法术击杀使尸体炸裂的频率。100%为默认几率，0%则关闭此效果。" />
+    <string id="sotor_mcm_gore_gib_mult_hint" text="法术击杀使尸体炸裂的频率。1x为正常，2x为两倍，0为关闭。" />
     <string id="sotor_mcm_gore_hint" text="大型法术击杀可能使尸体炸裂，或将骷髅打散成碎骨。轰击类法术效果最为猛烈，诅咒类法术则从不肢解目标。英雄角色永远不受影响。" />
-    <string id="sotor_mcm_gore_shatter" text="骷髅碎裂几率" />
-    <string id="sotor_mcm_gore_shatter_hint" text="调整法术击杀使骷髅打散成碎骨的频率。130%为默认几率，0%则关闭此效果。" />
     <string id="sotor_mcm_grp_armor" text="护甲对风力回复的影响" />
     <string id="sotor_mcm_grp_xp" text="魔法经验" />
     <string id="sotor_mcm_grp_eff" text="法术效力" />
@@ -1378,6 +1413,34 @@
     <string id="sotor_mcm_shopmaterials_hint" text="附魔坊每周会补充少量附魔材料库存。关闭此项后材料仅能通过掉落获得。" />
     <string id="sotor_mcm_skeleton_armies" text="骷髅军团" />
     <string id="sotor_mcm_skeleton_armies_hint" text="启用后，战斗获胜后阵亡的敌人可复生为骷髅。" />
+    <string id="sotor_mcm_grp_undead" text="死灵术与不死生物" />
+    <string id="sotor_mcm_grp_restless" text="不安息的亡者" />
+    <string id="sotor_mcm_dead_no_prisoners" text="不安息的亡者不留俘虏" />
+    <string id="sotor_mcm_dead_no_prisoners_hint" text="不安息的亡者和流亡死灵法师会杀死你，而不是俘虏你。若无继承人，游戏将结束。" />
+    <string id="sotor_mcm_necro_lords_no_prisoners" text="死灵法师领主不留俘虏" />
+    <string id="sotor_mcm_necro_lords_no_prisoners_hint" text="死灵法师领主会杀死你，而不是俘虏你。若无继承人，游戏将结束。" />
+    <string id="sotor_mcm_restless" text="不安息的亡者" />
+    <string id="sotor_mcm_restless_hint" text="骷髅逃兵聚集起来，结成不安息的亡者队伍。它们猎杀生者，不断壮大。" />
+    <string id="sotor_mcm_restless_rise" text="被杀者复起为骷髅的百分比" />
+    <string id="sotor_mcm_restless_rise_hint" text="被不安息的亡者杀死的每名士兵复起并加入其队伍的百分比几率。" />
+    <string id="sotor_mcm_restless_max_band" text="不安息亡者队伍规模上限" />
+    <string id="sotor_mcm_restless_max_band_hint" text="不安息的亡者队伍在一分为二之前的最大规模。" />
+    <string id="sotor_mcm_restless_max_bands" text="不安息亡者队伍数量上限" />
+    <string id="sotor_mcm_restless_max_bands_hint" text="世界上可同时游荡的不安息亡者队伍的最大数量。" />
+    <string id="sotor_mcm_rogue_necro_at" text="流亡死灵法师出现的规模" />
+    <string id="sotor_mcm_rogue_necro_at_hint" text="不安息亡者队伍达到此规模时会被一名死灵法师接管。设为 0 则不会出现流亡死灵法师。" />
+    <string id="sotor_mcm_restless_crypts" text="古冢" />
+    <string id="sotor_mcm_restless_crypts_hint" text="流亡死灵法师会占据藏身处，将其化为古冢。" />
+    <string id="sotor_crypt_description" text="古老的石块从土中斜伸而出，地面被翻起，仿佛有什么东西曾从下面挖掘着爬了出来。" />
+    <string id="sotor_crypt_text_guarded" text="{HIDEOUT_DESCRIPTION}身披锈甲的骷髅一动不动地立在石块之间。下方某处传来低沉的吟诵声。" />
+    <string id="sotor_crypt_text_hidden" text="{HIDEOUT_DESCRIPTION}下面蠢动的东西暂时安静了下来，但只要不把它解决掉，死者就会不断从这里爬出来。" />
+    <string id="sotor_crypt_text_empty" text="{HIDEOUT_DESCRIPTION}里面没有任何动静。" />
+    <string id="sotor_crypt_dead_name" text="古冢亡者" />
+    <string id="sotor_barrow_name" text="古冢" />
+    <string id="sotor_barrow_boss_necromancer" text="你已经毁掉我够多的孩子了，可怜虫。与我单独一战，省得你我再收拾这片狼藉。" />
+    <string id="sotor_barrow_boss_duel" text="那就如此。" />
+    <string id="sotor_barrow_boss_battle" text="我不和你们这种东西决斗。" />
+    <string id="sotor_barrow_boss_no_men" text="你手下一个人也没有。" />
     <string id="sotor_mcm_spare_civilians" text="法术不伤及平民" />
     <string id="sotor_mcm_spare_civilians_hint" text="法术伤害不会波及竞技场观众、镇民与商人等旁观者。任何正与你交战的人仍是有效目标。" />
     <string id="sotor_mcm_spell_dmg_log" text="法术伤害日志" />
@@ -1388,6 +1451,24 @@
     <string id="sotor_mcm_spell_eff_pct_hint" text="为法术效力增加的百分比。-100%意味着法术不造成任何伤害，0%保持不变，200%则增加至三倍。" />
     <string id="sotor_mcm_spellbook_masters" text="仅可向大师学习魔法" />
     <string id="sotor_mcm_spellbook_masters_hint" text="法术书界面将不再出售初阶魔法以外的任何内容，你需要寻访法师领主向其学习。若「敌对法师」功能关闭，此设置不产生任何效果。" />
+    <string id="sotor_mcm_grp_learning" text="学习魔法" />
+    <string id="sotor_mcm_grp_lore_prices" text="法门价格" />
+    <string id="sotor_mcm_grp_spell_prices" text="法术价格" />
+    <string id="sotor_mcm_grp_masters" text="大师" />
+    <string id="sotor_mcm_lore_price_hint" text="在法术书中解锁此法门所需的金币。" />
+    <string id="sotor_mcm_price_tier_hint" text="学习此阶每个法术所需的金币。可在 sotor_spell_prices.xml 中为单个法术设定专属价格。" />
+    <string id="sotor_mcm_price_minor" text="初级法术" />
+    <string id="sotor_mcm_price_entry" text="入门法术" />
+    <string id="sotor_mcm_price_adept" text="精通法术" />
+    <string id="sotor_mcm_price_master" text="大师法术" />
+    <string id="sotor_mcm_refuse_clans" text="拒绝远小于己的家族" />
+    <string id="sotor_mcm_refuse_clans_hint" text="若法师的家族比你的家族高 3 级或以上，他会将你拒之门外。若「敌对法师」功能关闭，此设置不产生任何效果。" />
+    <string id="sotor_mcm_refuse_casters" text="拒绝远弱于己的施法者" />
+    <string id="sotor_mcm_refuse_casters_hint" text="若法师的施法等级比你高 2 级或以上，他会将你拒之门外。若「敌对法师」功能关闭，此设置不产生任何效果。" />
+    <string id="sotor_mcm_friends_overlook" text="朋友不计较身份" />
+    <string id="sotor_mcm_friends_overlook_hint" text="足够喜欢你的法师会无视上面两条拒绝规则。他憎恶的法门和战争仍然有效。" />
+    <string id="sotor_mcm_friend_relation" text="所需关系" />
+    <string id="sotor_mcm_friend_relation_hint" text="法师与你的关系需要达到多少，才会不计较你的身份。51 是游戏本身判定朋友的界线。" />
     <string id="sotor_mcm_spellcraft_attr" text="魔法关联属性" />
     <string id="sotor_mcm_spellcraft_attr_hint" text="决定哪项属性支配魔法技能的学习速率。重启游戏后生效，默认属性为智力。" />
     <string id="sotor_mcm_std_assist" text="与某宗门并肩作战" />
@@ -1406,5 +1487,296 @@
     <string id="sotor_mcm_winds_on_kill_amt" text="每次法术击杀获得的风力" />
     <string id="sotor_mcm_winds_on_kill_amt_hint" text="每次法术击杀所赐予的魔法之风数量。" />
     <string id="sotor_mcm_winds_on_kill_hint" text="法术击杀时获得魔法之风，仅对玩家生效。" />
-  </strings>
+    <string id="sotor_skel_guard_duty_1" text="必须……看守……" />
+    <string id="sotor_skel_guard_duty_2" text="侍奉。" />
+    <string id="sotor_skel_guard_duty_3" text="城门……守住……" />
+    <string id="sotor_skel_guard_duty_4" text="必须……站着。" />
+    <string id="sotor_skel_guard_flash_1" text="米拉？……不。" />
+    <string id="sotor_skel_guard_flash_2" text="是……春天了吗？" />
+    <string id="sotor_skel_guard_flash_3" text="记得……面包……" />
+    <string id="sotor_skel_guard_flash_4" text="救救我……侍奉。" />
+    <string id="sotor_skel_guard_flash_5" text="让我……睡吧……" />
+    <string id="sotor_skel_guard_flash_6" text="我……曾是谁……" />
+    <string id="sotor_skel_guard_owner_1" text="您的……命令。" />
+    <string id="sotor_skel_guard_owner_2" text="主人……" />
+    <string id="sotor_skel_guard_lowsec_1" text="刀……藏着……" />
+    <string id="sotor_skel_guard_highsec_1" text="安静……安静……" />
+    <string id="sotor_skel_gate_speak" text="说。" />
+    <string id="sotor_skel_gate_guilty_1" text="有罪……" />
+    <string id="sotor_skel_gate_empty" text="空……" />
+    <string id="sotor_skel_gate_pass" text="过去。" />
+    <string id="sotor_skel_gate_nameless" text="无名……" />
+    <string id="sotor_skel_gate_gold" text="金子……" />
+    <string id="sotor_skel_band_greet" text="没有主人……" />
+    <string id="sotor_skel_band_threat" text="给……" />
+    <string id="sotor_skel_band_pay" text="金子……" />
+    <string id="sotor_skel_band_paid" text="走……" />
+    <string id="sotor_skel_band_fight" text="加入我们……" />
+    <string id="sotor_skel_band_no_surrender" text="求你……死……" />
+    <string id="sotor_skel_band_surrender" text="主人……？" />
+    <string id="sotor_skel_band_refused" text="安息……安息……" />
+    <string id="sotor_skel_band_leave_ok" text="游荡……" />
+    <string id="sotor_skel_band_leave_no" text="留下……" />
+    <string id="sotor_skel_lads_serve" text="侍奉……" />
+    <string id="sotor_restless_dead_name" text="不安息的亡者" />
+    <string id="sotor_troop_sotor_rogue_necromancer" text="死灵法师" />
+    <string id="sotor_item_sotor_necromancer_hood" text="死灵法师兜帽" />
+    <string id="sotor_item_sotor_necromancer_robe" text="死灵法师长袍" />
+    <string id="sotor_item_sotor_necromancer_shoulders" text="死灵法师披肩" />
+    <string id="sotor_item_sotor_necromancer_boots" text="死灵法师长靴" />
+    <string id="sotor_item_sotor_necromancer_staff" text="死灵法师法杖" />
+    <string id="str_nm_staff_001_head" text="死灵法师法杖杖头" />
+    <string id="str_nm_staff_001_handle" text="死灵法师法杖杖身" />
+    <string id="sotor_rogue_necro_greet" text="这是什么？靠近点，让我好好看看你这身皮肉。" />
+    <string id="sotor_rogue_necro_threat" text="把你的金子交出来。要不然，我把你的皮剥了？我正好缺件外套……" />
+    <string id="sotor_rogue_necro_pay" text="话说回来，如今一条命到底值多少钱？" />
+    <string id="sotor_rogue_necro_paid" text="走吧。多吃点，亲爱的。我就喜欢带点肉的。" />
+    <string id="sotor_rogue_necro_fight" text="妙极了。别担心，我马上就会让你重新站起来。" />
+    <string id="sotor_rogue_necro_no_surrender" text="不然怎样？你要拿死亡来威胁我？可笑。" />
+    <string id="sotor_rogue_necro_surrender" text="等等，先别急。我还有好多活没干完。" />
+    <string id="sotor_rogue_necro_refused" text="不行？那好吧。把我埋进一个又深又好的坑里。我想尽可能久地享受安息。" />
+    <string id="sotor_rogue_necro_leave_ok" text="那就快跑吧。我们迟早会追上你的。" />
+    <string id="sotor_rogue_necro_leave_no" text="要走了？哦不不不。你才刚到呢。" />
+    <string id="sotor_item_sotor_empire_head_helm_bright_wizard_001" text="烈焰法师头盔" />
+    <string id="sotor_item_sotor_empire_body_robe_bright_wizard_001" text="烈焰法师长袍" />
+    <string id="sotor_item_sotor_empire_shoulder_cape_bright_wizard_001" text="烈焰法师斗篷" />
+    <string id="sotor_item_sotor_empire_arm_bracers_bright_wizard_001" text="烈焰法师护腕" />
+    <string id="sotor_item_sotor_empire_leg_boots_bright_wizard_001" text="烈焰法师长靴" />
+    <string id="sotor_item_sotor_empire_head_hat_light_wizard_001" text="光明祭司法帽" />
+    <string id="sotor_item_sotor_empire_body_robe_light_wizard_001" text="光明祭司长袍" />
+    <string id="sotor_item_sotor_empire_shoulder_pauldron_light_wizard_001" text="光明祭司肩甲" />
+    <string id="sotor_item_sotor_empire_arm_bracers_light_wizard_001" text="光明祭司护腕" />
+    <string id="sotor_item_sotor_empire_leg_boots_light_wizard_001" text="光明祭司长靴" />
+    <string id="sotor_item_sotor_empire_head_hat_celestial_wizard_001" text="占星法师法帽" />
+    <string id="sotor_item_sotor_empire_body_robe_celestial_wizard_001" text="占星法师长袍" />
+    <string id="sotor_item_sotor_empire_shoulder_pauldron_celestial_wizard_001" text="占星法师肩甲" />
+    <string id="sotor_item_sotor_empire_arm_bracers_celestial_wizard_001" text="占星法师手套" />
+    <string id="sotor_item_sotor_empire_leg_boots_celestial_wizard_001" text="占星法师长靴" />
+    <string id="sotor_item_sotor_empire_head_mask_gold_wizard_001" text="炼金术士面具" />
+    <string id="sotor_item_sotor_empire_body_robe_gold_wizard_001" text="炼金术士长袍" />
+    <string id="sotor_item_sotor_empire_shoulder_cape_gold_wizard_001" text="炼金术士斗篷" />
+    <string id="sotor_item_sotor_empire_arm_bracers_gold_wizard_001" text="炼金术士手套" />
+    <string id="sotor_item_sotor_empire_leg_boots_gold_wizard_001" text="炼金术士长靴" />
+    <string id="sotor_item_sotor_empire_head_hat_life_wizard_001" text="德鲁伊之冠" />
+    <string id="sotor_item_sotor_empire_body_robe_life_wizard_001" text="德鲁伊长袍" />
+    <string id="sotor_item_sotor_druid_cape" text="德鲁伊披风" />
+    <string id="sotor_item_sotor_druid_bracers" text="德鲁伊护腕" />
+    <string id="sotor_item_sotor_druid_boots" text="德鲁伊靴" />
+    <string id="sotor_item_sotor_druid_garb_f" text="德鲁伊女装" />
+    <string id="sotor_item_sotor_druid_armbands_f" text="德鲁伊臂环" />
+    <string id="sotor_item_sotor_empire_head_hat_beast_wizard_001" text="萨满熊皮帽" />
+    <string id="sotor_item_sotor_empire_body_robe_beast_wizard_001" text="萨满长袍" />
+    <string id="sotor_item_sotor_empire_staff_cw_001_combined" text="占星大师法杖" />
+    <string id="sotor_item_sotor_empire_staff_cw_002_combined" text="占星法师法杖" />
+    <string id="sotor_item_sotor_empire_staff_cw_003_combined" text="见习占星法杖" />
+    <string id="sotor_item_sotor_empire_staff_bw_001_combined" text="烈焰法师法杖" />
+    <string id="sotor_item_sotor_empire_staff_bw_002_combined" text="华饰烈焰法师法杖" />
+    <string id="sotor_item_sotor_empire_staff_lw_001_combined" text="光明祭司法杖" />
+    <string id="sotor_item_sotor_empire_staff_lw_002_combined" text="华饰光明祭司法杖" />
+    <string id="sotor_item_sotor_empire_staff_lw_003_combined" text="朴素光明祭司法杖" />
+    <string id="sotor_item_sotor_empire_staff_metal_001" text="见习炼金法杖" />
+    <string id="sotor_item_sotor_empire_staff_death_003" text="紫晶巫师法杖" />
+    <string id="sotor_item_sotor_vc_head_armor_undead_champion" text="不死勇士头盔" />
+    <string id="sotor_item_sotor_vc_body_armor_undead_champion" text="不死勇士铠甲" />
+    <string id="sotor_item_sotor_vc_cape_armor_undead_champion" text="不死勇士披风" />
+    <string id="sotor_item_sotor_vc_arms_armor_undead_champion" text="不死勇士护手" />
+    <string id="sotor_item_sotor_vc_leg_armor_undead_champion" text="不死勇士战靴" />
+    <string id="sotor_item_sotor_vc_weapon_thaxe_black_axe_of_krell" text="不死勇士长柄武器" />
+    <string id="sotor_item_sotor_vc_weapon_thaxe_undead_champion" text="不死勇士巨斧" />
+    <string id="sotor_item_sotor_we_head_crown_exiled_wizard_001" text="博识者之冠" />
+    <string id="sotor_item_sotor_we_body_armour_exiled_wizard_001" text="博识者长袍" />
+    <string id="sotor_item_sotor_we_shoulder_cape_exiled_wizard_001" text="博识者兜帽斗篷" />
+    <string id="sotor_item_sotor_we_arm_rings_exiled_wizard_001" text="博识者法戒" />
+    <string id="sotor_item_sotor_we_leg_boots_exiled_wizard_001" text="博识者长靴" />
+    <string id="sotor_item_sotor_we_spellsinger_armor_f" text="博识者长裙" />
+    <string id="sotor_item_sotor_we_spellsinger_neck_f" text="博识者披领" />
+    <string id="sotor_item_sotor_we_spellsinger_arms_f" text="博识者护腕" />
+    <string id="sotor_item_sotor_we_spellsinger_legs_f" text="博识者护腿" />
+    <string id="sotor_item_sotor_we_weapon_staff_exiled_wizard_001" text="博识者龙杖" />
+    <string id="str_exiled_wizard_dragon_staff_001_head" text="博识者龙杖杖头" />
+    <string id="str_exiled_wizard_dragon_staff_001_handle" text="博识者龙杖杖身" />
+    <string id="sotor_item_sotor_chaos_head_hat_chaos_cultist_003" text="末日织者头罩" />
+    <string id="sotor_item_sotor_chaos_body_robe_cultist_001" text="末日织者长袍" />
+    <string id="sotor_item_sotor_doomweaver_neckguard" text="末日织者护颈" />
+    <string id="sotor_item_sotor_doomweaver_gloves" text="末日织者手套" />
+    <string id="sotor_item_sotor_doomweaver_boots" text="末日织者长靴" />
+    <string id="sotor_item_sotor_vc_weapon_staff_nm_002" text="末日织者法杖" />
+    <string id="sotor_item_sotor_prophetess_staff_combined" text="女先知法杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_bw_001" text="烈焰法师战杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_bw_002" text="华饰烈焰法师战杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_001" text="光明祭司战杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_002" text="华饰光明祭司战杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_lw_003" text="朴素光明祭司战杖" />
+    <string id="sotor_item_sotor_empire_weapon_staff_cl_001" text="占星法师战杖" />
+    <string id="str_bw_staff_001_head" text="烈焰法师法杖杖头" />
+    <string id="str_bw_staff_001_handle" text="烈焰法师法杖杖身" />
+    <string id="str_bw_staff_002_head" text="华饰烈焰法师法杖杖头" />
+    <string id="str_bw_staff_002_handle" text="华饰烈焰法师法杖杖身" />
+    <string id="str_empire_celestial_wizard_head" text="占星法师法杖杖头" />
+    <string id="str_empire_light_wizard_head" text="光明祭司法杖杖头" />
+    <string id="str_empire_light_wizard_handle" text="光明祭司法杖杖身" />
+    <string id="str_empire_light_wizard_002_head" text="华饰光明祭司法杖杖头" />
+    <string id="str_empire_light_wizard_002_handle" text="华饰光明祭司法杖杖身" />
+    <string id="str_empire_light_wizard_003_head" text="朴素光明祭司法杖杖头" />
+    <string id="str_empire_light_wizard_003_handle" text="朴素光明祭司法杖杖身" />
+    <string id="sotor_rogue_necro_band_name" text="流亡死灵法师" />
+      <string id="sotor_item_sotor_cairn_wraith_head_001" text="墓穴幽魂头盔" />
+    <string id="sotor_item_sotor_cairn_wraith_head_002" text="墓穴幽魂头盔" />
+    <string id="sotor_item_sotor_cairn_wraith_head_003" text="墓穴幽魂头盔" />
+    <string id="sotor_item_sotor_cairn_wraith_head_004" text="墓穴幽魂兜帽" />
+    <string id="sotor_item_sotor_cairn_wraith_head_005" text="墓穴幽魂头盔" />
+    <string id="sotor_item_sotor_cairn_wraith_head_006" text="墓穴幽魂裹布" />
+    <string id="sotor_item_sotor_cairn_wraith_hands" text="墓穴幽魂之手" />
+    <string id="sotor_item_sotor_cairn_wraith_body_001" text="墓穴幽魂之躯" />
+    <string id="sotor_item_sotor_cairn_wraith_body_002" text="墓穴幽魂之躯" />
+    <string id="sotor_item_sotor_cairn_wraith_body_003" text="墓穴幽魂之躯" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_001" text="墓穴幽魂破布" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_002" text="墓穴幽魂破布" />
+    <string id="sotor_item_sotor_cairn_wraith_rags_003" text="墓穴幽魂破布" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_001" text="墓穴幽魂斗篷" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_002" text="墓穴幽魂斗篷" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_003" text="墓穴幽魂斗篷" />
+    <string id="sotor_item_sotor_cairn_wraith_mantle_004" text="墓穴幽魂斗篷" />
+    <string id="sotor_item_sotor_spectral_steed_001" text="幽灵战马" />
+    <string id="sotor_item_sotor_spectral_steed_002" text="幽灵战马" />
+    <string id="sotor_item_sotor_spectral_steed_003" text="幽灵战马" />
+    <string id="sotor_item_sotor_spectral_steed_harness" text="幽灵战马马具" />
+    <string id="sotor_item_sotor_raven_scythe" text="渡鸦镰刀" />
+    <string id="sotor_item_sotor_vampiric_scythe" text="吸血鬼镰刀" />
+    <string id="sotor_item_sotor_wight_king_helm" text="尸妖王头盔" />
+    <string id="sotor_item_sotor_wight_king_armour" text="尸妖王铠甲" />
+    <string id="sotor_item_sotor_wight_king_bracers" text="尸妖王护腕" />
+    <string id="sotor_item_sotor_wight_king_boots" text="尸妖王战靴" />
+    <string id="sotor_item_sotor_wight_king_pauldrons" text="尸妖王肩甲" />
+    <string id="sotor_troop_sotor_cairn_wraith" text="墓穴幽魂" />
+    <string id="sotor_troop_sotor_crypt_wraith" text="地穴幽魂" />
+    <string id="sotor_troop_sotor_hex_wraith" text="咒怨幽魂" />
+    <string id="sotor_troop_sotor_hell_wraith" text="地狱幽魂" />
+    <string id="sotor_troop_sotor_wight_king" text="尸妖王" />
+    <string id="sotor_rite_opt" text="献祭俘虏" />
+    <string id="sotor_rite_need_prisoners" text="你没有可献上祭坛的俘虏。" />
+    <string id="sotor_rite_pick_title" text="黑暗仪式" />
+    <string id="sotor_rite_result_entry" text="{COUNT} {NAME}" />
+    <string id="sotor_rite_none" text="灵魂太少，什么也没有唤来。" />
+    <string id="sotor_barrow_rites_opt" text="与亡者交流" />
+    <string id="sotor_barrow_rites_title" text="古冢" />
+    <string id="sotor_barrow_rites_intro" text="古冢的亡者认得你，任你通行。在这里，没有任何活人会见证你的所作所为。" />
+    <string id="sotor_barrow_raise_opt" text="唤醒亡者" />
+    <string id="sotor_barrow_raise_wait" text="古冢的亡者应你之言而苏醒、起身。" />
+    <string id="sotor_barrow_rite_opt" text="献祭俘虏" />
+    <string id="sotor_barrow_leave" text="离开" />
+    <string id="sotor_rite_altar" text="祭坛" />
+    <string id="sotor_rite_altar_empty" text="至少将 {COUNT} 名俘虏献上祭坛。" />
+    <string id="sotor_rite_lord_opt" text="在祭坛上献祭一位领主" />
+    <string id="sotor_rite_need_lord" text="你没有可以献上祭坛的领主。" />
+    <string id="sotor_rite_lord_title" text="献祭领主" />
+    <string id="sotor_rite_lord_text" text="选择要在祭坛上献祭的人。" />
+    <string id="sotor_rite_lord_hint" text="{NAME}将作为亡灵领主加入你的家族。" />
+    <string id="sotor_rite_spared" text="其余 {COUNT} 名俘虏被送回牢房。" />
+    <string id="sotor_troop_sotor_spirit_host" text="幽魂群" />
+    <string id="sotor_item_sotor_spirit_host_head" text="幽魂群之首" />
+    <string id="sotor_item_sotor_spirit_host_body" text="幽魂群裹尸布" />
+    <string id="sotor_item_sotor_spirit_host_hands" text="幽魂群之手" />
+    <string id="sotor_item_sotor_spirit_host_sickle" text="幽魂群镰刀" />
+    <string id="sotor_rite_wait_chant" text="你吟诵之时，鲜血流过石面。" />
+    <string id="sotor_rite_rising" text="{RESULT}从祭坛上升起。" />
+    <string id="sotor_rite_recruit_count" text="+{COUNT} {TROOP}" />
+    <string id="sotor_rite_full" text="你的队伍已满。" />
+    <string id="sotor_champion_possess_name" text="附身勇士" />
+    <string id="sotor_champion_possessed" text="你附身于你的勇士。按下法术轮盘键即可回到自己的身体。" />
+    <string id="sotor_undead_refused" text="命运之网不容你割断{NAME}的丝线。" />
+    <string id="sotor_undead_obituary" text="{OBITUARY}{YEAR}年，{?CHARACTER.GENDER}她{?}他{\?}被{RAISER.LINK}从死亡中唤回。" />
+    <string id="sotor_undead_log" text="{HERO.LINK}被{RAISER.LINK}从死亡中唤回。" />
+    <string id="sotor_undead_log_notice" text="{HERO.NAME}被{RAISER.NAME}从死亡中唤回。" />
+    <string id="sotor_undead_final_death" text="{OBITUARY}{YEAR}年，{?CHARACTER.GENDER}她{?}他{\?}迎来了最终的死亡。" />
+    <string id="sotor_powers_title" text="异能" />
+    <string id="sotor_item_sotor_shamshir" text="沙姆希尔弯刀" />
+    <string id="sotor_item_sotor_dancer_dress" text="舞娘长裙" />
+    <string id="sotor_trait_sotor_mythic_lich_robe_name" text="远古者之殓衣" />
+    <string id="sotor_trait_sotor_mythic_lich_robe_desc" text="魔法抗性+20%，魔法伤害+15%，额外获得10点魔法之风" />
+    <string id="sotor_trait_sotor_mythic_lich_mantle_name" text="墓穴披风" />
+    <string id="sotor_trait_sotor_mythic_lich_mantle_desc" text="物理抗性+15%，额外获得10点魔法之风" />
+    <string id="sotor_pw_lbl_winds_back" text="魔法之风回复：" />
+    <string id="sotor_pw_val_winds_back" text="你魔法之风的{PCT}%" />
+
+    <string id="sotor_culture_sotor_vampires" text="吸血鬼" />
+    <string id="sotor_culture_sotor_vampires_text" text="以生者之血为生的高贵亡者。" />
+    <string id="sotor_power_conduit_desc" text="引导魔法之风，每秒恢复一部分魔法之风。引导时你行动迟缓，并承受更多伤害。每提升一个施法等级，便增加一次充能并减轻这些缺点。" />
+    <string id="sotor_power_champion_desc" text="唤起一位亡灵勇士为你作战。他的每次击杀都会恢复你的魔法之风，你也可以附身于他。他会逐渐崩解，倒下后需要一段时间才能再次唤起。施法等级越高，唤起的勇士越强。" />
+    <string id="sotor_power_agony" text="痛苦冲击" />
+    <string id="sotor_power_agony_desc" text="掷出一团凝聚的黑暗，命中时爆炸，造成80点魔法伤害。魔法越高，爆炸范围越大。" />
+    <string id="sotor_power_req_necromancy" text="需要死灵法门" />
+    <string id="sotor_power_req_player" text="只有你能持有此异能" />
+    <string id="sotor_pw_lbl_name" text="异能名称：" />
+    <string id="sotor_pw_lbl_charges" text="充能次数：" />
+    <string id="sotor_pw_lbl_winds" text="恢复魔法之风：" />
+    <string id="sotor_pw_val_winds" text="每秒{PCT}%" />
+    <string id="sotor_pw_lbl_channeling" text="引导时：" />
+    <string id="sotor_pw_val_slow" text="减速{PCT}%" />
+    <string id="sotor_pw_val_weak" text="易伤{PCT}%" />
+    <string id="sotor_pw_val_spell_dmg" text="法术伤害+{PCT}%" />
+    <string id="sotor_pw_val_cd_resets" text="{COUNT}秒，重置法术冷却" />
+    <string id="sotor_pw_lbl_champion" text="阶位：" />
+    <string id="sotor_pw_lbl_health" text="生命值：" />
+    <string id="sotor_pw_lbl_crumbles" text="崩解：" />
+    <string id="sotor_pw_val_hp_sec" text="每秒{HP}点生命" />
+    <string id="sotor_sb_val_champion_nodrain" text="永不崩解" />
+    <string id="sotor_pw_val_never" text="从不" />
+    <string id="sotor_pw_lbl_winds_kill" text="每次击杀：" />
+    <string id="sotor_pw_val_winds_kill" text="魔法之风的{PCT}%" />
+    <string id="sotor_pw_lbl_damage" text="伤害：" />
+    <string id="sotor_pw_lbl_radius" text="爆炸范围：" />
+    <string id="sotor_sb_lbl_agony" text="痛苦冲击：" />
+    <string id="sotor_sb_val_agony_dmg" text="{DMG}点魔法伤害" />
+    <string id="sotor_sb_val_agony_radius" text="{M}米爆炸" />
+    <string id="sotor_sb_val_agony_cd" text="冷却{SEC}秒" />
+    <string id="sotor_pw_lbl_duration" text="持续时间：" />
+    <string id="sotor_pw_lbl_in_mist" text="雾化时：" />
+    <string id="sotor_pw_val_untouchable" text="无人能看见你，也无法伤害你" />
+    <string id="sotor_pw_desc_agony" text="掷出一团凝聚的黑暗，命中时爆炸，造成80点魔法伤害，并让被击中者在冥火中灼烧。魔法和流氓会扩大爆炸范围。" />
+    <string id="sotor_pw_val_metres" text="{M}米" />
+    <string id="sotor_pw_lbl_regain" text="恢复：" />
+    <string id="sotor_pw_val_regain" text="每秒{HP}点生命与{WINDS}点魔法之风" />
+
+    <string id="sotor_troopinfo_title" text="单位属性" />
+    <string id="sotor_troopinfo_health" text="生命值" />
+    <string id="sotor_troopinfo_dmg_melee" text="近战伤害" />
+    <string id="sotor_troopinfo_dmg_polearm" text="长杆武器伤害" />
+    <string id="sotor_troopinfo_dmg_ranged" text="远程伤害" />
+    <string id="sotor_troopinfo_amplification" text="伤害增幅" />
+    <string id="sotor_troopinfo_resistances" text="伤害抗性" />
+    <string id="sotor_troopinfo_ward" text="守护豁免" />
+    <string id="sotor_troopinfo_type_physical" text="物理" />
+    <string id="sotor_troopinfo_type_magical" text="魔法" />
+    <string id="sotor_troopinfo_type_fire" text="火焰" />
+    <string id="sotor_troopinfo_type_holy" text="神圣" />
+    <string id="sotor_troopinfo_type_lightning" text="闪电" />
+    <string id="sotor_troopinfo_type_frost" text="冰霜" />
+    <string id="sotor_troopinfo_attr_undead" text="亡灵：无需军饷与食物" />
+    <string id="sotor_troopinfo_attr_crumble" text="崩溃时化为尘土，而非逃跑" />
+    <string id="sotor_troopinfo_attr_unbreakable" text="坚不可摧：绝不逃离战场" />
+    <string id="sotor_troopinfo_attr_bloodkeep" text="需要血骑士盔甲" />
+    <string id="sotor_troopinfo_attr_caster" text="施展完整的死灵法门" />
+
+    <string id="sotor_item_sotor_fire_balls" text="火球" />
+
+    <string id="sotor_item_sotor_champion_helmet" text="勇士头盔" />
+    <string id="sotor_item_sotor_champion_armor" text="勇士铠甲" />
+    <string id="sotor_item_sotor_champion_pauldrons" text="勇士肩甲" />
+    <string id="sotor_item_sotor_champion_gauntlets" text="勇士护手" />
+    <string id="sotor_item_sotor_champion_boots" text="勇士战靴" />
+    <string id="sotor_item_sotor_champion_greatsword" text="勇士巨剑" />
+    <string id="sotor_item_sotor_gravemoot_juice" text="果汁" />
+    <string id="sotor_item_sotor_gravemoot_nehushtan" text="铜蛇" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_name" text="铜蛇之力" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_desc" text="额外30%法术伤害，额外35%法术范围" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_live_name" text="仰望即生" />
+    <string id="sotor_trait_sotor_mythic_nehushtan_live_desc" text="每施放一个法术，按其魔法之风消耗为你恢复生命" />
+    <string id="sotor_spell_CometOfSigmar" text="西格玛彗星" />
+    <string id="sotor_spell_HealingHand" text="治愈之手" />
+    <string id="sotor_spell_ArmourOfRighteousness" text="正义之甲" />
+    <string id="sotor_spell_Vanquish" text="征服" />
+    <string id="sotor_trait_holy_weapon_30_name" text="神圣武器附魔" />
+    <string id="sotor_trait_holy_weapon_30_desc" text="你的武器受到祝福，额外造成30%的神圣伤害。" />
+</strings>
 </base>

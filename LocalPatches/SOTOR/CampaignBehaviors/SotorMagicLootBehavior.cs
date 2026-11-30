@@ -89,15 +89,15 @@ namespace SOTOR.CampaignBehaviors
                     if (candidates.Count == 0) continue;
                     var baseItem = candidates[MBRandom.RandomInt(candidates.Count)];
 
-                    var picked = new List<string>();
-                    for (int i = 0; i < traitCount; i++)
+                    var enchanting = SotorEnchantingBehavior.Instance;
+                    if (enchanting != null && enchanting.EnchantedItems.TryGetValue(baseItem, out var cloneData) && cloneData != null)
                     {
-                        var pool = lootTraits
-                            .Where(t => SotorItemTrait.IsValidFor(t, baseItem.ItemType) && !picked.Contains(t.ItemTraitStringId))
-                            .ToList();
-                        if (pool.Count == 0) break;
-                        picked.Add(pool[MBRandom.RandomInt(pool.Count)].ItemTraitStringId);
+                        baseItem = TaleWorlds.ObjectSystem.MBObjectManager.Instance.GetObject<ItemObject>(cloneData.OriginalItemStringId);
+                        if (baseItem == null) continue;
                     }
+
+                    var fittingLoot = lootTraits.Where(t => SotorItemTrait.IsValidFor(t, baseItem.ItemType)).ToList();
+                    var picked = SotorTraitAffinity.PickSet(fittingLoot, traitCount, _ => MBRandom.RandomFloat, baseItem);
                     if (picked.Count == 0) continue;
 
                     var nameText = SotorText.GetObject("sotor_loot_item_name");

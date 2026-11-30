@@ -22,6 +22,18 @@
     </Styles>
   </Brush>
 
+  <Brush Name="SotorInventoryBookKnownBrush" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Center">
+    <Styles>
+      <Style Name="Default" FontColor="#8FD18FFF" TextBlur="0" TextOutlineAmount="0" TextGlowRadius="0" FontSize="14" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="SotorInventoryBookUnknownBrush" Font="FiraSansExtraCondensed-Regular" TextHorizontalAlignment="Center">
+    <Styles>
+      <Style Name="Default" FontColor="#E8584AFF" TextBlur="0" TextOutlineAmount="0" TextGlowRadius="0" FontSize="14" />
+    </Styles>
+  </Brush>
+
   <Brush Name="SotorInventoryMagicItemTupleBrush">
     <Layers>
       <BrushLayer Name="Default" Sprite="Inventory\tuple_right" ExtendTop="2" ExtendBottom="2" Color="#FF39FFEB"/>

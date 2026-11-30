@@ -11,16 +11,29 @@ namespace SOTOR.CampaignBehaviors
     {
         public static bool ActiveForGraveyardRaise;
 
-        public static IDisposable Scope() => new ScopedActivation();
+        private static TextObject _troopName;
+
+        public static IDisposable Scope() => new ScopedActivation(null);
+
+        public static IDisposable Scope(TextObject troopName) => new ScopedActivation(troopName);
 
         public static void Postfix(int recruitmentAmount, ref string __result)
         {
             try
             {
                 if (!ActiveForGraveyardRaise) return;
-                var text = SotorText.GetObject("sotor_graveyard_recruit_count", "+{COUNT} Skeleton{?PLURAL}s{?}{\\?}");
+                TextObject text;
+                if (_troopName != null)
+                {
+                    text = SotorText.GetObject("sotor_rite_recruit_count");
+                    text.SetTextVariable("TROOP", _troopName);
+                }
+                else
+                {
+                    text = SotorText.GetObject("sotor_graveyard_recruit_count", "+{COUNT} Skeleton{?PLURAL}s{?}{\\?}");
+                    text.SetTextVariable("PLURAL", recruitmentAmount > 1 ? 1 : 0);
+                }
                 text.SetTextVariable("COUNT", recruitmentAmount);
-                text.SetTextVariable("PLURAL", recruitmentAmount > 1 ? 1 : 0);
                 __result = text.ToString();
             }
             catch (Exception ex)
@@ -31,8 +44,17 @@ namespace SOTOR.CampaignBehaviors
 
         private sealed class ScopedActivation : IDisposable
         {
-            public ScopedActivation() { ActiveForGraveyardRaise = true; }
-            public void Dispose() { ActiveForGraveyardRaise = false; }
+            public ScopedActivation(TextObject troopName)
+            {
+                _troopName = troopName;
+                ActiveForGraveyardRaise = true;
+            }
+
+            public void Dispose()
+            {
+                ActiveForGraveyardRaise = false;
+                _troopName = null;
+            }
         }
     }
 }

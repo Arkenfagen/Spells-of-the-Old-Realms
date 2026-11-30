@@ -81,5 +81,45 @@ namespace SOTOR.Items
             }
             return stock;
         }
+
+        public struct GearPlan
+        {
+            public bool LoreKind;
+            public int TraitCount;
+            public string Key;
+        }
+
+        public static int GearSlots(float prosperity)
+        {
+            if (prosperity >= SotorBookShelf.RichProsperity) return 3;
+            if (prosperity >= SotorBookShelf.MidProsperity) return 2;
+            return 1;
+        }
+
+        public const float GearLoreShare = 0.3f;
+        public const float GearTwoEnchantChance = 0.25f;
+
+        public static int GearTierCap(float prosperity)
+        {
+            if (prosperity >= SotorBookShelf.RichProsperity) return 4;
+            if (prosperity >= SotorBookShelf.MidProsperity) return 3;
+            return 2;
+        }
+
+        public static int PickIndex(string key, int count)
+        {
+            if (count <= 0) return 0;
+            int i = (int)(SotorBookShelf.Roll(key) * count);
+            return i >= count ? count - 1 : i;
+        }
+
+        public static GearPlan GearFor(string seedText, string townId, int weekIndex, int slot, bool townHasLore)
+        {
+            string key = seedText + "|gear|" + townId + "|" + weekIndex + "|" + slot;
+            var plan = new GearPlan { Key = key };
+            plan.LoreKind = townHasLore && SotorBookShelf.Roll(key + "|kind") < GearLoreShare;
+            plan.TraitCount = !plan.LoreKind && SotorBookShelf.Roll(key + "|count") < GearTwoEnchantChance ? 2 : 1;
+            return plan;
+        }
     }
 }

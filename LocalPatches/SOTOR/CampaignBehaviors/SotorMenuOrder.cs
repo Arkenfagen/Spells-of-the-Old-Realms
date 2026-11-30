@@ -25,7 +25,7 @@ namespace SOTOR.CampaignBehaviors
                 {
                     if (option != null && option.IdString == anchorOptionId)
                     {
-                        SotorLog.Info($"SotorMenuOrder: '{anchorOptionId}' at {i} in '{menuId}' -> inserting at {i + 1}.");
+                        SotorLog.Debug($"SotorMenuOrder: '{anchorOptionId}' at {i} in '{menuId}' -> inserting at {i + 1}.");
                         return i + 1;
                     }
                     if (ids.Length > 0) ids.Append(", ");

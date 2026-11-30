@@ -170,7 +170,7 @@
           </Children>
         </Widget>
 
-        <Widget VisualDefinition="LeftPanel" WidthSizePolicy="Fixed" SuggestedWidth="1240" HeightSizePolicy="Fixed" SuggestedHeight="680" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+        <Widget VisualDefinition="LeftPanel" WidthSizePolicy="Fixed" SuggestedWidth="1240" HeightSizePolicy="Fixed" SuggestedHeight="750" HorizontalAlignment="Center" VerticalAlignment="Bottom" DoNotAcceptEvents="true">
           <Children>
 
             <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="600" HorizontalAlignment="Center" VerticalAlignment="Bottom" MarginBottom="80">
@@ -182,8 +182,8 @@
                       <ItemTemplate>
                         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="60" SuggestedWidth="60" MarginTop="6">
                           <Children>
-                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="115" HorizontalAlignment="Left" VerticalAlignment="Center" Command.Click="ExecuteSelectLoreObject" Sprite="@SpriteName" IsVisible="@IsVisible"/>
-                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="115" HorizontalAlignment="Left" VerticalAlignment="Center" Command.Click="ExecuteSelectLoreObject" PositionXOffset="-20" Sprite="@SpriteName" IsVisible="@IsSelected"/>
+                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="94" HorizontalAlignment="Left" VerticalAlignment="Center" Command.Click="ExecuteSelectLoreObject" PositionXOffset="7" Sprite="@SpriteName" IsVisible="@IsVisible"/>
+                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="94" HorizontalAlignment="Left" VerticalAlignment="Center" Command.Click="ExecuteSelectLoreObject" PositionXOffset="-13" Sprite="@SpriteName" IsVisible="@IsSelected"/>
                           </Children>
                         </Widget>
                       </ItemTemplate>
@@ -200,8 +200,8 @@
 
                         <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="60" SuggestedWidth="115" MarginTop="6">
                           <Children>
-                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="115" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="0" Command.Click="ExecuteSelectLoreObject" Sprite="@SpriteName" IsVisible="@IsVisible"/>
-                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="115" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="20" Command.Click="ExecuteSelectLoreObject" Sprite="@SpriteName" IsVisible="@IsSelected"/>
+                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="94" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="-6" Command.Click="ExecuteSelectLoreObject" Sprite="@SpriteName" IsVisible="@IsVisible"/>
+                            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="94" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="14" Command.Click="ExecuteSelectLoreObject" Sprite="@SpriteName" IsVisible="@IsSelected"/>
                           </Children>
                         </Widget>
                       </ItemTemplate>
@@ -209,7 +209,17 @@
                   </Children>
                 </Widget>
 
-                <Widget DataSource="{CurrentLore}" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="1084" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="-80" Sprite="spellbook_rightside">
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="1084" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="-80" Sprite="spellbook_rightside" DoNotAcceptEvents="true" />
+
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="60" SuggestedHeight="94" HorizontalAlignment="Left" VerticalAlignment="Top" PositionXOffset="125" PositionYOffset="-45" Sprite="sotor_powers_tab" DoNotAcceptEvents="true" IsHidden="@ShowPowers" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="60" SuggestedHeight="94" HorizontalAlignment="Left" VerticalAlignment="Top" PositionXOffset="125" PositionYOffset="-65" Sprite="sotor_powers_tab" DoNotAcceptEvents="true" IsVisible="@ShowPowers" />
+
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="1084" HorizontalAlignment="Right" VerticalAlignment="Center" PositionXOffset="-80" Sprite="spellbook_rightside_low">
+                  <Children>
+
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" IsHidden="@ShowPowers">
+                      <Children>
+                    <Widget DataSource="{CurrentLore}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
                   <Children>
                     <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" PositionXOffset="-285" PositionYOffset="40" VerticalAlignment="Top" Brush="SotorSpellBook.Title" Brush.FontSize="24" Text="@Name" />
                     <GridWidget DataSource="{SpellList}" WidthSizePolicy="Fixed" SuggestedWidth="1074" HeightSizePolicy="StretchToParent" ColumnCount="2" RowCount="4" DefaultCellWidth="537" DefaultCellHeight="100" LayoutImp="GridLayout" MarginTop="100" MarginLeft="20" MarginRight="30" MarginBottom="30">
@@ -221,7 +231,8 @@
 
                                     <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="100" SuggestedWidth="100" MarginLeft="10" HorizontalAlignment="Left" VerticalAlignment="Center">
                                       <Children>
-                                        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="@AbilitySpriteName" Command.Click="ExecuteSelectAbility">
+
+                                        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="@AbilitySpriteName" Command.Click="ExecuteSelectAbility" Command.HoverBegin="ExecuteBeginMasterHint" Command.HoverEnd="ExecuteEndMasterHint">
                                           <Children>
                                             <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" VerticalAlignment="Center" HorizontalAlignment="Center" SuggestedHeight="112" SuggestedWidth="112" MarginBottom="-2" MarginLeft="-2" MarginRight="-2" MarginTop="-2" Sprite="frame" ColorFactor="1" IsNotVisible="@IsSelected"/>
                                             <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" VerticalAlignment="Center" HorizontalAlignment="Center" SuggestedHeight="112" SuggestedWidth="112" MarginBottom="-2" MarginLeft="-2" MarginRight="-2" MarginTop="-2" Sprite="selectionframe" ColorFactor="1" IsVisible="@IsSelected" />
@@ -276,9 +287,69 @@
                     </Widget>
                   </Children>
                 </Widget>
+                      </Children>
+                    </Widget>
+
+                    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" IsVisible="@ShowPowers">
+                      <Children>
+                        <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" PositionXOffset="-285" PositionYOffset="40" VerticalAlignment="Top" Brush="SotorSpellBook.Title" Brush.FontSize="24" Text="@PowersTitle" />
+                        <GridWidget DataSource="{Powers}" WidthSizePolicy="Fixed" SuggestedWidth="1074" HeightSizePolicy="StretchToParent" ColumnCount="2" RowCount="4" DefaultCellWidth="537" DefaultCellHeight="100" LayoutImp="GridLayout" MarginTop="100" MarginLeft="20" MarginRight="30" MarginBottom="30">
+                          <ItemTemplate>
+                            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginTop="10" MarginRight="30" MarginBottom="10">
+                              <Children>
+                                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                                  <Children>
+                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedHeight="100" SuggestedWidth="100" MarginLeft="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                  <Children>
+                                    <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="@SpriteName" Command.Click="ExecuteToggle">
+                                      <Children>
+                                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" VerticalAlignment="Center" HorizontalAlignment="Center" SuggestedHeight="112" SuggestedWidth="112" MarginBottom="-2" MarginLeft="-2" MarginRight="-2" MarginTop="-2" Sprite="frame" ColorFactor="1" IsHidden="@IsSelected"/>
+                                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" VerticalAlignment="Center" HorizontalAlignment="Center" SuggestedHeight="112" SuggestedWidth="112" MarginBottom="-2" MarginLeft="-2" MarginRight="-2" MarginTop="-2" Sprite="selectionframe" ColorFactor="1" IsVisible="@IsSelected" />
+
+                                        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare" Color="#0A0806FF" AlphaFactor="0.72" IsVisible="@IsLocked">
+                                          <Children>
+                                            <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" HorizontalAlignment="Center" VerticalAlignment="Center" Brush="SotorSpellBook.ButtonText" Brush.FontSize="13" Text="@RequirementText" />
+                                          </Children>
+                                        </Widget>
+                                      </Children>
+                                    </ButtonWidget>
+                                  </Children>
+                                </Widget>
+                                    <HintWidget DataSource="{AbilityHint}" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="330" MarginLeft="8" HorizontalAlignment="Left" VerticalAlignment="Center" Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" IsDisabled="true">
+                                      <Children>
+
+                                        <Widget DataSource="{..}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                          <Children>
+
+                                            <ListPanel DataSource="{AbilityStatItems}" WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="VerticalTopToBottom" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                              <ItemTemplate>
+                                                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                                  <Children>
+                                                    <RichTextWidget WidthSizePolicy="Fixed" SuggestedWidth="200" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Top" Brush="SotorSpellBook.Stat" Text="@Label" />
+                                                    <RichTextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Left" VerticalAlignment="Top" Brush="SotorSpellBook.Stat" Text="@Value" />
+                                                  </Children>
+                                                </ListPanel>
+                                              </ItemTemplate>
+                                            </ListPanel>
+                                          </Children>
+                                        </Widget>
+                                      </Children>
+                                    </HintWidget>
+                                  </Children>
+                                </ListPanel>
+                              </Children>
+                            </Widget>
+                          </ItemTemplate>
+                        </GridWidget>
+                      </Children>
+                    </Widget>
+                  </Children>
+                </Widget>
 
               </Children>
             </Widget>
+
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="60" SuggestedHeight="63" HorizontalAlignment="Left" VerticalAlignment="Top" PositionXOffset="125" PositionYOffset="25" Command.Click="ExecuteOpenPowers" />
           </Children>
         </Widget>
 

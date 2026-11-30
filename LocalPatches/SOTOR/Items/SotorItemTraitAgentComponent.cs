@@ -201,14 +201,11 @@ namespace SOTOR.Items
                 try
                 {
                     if (e == null) continue;
-                    e.RemoveAllParticleSystems();
+
                     if (Agent?.AgentVisuals != null && Agent.AgentVisuals.IsValid())
                     {
+                        e.RemoveAllParticleSystems();
                         Agent.AgentVisuals.RemoveChildEntity(e, 0);
-                    }
-                    else
-                    {
-                        e.Remove(0);
                     }
                 }
                 catch {  }

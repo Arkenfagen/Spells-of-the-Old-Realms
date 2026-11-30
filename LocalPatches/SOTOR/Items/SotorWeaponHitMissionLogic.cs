@@ -161,15 +161,17 @@ namespace SOTOR.Items
                     {
                         if (affectedAgent.Health > 0f) continue;
                     }
-                    else if (affectedAgent.Health <= 0f)
+                    else if (affectedAgent.Health <= 0f
+                             && !SOTOR.AbilitySystem.SotorNecromanticChampionHelper.IsChampion(affectorAgent))
                     {
+
                         continue;
                     }
                     RunScript(trait, affectorAgent, affectedAgent, cooldownOnTarget: true, blow, affectorWeapon, attackCollisionData);
                 }
             }
 
-            if (!affectedAgent.IsHero) return;
+            if (!affectedAgent.IsHero && !SOTOR.AbilitySystem.SotorNecromanticChampionHelper.IsChampion(affectedAgent)) return;
 
             var defenseItems = new List<ItemObject>();
             bool blockedWithShield = attackCollisionData.CollidedWithShieldOnBack

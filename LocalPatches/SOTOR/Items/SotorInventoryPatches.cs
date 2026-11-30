@@ -47,22 +47,5 @@ namespace SOTOR.Items
             }
         }
 
-        [HarmonyPostfix]
-        [HarmonyPatch(typeof(Helpers.InventoryScreenHelper), nameof(Helpers.InventoryScreenHelper.CloseScreen))]
-        public static void AfterCloseInventory(bool fromCancel)
-        {
-            try
-            {
-                if (TaleWorlds.Core.GameStateManager.Current?.ActiveState
-                    is TaleWorlds.CampaignSystem.GameState.InventoryState) return;
-
-                if (fromCancel) CampaignBehaviors.SotorBlueprintBookBehavior.DiscardStagedReads();
-                else CampaignBehaviors.SotorBlueprintBookBehavior.CommitStagedReads();
-            }
-            catch (Exception ex)
-            {
-                SotorLog.Warn($"AfterCloseInventory failed: {ex.Message}");
-            }
-        }
     }
 }

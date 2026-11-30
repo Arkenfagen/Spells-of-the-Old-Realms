@@ -97,6 +97,11 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
                 return 1f;
             }
 
+            if (SotorMythicHooks.NoArmourPenalty(hero))
+            {
+                return 1f;
+            }
+
             float penalty = System.Math.Max(0f, (armorWeight - 5f) / 15f);
 
             penalty *= SOTOR.SotorSettings.ArmorWomRechargeEffectMultiplier;
@@ -106,7 +111,8 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
         public static float GetWindsRechargePerHour(Hero hero)
         {
             return (WindsRechargePerHour + SOTOR.AbilitySystem.SotorSpellcraftHelper.GetWindsRechargeSkillBonus(hero))
-                   * GetArmorRechargeFactor(hero, out _) * GetCatalystTownFactor(hero);
+                   * GetArmorRechargeFactor(hero, out _) * GetCatalystTownFactor(hero)
+                   * SotorMythicHooks.RegenFactor(hero);
         }
 
         public static float CreditWindsUpTo(Hero hero, CampaignTime now)
@@ -151,7 +157,8 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
                 return 1f;
             }
             var settlement = hero.PartyBelongedTo?.CurrentSettlement;
-            return (settlement != null && settlement.IsTown) ? 1.2f : 1f;
+
+            return (settlement != null && settlement.IsTown) ? SOTOR.AbilitySystem.SotorPerkValues.CatalystTownRegenMultiplier : 1f;
         }
 
         public HeroExtendedInfo GetHeroInfoFor(string heroId)
@@ -289,7 +296,7 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
                     }
                 }
             }
-            SotorLog.Info($"Granted {granted} purchased spell(s) across {ownedLores.Count} owned lore(s).");
+            SotorLog.Debug($"Granted {granted} purchased spell(s) across {ownedLores.Count} owned lore(s).");
 
             const string arcaneConduitId = AbilitySystem.SotorArcaneConduitHelper.AbilityId;
             if (AbilitySystem.AbilityFactory.GetTemplate(arcaneConduitId) != null)
@@ -299,11 +306,21 @@ namespace SOTOR.Extensions.ExtendedInfoSystem
                     hero.AddAbility(arcaneConduitId);
                 }
                 info?.EnsureSelectedAbilityFirst(arcaneConduitId);
-                SotorLog.Info($"Arcane Conduit granted + pinned to wheel slot 0 for {hero.GetInfoKey()}.");
+                SotorLog.Debug($"Arcane Conduit granted + pinned to wheel slot 0 for {hero.GetInfoKey()}.");
+            }
+
+            const string championId = AbilitySystem.SotorNecromanticChampionHelper.AbilityId;
+            if (hero == Hero.MainHero && AbilitySystem.AbilityFactory.GetTemplate(championId) != null)
+            {
+                if (!hero.HasAbility(championId))
+                {
+                    hero.AddAbility(championId);
+                }
+                info?.EnsureSelectedAbilityFirst(championId);
             }
 
             var selected = hero.GetExtendedInfo()?.SelectedAbilities ?? new System.Collections.Generic.List<string>();
-            SotorLog.Info(
+            SotorLog.Debug(
                 $"Starter spell setup. hero={hero.GetInfoKey()} abilityUser={hero.HasAttribute("AbilityUser")} known={hero.GetExtendedInfo()?.AllAbilities.Count ?? 0} winds={hero.GetExtendedInfo()?.WindsOfMagic:0}/{hero.GetExtendedInfo()?.MaxWindsOfMagic:0} selected=[{string.Join(",", selected)}]");
         }
 

@@ -8,6 +8,15 @@ using TaleWorlds.MountAndBlade;
 namespace SOTOR.Items
 {
 
+    internal static class SotorFireBallsItem
+    {
+        internal const string Id = "sotor_fire_balls", SlingId = "sotor_fire_balls_sling";
+
+        internal static bool Is(MissionWeapon weapon) => !weapon.IsEmpty && IsId(weapon.Item?.StringId);
+
+        internal static bool IsId(string id) => id == Id || id == SlingId;
+    }
+
     [HarmonyPatch(typeof(SandboxAgentApplyDamageModel), nameof(SandboxAgentApplyDamageModel.ApplyGeneralDamageModifiers))]
     public static class SotorItemTraitDamagePatch
     {
@@ -33,7 +42,16 @@ namespace SOTOR.Items
                 float wardFactor = AbilitySystem.StatusEffects.SotorWardSave.FactorFrom(
                     resist[(int)DamageType.All], statusWard);
 
-                bool anything = wardFactor != 1f;
+                float championAmp = SotorNecromanticChampionHelper.MagicalAmpFor(attacker);
+                float magicalShare = championAmp > 0f ? SotorNecromanticChampionHelper.MagicalShare : 0f;
+
+                float frostShare = SotorSpectralDead.FrostShareFor(attacker);
+
+                float fireShare = SotorFireBallsItem.Is(attackInformation.AttackerWeapon) ? 1f - frostShare - magicalShare : 0f;
+
+                float holyShare = Math.Min(SOTOR.AbilitySystem.SotorWitchHunters.HolyShareFor(attacker), Math.Max(0f, 1f - magicalShare - frostShare - fireShare));
+
+                bool anything = wardFactor != 1f || magicalShare > 0f || frostShare > 0f || fireShare > 0f || holyShare > 0f;
                 for (int i = 0; i < typeCount && !anything; i++)
                 {
                     if (amp[i] != 0f || add[i] != 0f || resist[i] != 0f) { anything = true; }
@@ -58,7 +76,17 @@ namespace SOTOR.Items
                     bonus += baseDamage * add[phys] * physFactor;
                 }
 
-                float total = baseDamage * physFactor + bonus;
+                int mag = (int)DamageType.Magical;
+                int frost = (int)DamageType.Frost;
+                int fire = (int)DamageType.Fire;
+                int holy = (int)DamageType.Holy;
+                float physShare = Math.Max(0f, 1f - magicalShare - frostShare - fireShare - holyShare);
+                float total = baseDamage * physShare * physFactor
+                              + baseDamage * magicalShare * Math.Max(0f, 1f + amp[mag] + championAmp - resist[mag])
+                              + baseDamage * frostShare * Math.Max(0f, 1f + amp[frost] - resist[frost])
+                              + baseDamage * fireShare * Math.Max(0f, 1f + amp[fire] - resist[fire])
+                              + baseDamage * holyShare * Math.Max(0f, 1f + amp[holy] - resist[holy])
+                              + bonus;
 
                 total *= wardFactor;
 
@@ -133,7 +161,7 @@ namespace SOTOR.Items
                         string source = (!wielded.IsEmpty && wielded.Item != null)
                             ? wielded.Item.Name.ToString() : "(nothing wielded)";
                         SotorLog.Debug($"ArmorPen: {pen:0}% from '{source}'{(fromAmmo ? " (+ammo)" : "")} "
-                                    + $"- armour {before:0.#} -> {__result:0.#}");
+                                    + $"- armor {before:0.#} -> {__result:0.#}");
                     }
                 }
             }

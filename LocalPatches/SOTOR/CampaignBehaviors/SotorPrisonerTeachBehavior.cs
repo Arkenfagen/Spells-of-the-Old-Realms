@@ -578,6 +578,7 @@ namespace SOTOR.CampaignBehaviors
             var info = hero.GetExtendedInfo();
             if (info == null || info.HasLore(loreId)) return;
             info.AddLore(loreId);
+            if (hero == Hero.MainHero) AbilitySystem.SotorLearnedBanner.Lore(loreId);
         }
 
         private static void GrantSingleSpell(Hero hero, string abilityId)
@@ -585,7 +586,11 @@ namespace SOTOR.CampaignBehaviors
             if (hero == null || abilityId == null) return;
             var info = hero.GetExtendedInfo();
             if (info == null) return;
-            if (!info.HasSpell(abilityId)) info.AddSpell(abilityId);
+            if (!info.HasSpell(abilityId))
+            {
+                info.AddSpell(abilityId);
+                if (hero == Hero.MainHero) AbilitySystem.SotorLearnedBanner.Spell(abilityId);
+            }
             if (!hero.HasAbility(abilityId)) hero.AddAbility(abilityId);
         }
     }

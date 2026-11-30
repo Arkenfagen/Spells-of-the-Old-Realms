@@ -44,7 +44,7 @@ namespace SOTOR.GameManagers
 
                 RegisterKeyStrings(tm, context, SotorGameKeyContext.QuickCastSelectionMenu,
                     new TextObject("{=sotor_quickcast_key_name}Spellcasting Mode"),
-                    new TextObject("{=sotor_quickcast_key_desc}Opens the spell selection menu in battle. Hold to pick a spell, release to enter aiming mode; left-click casts, right-click cancels."));
+                    new TextObject("{=sotor_quickcast_key_desc}Opens the spell selection menu in battle. Hold to pick a spell, release to enter aiming mode; Attack casts, Defend cancels."));
 
                 RegisterKeyStrings(tm, context, SotorGameKeyContext.OpenSpellbook,
                     new TextObject("{=sotor_spellbook_key_name}Open Spellbook"),

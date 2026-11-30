@@ -45,7 +45,7 @@
 
                             <RichTextWidget HeightSizePolicy="CoverChildren" WidthSizePolicy="StretchToParent" HorizontalAlignment="Left" MarginLeft="20" MarginRight="25" MarginTop="25" Text="@DescriptionText" Brush="Encyclopedia.SubPage.Info.Text" Brush.TextHorizontalAlignment="Left" Command.LinkClick="ExecuteLink"/>
 
-                            <RichTextWidget HeightSizePolicy="CoverChildren" WidthSizePolicy="StretchToParent" HorizontalAlignment="Left" MarginLeft="20" MarginRight="25" MarginTop="12" Text="@CountText" Brush="Encyclopedia.SubPage.Info.Text" Brush.TextHorizontalAlignment="Left"/>
+                            <RichTextWidget HeightSizePolicy="CoverChildren" WidthSizePolicy="StretchToParent" HorizontalAlignment="Left" MarginLeft="20" MarginRight="25" MarginTop="12" Text="@CountText" Brush="Encyclopedia.SubPage.Info.Text" Brush.TextHorizontalAlignment="Left"/>
 
                             <EncyclopediaDivider Id="FollowersDivider" MarginTop="50" MarginLeft="30" Parameter.Title="@FollowersText" Parameter.ItemList="..\FollowersGrid" GamepadNavigationIndex="0"/>
 

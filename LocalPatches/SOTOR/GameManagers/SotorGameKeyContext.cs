@@ -15,10 +15,16 @@ namespace SOTOR.GameManagers
         public const int CastSpellSlot4 = 116;
         public const int CastSpellSlot5 = 117;
 
-        public const int CastSlotCount = 5;
+        public const int CastSpellSlot6 = 118;
+        public const int CastSpellSlot7 = 119;
+        public const int CastSpellSlot8 = 120;
+        public const int CastSpellSlot9 = 121;
+        public const int CastSpellSlot10 = 122;
+
+        public const int CastSlotCount = 10;
 
         public SotorGameKeyContext()
-            : base("SotorGameKeyContext", 120, GameKeyContextType.Default)
+            : base("SotorGameKeyContext", 140, GameKeyContextType.Default)
         {
             RegisterGameKey(
                 new GameKey(QuickCastSelectionMenu, "QuickCastSelectionMenu", "SotorGameKeyContext", InputKey.Q, "SotorGameKeyContext"),

@@ -98,7 +98,7 @@ namespace SOTOR.Items
             }
             else if (eventName == "HoverBegin")
             {
-                var hint = SotorInventoryUse.HintText;
+                var hint = (ItemID != null ? SotorInventoryUse.HintFor?.Invoke(ItemID) : null) ?? SotorInventoryUse.HintText;
                 if (!string.IsNullOrEmpty(hint)) TaleWorlds.Core.MBInformationManager.ShowHint(hint);
             }
             else if (eventName == "HoverEnd")
@@ -113,5 +113,7 @@ namespace SOTOR.Items
         public static Func<string, bool> IsUsable;
         public static Action<string> Use;
         public static string HintText;
+
+        public static Func<string, string> HintFor;
     }
 }

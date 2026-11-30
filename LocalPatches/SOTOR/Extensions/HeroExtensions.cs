@@ -108,11 +108,11 @@ namespace SOTOR.Extensions
             float factor = 1f;
             if (AbilitySystem.SotorPerks.OverCaster != null && hero.GetPerkValue(AbilitySystem.SotorPerks.OverCaster))
             {
-                factor += 0.3f;
+                factor += AbilitySystem.SotorPerkValues.OvercasterWindsCost;
             }
             if (AbilitySystem.SotorPerks.EfficientSpellCaster != null && hero.GetPerkValue(AbilitySystem.SotorPerks.EfficientSpellCaster))
             {
-                factor -= 0.3f;
+                factor -= AbilitySystem.SotorPerkValues.EfficientWindsCost;
             }
 
             return System.Math.Max(0, (int)System.Math.Round(baseCost * factor));

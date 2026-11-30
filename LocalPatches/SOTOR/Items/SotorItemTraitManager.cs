@@ -13,6 +13,7 @@ namespace SOTOR.Items
     public static class SotorItemTraitManager
     {
         private const string TemplateFileName = "sotor_itemtraits.xml";
+        private const string ExtraFileName = "sotor_itemtraits_mythic.xml";
 
         private static List<SotorItemTrait> _traits = new List<SotorItemTrait>();
         private static Dictionary<string, SotorItemTrait> _byId =
@@ -52,6 +53,26 @@ namespace SOTOR.Items
 
             var loaded = LoadFrom(path, out var problems);
             foreach (var p in problems) SotorLog.Warn("Item trait: " + p);
+
+            var extraPath = Path.Combine(modulePath, "ModuleData", "tor_custom_xmls", ExtraFileName);
+            if (File.Exists(extraPath))
+            {
+                try
+                {
+                    var have = new HashSet<string>(loaded.Select(t => t.ItemTraitStringId), StringComparer.Ordinal);
+                    var extra = LoadFrom(extraPath, out var extraProblems);
+                    foreach (var t in extra)
+                    {
+                        if (have.Add(t.ItemTraitStringId)) loaded.Add(t);
+                        else SotorLog.Warn($"Item trait: {t.ItemTraitStringId} in {ExtraFileName} is already defined");
+                    }
+                    foreach (var p in extraProblems) SotorLog.Warn("Item trait: " + p);
+                }
+                catch (Exception e)
+                {
+                    SotorLog.Warn($"Item trait: could not read {extraPath}: {e.Message}");
+                }
+            }
 
             foreach (var t in loaded)
             {
@@ -155,6 +176,8 @@ namespace SOTOR.Items
         private static bool StatTypeFitsSlot(SotorItemTrait t, out string reason)
         {
             reason = "";
+
+            if (SotorNehushtan.MayCarryCasterStats(t)) return true;
             bool ok = true;
             var stat = t.StatsTuple.StatType;
             switch (t.ValidItemType)
