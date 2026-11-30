@@ -29,7 +29,8 @@ namespace SOTOR.AbilitySystem
 
         public static readonly Dictionary<string, int> Prices = new Dictionary<string, int>
         {
-            [MinorMagic] = 10000,
+
+            [MinorMagic] = 1000,
             [LoreOfFire] = 100000,
             [LoreOfHeavens] = 100000,
             [LoreOfLight] = 100000,

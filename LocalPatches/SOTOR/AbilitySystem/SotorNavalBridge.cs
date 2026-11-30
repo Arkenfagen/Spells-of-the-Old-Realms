@@ -52,7 +52,7 @@ namespace SOTOR.AbilitySystem
             return mission != null && mission.IsNavalBattle;
         }
 
-        private static readonly System.Collections.Generic.List<MissionShip> _ablazeScratch = new System.Collections.Generic.List<MissionShip>(8);
+        private static readonly System.Collections.Generic.List<object> _ablazeScratch = new System.Collections.Generic.List<object>(8);
 
         public static void CollectAgentsOnAblazeDecks(Mission mission, System.Collections.Generic.List<int> outAgentIndices)
         {
@@ -106,7 +106,7 @@ namespace SOTOR.AbilitySystem
                     }
                     for (int s = 0; s < _ablazeScratch.Count; s++)
                     {
-                        if (_ablazeScratch[s].GetIsAgentOnShip(a, true))
+                        if (((MissionShip)_ablazeScratch[s]).GetIsAgentOnShip(a, true))
                         {
                             outAgentIndices.Add(a.Index);
                             break;

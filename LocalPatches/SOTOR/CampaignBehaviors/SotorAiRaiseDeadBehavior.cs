@@ -130,6 +130,7 @@ namespace SOTOR.CampaignBehaviors
             }
 
             int corpses = -1;
+            List<CharacterObject> dead = null;
             foreach (var party in raiserParties)
             {
 
@@ -169,10 +170,13 @@ namespace SOTOR.CampaignBehaviors
                     raised = perBattleCap;
                 }
 
-                party.MemberRoster.AddToCounts(troop, raised);
+                if (dead == null) dead = SotorRaisedSkeletonPicker.DeadFromTally(mapEvent);
+                var picks = SotorRaisedSkeletonPicker.Pick(new List<CharacterObject>(dead), raised);
+                foreach (var kv in picks) party.MemberRoster.AddToCounts(kv.Key, kv.Value);
                 SotorLog.Info($"AiRaiseDead: '{raiser.Name}' ({party.Name}) raised {raised} skeleton(s) "
                               + $"from {pool} corpse(s) (share {share:P0} of {corpses}, chance {chance:P0}); "
-                              + $"party now {party.MemberRoster.TotalManCount}/{party.Party.PartySizeLimit}.");
+                              + $"party now {party.MemberRoster.TotalManCount}/{party.Party.PartySizeLimit}: "
+                              + SotorRaisedSkeletonPicker.Describe(picks) + ".");
             }
         }
     }

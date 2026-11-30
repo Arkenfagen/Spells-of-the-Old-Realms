@@ -15,7 +15,11 @@ namespace SOTOR.AbilitySystem
 
         private const int PoolSize = 20;
         private const int GibPartsPerSet = 14;
-        private const int BonePartsPerSet = 8;
+        private const int BonePartsPerSet = 4;
+
+        private const float GibImpulse = 25f, GibSpread = 3f;
+        private const float SpellBoneImpulse = 9f, SpellBoneSpread = 3f;
+        private const float MeleeBoneImpulse = 5f, MeleeBoneSpread = 2f;
 
         private static int _goreThisTick;
 
@@ -28,6 +32,9 @@ namespace SOTOR.AbilitySystem
         private int _gibIndex;
         private int _boneIndex;
         private bool _poolsReady;
+
+        private readonly List<Agent> _meleeShatters = new List<Agent>();
+        private int _meleeShatterCount;
 
         private static readonly string[] GibParts =
         {
@@ -51,12 +58,8 @@ namespace SOTOR.AbilitySystem
         {
             "sotor_bone_skull",
             "sotor_bone_shoulder",
-            "sotor_bone_shoulder",
-            "sotor_bone_hands",
             "sotor_bone_hands",
             "sotor_bone_feets",
-            "sotor_bone_feets",
-            "sotor_bone_skull",
         };
 
         public override void AfterStart()
@@ -64,7 +67,9 @@ namespace SOTOR.AbilitySystem
             _instance = this;
             _goreThisTick = 0;
 
-            if (!SotorSettings.EnableSpellGore) return;
+            bool dismembermentPlus = SotorDismembermentPlusCompat.ApplyIfPresent();
+
+            if (!SotorSettings.EnableSpellGore && !dismembermentPlus) return;
 
             if (Mission.CombatType != Mission.MissionCombatType.Combat)
             {
@@ -74,7 +79,10 @@ namespace SOTOR.AbilitySystem
 
             try
             {
-                _gibPool = BuildPool(GibParts, GibPartsPerSet, swapSlotZeroFor: "sotor_exploded_torso_001");
+
+                _gibPool = SotorSettings.EnableSpellGore
+                    ? BuildPool(GibParts, GibPartsPerSet, swapSlotZeroFor: "sotor_exploded_torso_001")
+                    : null;
                 _bonePool = BuildPool(BoneParts, BonePartsPerSet, swapSlotZeroFor: null);
                 _poolsReady = _gibPool != null || _bonePool != null;
                 SotorLog.Info($"Spell gore: pools ready (gib={_gibPool != null}, bone={_bonePool != null}).");
@@ -150,12 +158,9 @@ namespace SOTOR.AbilitySystem
                 return null;
             }
 
-            using (new TWSharedMutexWriteLock(Scene.PhysicsAndRayCastLock))
-            {
-                entity.AddPhysics(entity.Mass, entity.CenterOfMass, shape,
-                    Vec3.Zero, Vec3.Zero, PhysicsMaterial.GetFromName("flesh"), false, -1);
-            }
+            if (entity.HasPhysicsBody()) entity.RemovePhysics(false);
             entity.SetAlpha(0f);
+            entity.SetVisibilityExcludeParents(false);
             return entity;
         }
 
@@ -163,6 +168,9 @@ namespace SOTOR.AbilitySystem
 
         protected override void OnEndMission()
         {
+            if (_meleeShatterCount > 0)
+                SotorLog.Info($"Dismemberment Plus compat: {_meleeShatterCount} cut skeleton(s) broke into bones this battle.");
+            _meleeShatters.Clear();
             ClearPools();
             _instance = null;
         }
@@ -209,6 +217,8 @@ namespace SOTOR.AbilitySystem
 
             if (victim.IsMainAgent || victim.IsHero) return Outcome.None;
 
+            if (victim.MountAgent != null || SotorSpectralDead.IsSpectral(victim)) return Outcome.None;
+
             float gib = GibBaseChance(effectType);
             if (gib <= 0f) return Outcome.None;
 
@@ -219,7 +229,7 @@ namespace SOTOR.AbilitySystem
 
             float tier = TierFactor(spellTier);
 
-            bool skeleton = SkeletonVoice.IsSkeleton(victim);
+            bool skeleton = SkeletonVoice.IsSkeleton(victim) || SotorMythicHooks.HasSkeletonRace(victim);
             float scale = skeleton ? SotorSettings.SpellGoreShatterScale : SotorSettings.SpellGoreGibScale;
 
             float roll = gib * tier * overkill * scale;
@@ -264,6 +274,8 @@ namespace SOTOR.AbilitySystem
         public static bool Execute(Outcome outcome, Agent victim, Vec3 impactPosition, Vec3 blowDirection)
         {
             if (outcome == Outcome.None || victim == null) return false;
+
+            if (victim.MountAgent != null) return false;
             var self = _instance;
             if (self == null || !self._poolsReady) return false;
 
@@ -282,10 +294,11 @@ namespace SOTOR.AbilitySystem
                 {
                     case Outcome.Gib:
                         _gibCount++;
-                        return self.Burst(victim, self._gibPool, ref self._gibIndex, bloody: true);
+                        return self.Burst(victim, self._gibPool, ref self._gibIndex, bloody: true, GibImpulse, GibSpread);
                     case Outcome.Shatter:
                         _shatterCount++;
-                        return self.Burst(victim, self._bonePool, ref self._boneIndex, bloody: false);
+                        return self.Burst(victim, self._bonePool, ref self._boneIndex, bloody: false,
+                                          SpellBoneImpulse, SpellBoneSpread);
                 }
             }
             catch (Exception ex)
@@ -296,7 +309,62 @@ namespace SOTOR.AbilitySystem
             return false;
         }
 
-        private bool Burst(Agent victim, GameEntity[][] pool, ref int index, bool bloody)
+        public static void QueueMeleeShatter(Agent victim)
+        {
+            var self = _instance;
+            if (self == null || !self._poolsReady || self._bonePool == null || victim == null) return;
+            if (victim.IsMainAgent || victim.IsHero) return;
+            if (victim.MountAgent != null || SotorSpectralDead.IsSpectral(victim)) return;
+            if (!self._meleeShatters.Contains(victim)) self._meleeShatters.Add(victim);
+        }
+
+        public override void OnAgentHit(Agent affectedAgent, Agent affectorAgent, in MissionWeapon affectorWeapon, in Blow blow, in AttackCollisionData attackCollisionData)
+        {
+            try
+            {
+                if (affectedAgent == null || affectedAgent.Health > 0f) return;
+                if (affectedAgent.MountAgent == null && !(affectedAgent.IsMount && affectedAgent.RiderAgent != null)) return;
+
+                SotorLog.Info($"(breadcrumb) a lethal blow on {(affectedAgent.IsMount ? "a ridden horse" : "a rider")} '{affectedAgent.Name}'"
+                              + $" ({affectedAgent.Character?.StringId}) by '{affectorAgent?.Name}', flags {blow.BlowFlag}, damage {blow.InflictedDamage}.");
+            }
+            catch { }
+        }
+
+        public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
+        {
+            try
+            {
+                if (affectedAgent == null) return;
+                if (affectedAgent.MountAgent == null && !(affectedAgent.IsMount && affectedAgent.RiderAgent != null)) return;
+                SotorLog.Info($"(breadcrumb) {(affectedAgent.IsMount ? "a ridden horse" : "a rider")} '{affectedAgent.Name}' removed ({agentState}).");
+            }
+            catch { }
+        }
+
+        public override void OnMissionTick(float dt)
+        {
+            if (_meleeShatters.Count == 0) return;
+            int limit = Math.Min(SotorSettings.SpellGoreAtOnce, SotorSettings.SpellDeathsAtOnce);
+            while (_meleeShatters.Count > 0 && _goreThisTick < limit)
+            {
+                var victim = _meleeShatters[0];
+                _meleeShatters.RemoveAt(0);
+
+                if (victim == null || victim.State != AgentState.Killed || victim.AgentVisuals == null || victim.MountAgent != null) continue;
+                try
+                {
+                    if (Burst(victim, _bonePool, ref _boneIndex, bloody: false, MeleeBoneImpulse, MeleeBoneSpread))
+                        _meleeShatterCount++;
+                }
+                catch (Exception ex)
+                {
+                    SotorLog.Warn($"Dismemberment Plus compat: bone break on '{victim.Name}' failed: {ex.Message}");
+                }
+            }
+        }
+
+        private bool Burst(Agent victim, GameEntity[][] pool, ref int index, bool bloody, float impulse, float spread)
         {
             if (pool == null) return false;
 
@@ -317,12 +385,13 @@ namespace SOTOR.AbilitySystem
             }
 
             victim.AgentVisuals?.SetVisible(false);
-            MoveParts(pool, ref index, spawnFrame);
+            MoveParts(pool, ref index, spawnFrame, impulse, spread, tumble: bloody);
             _goreThisTick++;
             return true;
         }
 
-        private void MoveParts(GameEntity[][] pool, ref int index, MatrixFrame frame)
+        private void MoveParts(GameEntity[][] pool, ref int index, MatrixFrame frame, float impulse, float spread,
+                               bool tumble)
         {
             if (index >= PoolSize) index = 0;
             var set = pool[index];
@@ -334,18 +403,20 @@ namespace SOTOR.AbilitySystem
                 var part = set[i];
                 if (part == null) continue;
 
-                var dir = RandomDirection(3f);
+                var dir = RandomDirection(spread);
                 bool live;
+                part.SetVisibilityExcludeParents(true);
                 using (new TWSharedMutexWriteLock(Scene.PhysicsAndRayCastLock))
                 {
                     live = RestorePhysics(part);
                     if (live)
                     {
                         part.SetGlobalFrame(frame, true);
-                        part.ApplyLocalImpulseToDynamicBody(Vec3.Up * -1f, dir * 25f);
+                        part.ApplyLocalImpulseToDynamicBody(tumble ? Vec3.Up * -1f : part.CenterOfMass, dir * impulse);
                     }
                 }
 
+                if (!live) part.SetVisibilityExcludeParents(false);
                 part.SetAlpha(live ? 1f : 0f);
             }
         }
@@ -367,6 +438,44 @@ namespace SOTOR.AbilitySystem
                 MBRandom.RandomFloatRanged(-deviation, deviation),
                 MBRandom.RandomFloatRanged(-deviation, deviation),
                 1f, -1f);
+        }
+
+        public static bool BurstScripted(Agent victim)
+        {
+            Scene scene = Mission.Current?.Scene;
+            if (victim == null || scene == null || !victim.IsActive()) return false;
+            if (!SotorSettings.EnableSpellGore)
+            {
+                victim.AgentVisuals?.SetVisible(false);
+                return false;
+            }
+            MatrixFrame frame = victim.Frame.Elevate(1f);
+            RunParticle(victim.GetChestGlobalPosition(), "blood_explosion");
+            int sound = SoundEvent.GetEventIdFromString("sotor_blood_explosion");
+            if (sound >= 0) Mission.Current.MakeSound(sound, victim.Position, false, true, -1, -1);
+            victim.AgentVisuals?.SetVisible(false);
+            int thrown = 0;
+            for (int i = 0; i < GibParts.Length; i++)
+            {
+                string prefab = i == 0 && MBRandom.RandomInt(2) == 1 ? "sotor_exploded_torso_001" : GibParts[i];
+                GameEntity part = GameEntity.Instantiate(scene, prefab, false, true, "");
+                if (part == null) continue;
+                PhysicsShape shape = part.GetBodyShape();
+                if (shape == null)
+                {
+                    part.Remove(0);
+                    continue;
+                }
+                using (new TWSharedMutexWriteLock(Scene.PhysicsAndRayCastLock))
+                {
+                    part.SetGlobalFrame(frame, true);
+                    part.AddPhysics(part.Mass, part.CenterOfMass, shape, Vec3.Zero, Vec3.Zero, PhysicsMaterial.GetFromName("flesh"), false, -1);
+                    if (part.HasDynamicRigidBody()) part.ApplyLocalImpulseToDynamicBody(Vec3.Up * -1f, RandomDirection(GibSpread) * GibImpulse);
+                }
+                thrown++;
+            }
+            SotorLog.Info($"Spell gore: a scripted burst on '{victim.Name}' ({thrown} piece(s)).");
+            return thrown > 0;
         }
 
         private static void RunParticle(Vec3 position, string particleId)

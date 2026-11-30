@@ -48,6 +48,47 @@ namespace SOTOR.AbilitySystem
                 }
             }
 
+            if (StringID == SotorNecromanticChampionHelper.AbilityId && SotorChampionMissionLogic.HasChampion(casterAgent))
+            {
+                if (SotorChampionMissionLogic.CanPossess(casterAgent)) return false;
+                disabledReason = SotorText.GetObject("sotor_champion_still_fights");
+                return true;
+            }
+
+            if (SotorMistFormScript.IsInMist(casterAgent))
+            {
+                disabledReason = SotorText.GetObject("sotor_mist_in_mist");
+                return true;
+            }
+
+            if (StringID == SotorMythicPowers.MistFormId && casterAgent != null)
+            {
+                if (!casterAgent.IsPlayerControlled)
+                {
+                    disabledReason = SotorText.GetObject("sotor_power_req_player");
+                    return true;
+                }
+                if (casterAgent.HasMount)
+                {
+                    disabledReason = SotorText.GetObject("sotor_mist_not_mounted");
+                    return true;
+                }
+            }
+
+            if (StringID == SotorRedFury.AbilityId && casterAgent != null)
+            {
+                if (!casterAgent.IsPlayerControlled)
+                {
+                    disabledReason = SotorText.GetObject("sotor_power_req_player");
+                    return true;
+                }
+                if (!SotorRedFury.IsCharged(casterAgent))
+                {
+                    disabledReason = SotorRedFury.NotChargedReason(casterAgent);
+                    return true;
+                }
+            }
+
             if (SOTOR.SotorSettings.DisableMagicInSieges
                 && Mission.Current != null && Mission.Current.IsSiegeBattle)
             {
@@ -89,6 +130,8 @@ namespace SOTOR.AbilitySystem
                     hero.AddWindsOfMagic(-cost);
                     SotorLog.Info(
                         $"Winds spent: {StringID} cost {cost} | {before:0} -> {hero.GetWindsOfMagic():0} / {hero.GetMaxWindsOfMagic():0}.");
+
+                    SOTOR.Items.SotorNehushtan.OnSpellCast(casterAgent, cost);
                 }
 
                 GrantSpellcraftXp(hero);
@@ -97,6 +140,19 @@ namespace SOTOR.AbilitySystem
             {
 
                 Missions.SotorApprenticeWinds.Spend(casterAgent, Template.WindsOfMagicCost);
+            }
+
+            if (StringID == SotorRedFury.AbilityId)
+            {
+                SotorRedFury.NoteCast(casterAgent, Template.Duration);
+            }
+
+            if (SotorMythicPowers.IsMythicPower(StringID))
+            {
+                int mythicCd = SotorMythicPowers.CooldownFor(StringID, casterAgent?.GetHero());
+
+                if (StringID == SotorMythicPowers.BlastOfAgonyId && SotorMythicPowers.TakeSecondCast(casterAgent)) mythicCd = 0;
+                if (mythicCd >= 0) SetCoolDown(mythicCd);
             }
 
             if (StringID == SotorArcaneConduitHelper.AbilityId)
@@ -124,6 +180,11 @@ namespace SOTOR.AbilitySystem
                     }
                 }
             }
+
+            if (StringID == SotorNecromanticChampionHelper.AbilityId)
+            {
+                SotorChampionMissionLogic.NoteCast(casterAgent);
+            }
         }
 
         protected void GrantSpellcraftXp(Hero hero)
@@ -139,13 +200,23 @@ namespace SOTOR.AbilitySystem
                 return;
             }
 
+            if (StringID == SotorNecromanticChampionHelper.AbilityId)
+            {
+                return;
+            }
+
+            if (SotorMythicPowers.IsMythicPower(StringID))
+            {
+                return;
+            }
+
             int baseXp = System.Math.Max(1, Template.WindsOfMagicCost) * 20;
             int xp = baseXp;
 
             bool librarian = SotorPerks.Librarian != null && hero.GetPerkValue(SotorPerks.Librarian);
             if (librarian)
             {
-                xp = (int)(xp * 1.25f);
+                xp = (int)(xp * SotorPerkValues.LibrarianXpMultiplier);
             }
 
             xp = SotorSpellcraftHelper.ScaleXp(xp);
@@ -153,7 +224,7 @@ namespace SOTOR.AbilitySystem
             hero.AddSkillXp(skill, xp);
 
             SotorLog.Info($"Spellcraft XP: {StringID} base {baseXp}"
-                          + (librarian ? " x1.25 librarian" : "")
+                          + (librarian ? $" x{SotorPerkValues.LibrarianXpMultiplier:0.##} librarian" : "")
                           + $" x{SotorSettings.SpellcraftXpRatePercent / 100f:0.##} rate = +{xp} -> skill now {hero.GetSkillValue(skill)}.");
         }
     }

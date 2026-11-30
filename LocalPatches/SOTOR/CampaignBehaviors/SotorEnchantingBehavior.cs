@@ -71,6 +71,16 @@ namespace SOTOR.CampaignBehaviors
                 CollectHeroes(Hero.AllAliveHeroes, owned);
                 CollectHeroes(Hero.DeadOrDisabledHeroes, owned);
 
+                var shop = SotorEnchantShopBehavior.Instance;
+                if (shop != null)
+                {
+                    foreach (var id in shop.ShelvedItemIds())
+                    {
+                        var shelved = MBObjectManager.Instance.GetObject<ItemObject>(id);
+                        if (shelved != null && _enchantedItems.ContainsKey(shelved)) owned.Add(shelved);
+                    }
+                }
+
                 foreach (var pair in _enchantedItems.ToList())
                 {
                     if (owned.Contains(pair.Key)) continue;
@@ -146,6 +156,24 @@ namespace SOTOR.CampaignBehaviors
 
         public IReadOnlyDictionary<ItemObject, SotorEnchantedItemData> EnchantedItems => _enchantedItems;
 
+        public ItemObject FindReusableEnchantedItem(ItemObject original, List<string> traitIds, string name)
+        {
+            if (original == null || traitIds == null || traitIds.Count == 0) return null;
+            foreach (var pair in _enchantedItems)
+            {
+                var data = pair.Value;
+                var item = pair.Key;
+                if (item == null || data == null || data.IsPlayerCrafted) continue;
+                if (!string.Equals(data.OriginalItemStringId, original.StringId, StringComparison.Ordinal)) continue;
+                if (!string.Equals(data.NewItemName ?? "", name ?? "", StringComparison.Ordinal)) continue;
+                if (!SotorEnchantmentHelper.SameTraitSet(data.ItemTraits, traitIds)) continue;
+                if (MBObjectManager.Instance.GetObject<ItemObject>(item.StringId) != item) continue;
+                if (!SotorExtendedItemManager.HasTraits(item)) continue;
+                return item;
+            }
+            return null;
+        }
+
         public void ForgetEnchantedItem(ItemObject item)
         {
             if (item == null) return;
@@ -156,6 +184,25 @@ namespace SOTOR.CampaignBehaviors
         public void InitializeSavedEnchantedItems()
         {
             int ok = 0, orphaned = 0;
+
+            var parentById = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var pair in _enchantedItems)
+            {
+                if (pair.Key?.StringId != null && pair.Value?.OriginalItemStringId != null)
+                    parentById[pair.Key.StringId] = pair.Value.OriginalItemStringId;
+            }
+            int repointed = 0;
+            foreach (var data in _enchantedItems.Values)
+            {
+                if (data?.OriginalItemStringId == null) continue;
+                string root = SotorEnchantmentHelper.ResolveRootOriginalId(data.OriginalItemStringId,
+                    id => parentById.TryGetValue(id, out var parent) ? parent : null);
+                if (root == data.OriginalItemStringId) continue;
+                SotorLog.Info($"Enchanted item '{data.NewItemName}': was built from clone '{data.OriginalItemStringId}', repointed to base '{root}'");
+                data.OriginalItemStringId = root;
+                repointed++;
+            }
+
             foreach (var pair in _enchantedItems.ToList())
             {
                 var item = pair.Key;
@@ -177,13 +224,20 @@ namespace SOTOR.CampaignBehaviors
                     var reference = item;
                     ItemObject.InitAsPlayerCraftedItem(ref reference);
                 }
+                else
+                {
+
+                    SotorEnchantmentHelper.MarkNotMerchandise(item);
+
+                    SotorEnchantmentHelper.ApplyEnchantedValue(item, original.Value, data.ItemTraits?.Count ?? 0);
+                }
                 item.DetermineItemCategoryForItem();
                 item.IsReady = true;
                 SotorExtendedItemManager.RegisterItemTraits(item.StringId, data.ItemTraits);
                 ok++;
             }
-            if (ok > 0 || orphaned > 0)
-                SotorLog.Info($"Rehydrated {ok} enchanted item(s), dropped {orphaned} orphan(s)");
+            if (ok > 0 || orphaned > 0 || repointed > 0)
+                SotorLog.Info($"Rehydrated {ok} enchanted item(s), dropped {orphaned} orphan(s), repointed {repointed} copy-of-a-copy");
         }
 
         private void AwardIngredientLoot(MapEvent mapEvent)
@@ -236,6 +290,11 @@ namespace SOTOR.CampaignBehaviors
                     SotorIngredientDropModel.ShiftBodyValueToScrolls(
                         scores, SotorIngredientDropModel.SettlementBodyKeep);
 
+                bool claim = SotorMythicHooks.IsSanctumClaimFight(mapEvent);
+                if (claim)
+                    foreach (var t in SotorEnchantingIngredients.AllTypes)
+                        scores[t] *= SotorMythicHooks.SanctumClaimLootShare;
+
 #if BL13
                 float x = 0f, lootShare = 0f;
                 mapEvent.GetBattleRewards(PartyBase.MainParty, out x, out x, out x, out x, out lootShare);
@@ -259,7 +318,8 @@ namespace SOTOR.CampaignBehaviors
                 {
                     SotorLog.Info($"Ingredient loot: {string.Join(", ", gained)} (lootShare={lootShare:0.#}%, "
                                   + $"terrain={battleTerrain}, battleX{battleMultiplier:0.#}, "
-                                  + $"snow={snow:0.00}, rate={SotorSettings.ReagentDropRatePercent}%)");
+                                  + $"snow={snow:0.00}, rate={SotorSettings.ReagentDropRatePercent}%"
+                                  + (claim ? $", the Sanctum's claim x{SotorMythicHooks.SanctumClaimLootShare:0.##}" : "") + ")");
                 }
             }
             catch (Exception ex)
@@ -500,7 +560,9 @@ namespace SOTOR.CampaignBehaviors
             return MobileParty.MainParty.ItemRoster
                 .Where(e => e.EquipmentElement.Item != null
                          && SotorExtendedItemManager.HasTraits(e.EquipmentElement.Item)
-                         && !SotorBlueprintBookBehavior.IsBookItemId(e.EquipmentElement.Item.StringId));
+                         && !SotorBlueprintBookBehavior.IsBookItemId(e.EquipmentElement.Item.StringId)
+
+                         && !SotorMythicHooks.IsRegalia(e.EquipmentElement.Item.StringId));
         }
 
         internal static (Dictionary<SotorIngredientType, int> amounts, string text) GetRefund(ItemObject item)
@@ -534,10 +596,6 @@ namespace SOTOR.CampaignBehaviors
                     totals[kv.Key] = totals.TryGetValue(kv.Key, out var v) ? v + kv.Value : kv.Value;
                 }
 
-                if (roster.GetItemNumber(item) <= 0 && _enchantedItems.ContainsKey(item))
-                {
-                    ForgetEnchantedItem(item);
-                }
             }
             if (unmade.Count == 0) return;
 

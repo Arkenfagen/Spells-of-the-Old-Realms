@@ -15,8 +15,75 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
     public static class SummonHelper
     {
 
-        private const int AgentSafetyBuffer = 150;
-        private const int MinSlotsForSummoning = 5;
+        private const int AgentSafetyBuffer = 20;
+
+        private const float ReservationSeconds = 5f;
+        private static readonly System.Collections.Generic.List<(int casterIndex, int count, float expires)> _reserved =
+            new System.Collections.Generic.List<(int, int, float)>();
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Agent, Agent> _summoner =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Agent, Agent>();
+
+        public static void NoteSummoner(Agent summoned, Agent caster)
+        {
+            if (summoned == null || caster == null) return;
+            _summoner.Remove(summoned);
+            _summoner.Add(summoned, caster);
+        }
+
+        public static bool IsSummonOf(Agent agent, Agent caster)
+        {
+            if (agent == null || caster == null) return false;
+            Agent at = agent;
+            for (int depth = 0; depth < 4; depth++)
+            {
+                if (!_summoner.TryGetValue(at, out Agent by) || by == null) return false;
+                if (by == caster) return true;
+                at = by;
+            }
+            return false;
+        }
+
+        public static Agent RootSummonerOf(Agent agent)
+        {
+            if (agent == null || !_summoner.TryGetValue(agent, out Agent by) || by == null) return null;
+            for (int depth = 0; depth < 4; depth++)
+            {
+                if (!_summoner.TryGetValue(by, out Agent up) || up == null) return by;
+                by = up;
+            }
+            return by;
+        }
+
+        public const int AiPerCasterLiveCap = 35;
+        public const int AiMissionLiveCap = 150;
+
+        public static void CountLiveSummons(Agent caster, out int his, out int allAi)
+        {
+            his = 0;
+            allAi = 0;
+            var mission = Mission.Current;
+            if (mission == null) return;
+            Agent main = Agent.Main;
+            foreach (Agent a in mission.Agents)
+            {
+                if (a == null || !a.IsActive() || !a.IsHuman) continue;
+                Agent root = RootSummonerOf(a);
+                if (root == null) continue;
+                if (root == caster) his++;
+                if (root != main) allAi++;
+            }
+        }
+
+        public static string AiSummonCapReason(Agent caster, int count)
+        {
+            if (caster == null || caster == Agent.Main || IsSummonOf(caster, Agent.Main)) return null;
+            CountLiveSummons(caster, out int his, out int allAi);
+            if (his >= AiPerCasterLiveCap) return $"he already keeps {his} raised dead up (cap {AiPerCasterLiveCap})";
+            if (allAi + count > AiMissionLiveCap) return $"{allAi} AI-raised dead already stand (cap {AiMissionLiveCap})";
+            return null;
+        }
+        private static Mission _reservedFor;
 
         private static ActionIndexCache? _actRaiseFromGround;
         private static bool _riseAnimResolved;
@@ -41,13 +108,50 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
         private static int GetMissionAgentLimit()
             => Math.Max(0, SotorSpawnLogic.MaxNumberOfAgentsForMission - AgentSafetyBuffer);
 
+        private static void PruneReservations()
+        {
+            if (_reservedFor != Mission.Current)
+            {
+                _reserved.Clear();
+                _reservedFor = Mission.Current;
+            }
+            float now = Mission.Current?.CurrentTime ?? 0f;
+            _reserved.RemoveAll(r => r.expires <= now);
+        }
+
+        private static int ReservedSlots()
+        {
+            PruneReservations();
+            int sum = 0;
+            foreach (var r in _reserved) sum += r.count;
+            return sum;
+        }
+
         public static int GetAvailableSummonSlots()
-            => Math.Max(0, GetMissionAgentLimit() - GetCurrentAgentCount());
+            => Math.Max(0, GetMissionAgentLimit() - GetCurrentAgentCount() - ReservedSlots());
 
-        public static bool CanSummon() => GetAvailableSummonSlots() >= MinSlotsForSummoning;
+        public static bool HasRoomFor(int count) => count > 0 && GetAvailableSummonSlots() >= count;
 
-        public static int GetClampedSummonCount(int desiredCount)
-            => Math.Min(desiredCount, GetAvailableSummonSlots());
+        public static int SummonCountFor(AbilityTemplate template)
+        {
+            if (template == null || string.IsNullOrEmpty(template.TriggeredEffectID)) return 0;
+            return TriggeredEffectManager.GetTemplate(template.TriggeredEffectID)?.NumberToSummon ?? 0;
+        }
+
+        public static void Reserve(Agent caster, int count)
+        {
+            if (count <= 0 || Mission.Current == null) return;
+            PruneReservations();
+            _reserved.Add((caster?.Index ?? -1, count, Mission.Current.CurrentTime + ReservationSeconds));
+        }
+
+        public static void Release(Agent caster)
+        {
+            PruneReservations();
+            int index = caster?.Index ?? -1;
+            int i = _reserved.FindIndex(r => r.casterIndex == index);
+            if (i >= 0) _reserved.RemoveAt(i);
+        }
 
         public static AgentBuildData GetAgentBuildData(Agent caster, string summonedUnitId)
         {

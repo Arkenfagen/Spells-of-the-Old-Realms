@@ -20,7 +20,11 @@ namespace SOTOR.AbilitySystem
         private static bool IsSkeleton(Agent agent)
         {
             var culture = agent?.Character?.Culture;
-            return culture != null && culture.StringId == SkeletonCultureId;
+            if (culture == null || culture.StringId != SkeletonCultureId) return false;
+            string id = agent.Character.StringId;
+            if (id == "sotor_ancient_lich" || id == "sotor_visiting_lich" || id == "sotor_veiled_lich") return false;
+            if (SotorMythicHooks.IsUnbreakableHero(agent.Character) || SotorMythicHooks.AlwaysKnockedOut(agent.Character)) return false;
+            return true;
         }
 
         public override void OnMissionTick(float dt)

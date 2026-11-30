@@ -11,7 +11,8 @@ namespace SOTOR.AbilitySystem
     [HarmonyPatch(typeof(DefaultCombatSimulationModel), nameof(DefaultCombatSimulationModel.GetBattleAdvantage))]
     public static class SotorWellControlledSimPatch
     {
-        private const float WellControlledSimBonus = 0.05f;
+
+        private static float WellControlledSimBonus => SotorPerkValues.WellControlledSimAdvantage;
 
         public static void Postfix(MapEvent mapEvent, ref ExplainedNumber defenderAdvantage, ref ExplainedNumber attackerAdvantage)
         {

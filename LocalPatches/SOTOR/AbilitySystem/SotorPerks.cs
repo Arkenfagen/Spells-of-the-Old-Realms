@@ -46,6 +46,8 @@ namespace SOTOR.AbilitySystem
         {
             _instance = this;
 
+            SotorPerkValues.Reload();
+
             _entrySpells = Create("SotorEntrySpells");
             _adeptSpells = Create("SotorAdeptSpells");
             _masterSpells = Create("SotorMasterSpells");
@@ -69,6 +71,16 @@ namespace SOTOR.AbilitySystem
             return Game.Current.ObjectManager.RegisterPresumedObject(new PerkObject(id));
         }
 
+        private static string Desc(string stringId, params string[] vars)
+        {
+            var text = SotorText.GetObject(stringId);
+            for (int i = 0; i + 1 < vars.Length; i += 2)
+            {
+                text.SetTextVariable(vars[i], SotorPerkValues.Text(vars[i + 1]));
+            }
+            return text.ToString();
+        }
+
         private void InitializeAll()
         {
             var sc = SotorSkills.Spellcraft;
@@ -90,51 +102,71 @@ namespace SOTOR.AbilitySystem
                 "", (PartyRole)0, 0f, none, (TroopUsageFlags)65535, (TroopUsageFlags)65535);
 
             _selfish.Initialize(SotorText.Get("sotor_perk_selfish_name", "Selfish"), sc, 50, _wellControlled,
-                SotorText.Get("sotor_perk_selfish_desc", "Your damaging spells do 90% reduced damage to yourself."), personal, -0.9f, factor,
-                SotorText.Get("sotor_perk_selfish_desc2", "Your self targeted buff spells have 50% more duration."), personal, 0.15f, factor,
+                Desc("sotor_perk_selfish_desc", "REDUCTION", SotorPerkValues.SelfishSelfDamageReductionId), personal,
+                SotorPerkValues.SelfishSelfDamageMultiplier - 1f, factor,
+                Desc("sotor_perk_selfish_desc2", "DURATION", SotorPerkValues.SelfishDurationId), personal,
+                SotorPerkValues.SelfishDurationBonus, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _wellControlled.Initialize(SotorText.Get("sotor_perk_well_controlled_name", "Well Controlled"), sc, 50, _selfish,
-                SotorText.Get("sotor_perk_well_controlled_desc", "Your damaging spells do 30% less damage to troops in your party."), personal, -0.3f, factor,
-                SotorText.Get("sotor_perk_well_controlled_desc2", "Gain 5% advantage in simulation battles."), partyLeader, 0.05f, factor,
+                Desc("sotor_perk_well_controlled_desc", "REDUCTION", SotorPerkValues.WellControlledFriendlyDamageReductionId), personal,
+                SotorPerkValues.WellControlledFriendlyDamageMultiplier - 1f, factor,
+                Desc("sotor_perk_well_controlled_desc2", "ADVANTAGE", SotorPerkValues.WellControlledSimAdvantageId), partyLeader,
+                SotorPerkValues.WellControlledSimAdvantage, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _librarian.Initialize(SotorText.Get("sotor_perk_librarian_name", "Librarian"), sc, 125, _storyTeller,
-                SotorText.Get("sotor_perk_librarian_desc", "You gain 25% more Spellcraft experience from casting spells."), personal, 0.25f, factor,
-                SotorText.Get("sotor_perk_librarian_desc2", "Learning new spells and lores costs 50% less gold."), personal, -0.5f, factor,
+                Desc("sotor_perk_librarian_desc", "XP", SotorPerkValues.LibrarianSpellcraftXpId), personal,
+                SotorPerkValues.LibrarianXpMultiplier - 1f, factor,
+                Desc("sotor_perk_librarian_desc2", "DISCOUNT", SotorPerkValues.LibrarianGoldDiscountId), personal,
+                SotorPerkValues.LibrarianGoldMultiplier - 1f, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _storyTeller.Initialize(SotorText.Get("sotor_perk_storyteller_name", "Storyteller"), sc, 125, _librarian,
-                SotorText.Get("sotor_perk_storyteller_desc", "Every companion in your party gains 1000 experience in a random skill per day."), partyLeader, 1000f, add,
-                SotorText.Get("sotor_perk_storyteller_desc2", "Your party gains a permanent +5 increase to party morale."), partyLeader, 5f, add,
+                Desc("sotor_perk_storyteller_desc", "XP", SotorPerkValues.StorytellerCompanionXpId), partyLeader,
+                SotorPerkValues.StorytellerCompanionXp, add,
+                Desc("sotor_perk_storyteller_desc2", "MORALE", SotorPerkValues.StorytellerMoraleId), partyLeader,
+                SotorPerkValues.StorytellerMorale, add,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _overCaster.Initialize(SotorText.Get("sotor_perk_overcaster_name", "Overcaster"), sc, 150, _efficientSpellCaster,
-                SotorText.Get("sotor_perk_overcaster_desc", "Your instant damaging and healing spells are 20% more effective but cost 30% more winds of magic."), personal, 0.2f, factor,
-                "", (PartyRole)0, 0.15f, factor, (TroopUsageFlags)0, (TroopUsageFlags)0);
+                Desc("sotor_perk_overcaster_desc", "EFFECT", SotorPerkValues.OvercasterEffectivenessId,
+                    "WINDS", SotorPerkValues.OvercasterWindsCostId), personal,
+                SotorPerkValues.OvercasterEffectiveness, factor,
+                "", (PartyRole)0, SotorPerkValues.OvercasterWindsCost, factor, (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _efficientSpellCaster.Initialize(SotorText.Get("sotor_perk_efficient_spellcaster_name", "Efficient Spellcaster"), sc, 150, _overCaster,
-                SotorText.Get("sotor_perk_efficient_spellcaster_desc", "Your instant damaging and healing spells are 20% less effective, but cost 30% less winds of magic."), personal, -0.2f, factor,
-                "", (PartyRole)0, -0.15f, factor, (TroopUsageFlags)0, (TroopUsageFlags)0);
+                Desc("sotor_perk_efficient_spellcaster_desc", "EFFECT", SotorPerkValues.EfficientEffectivenessId,
+                    "WINDS", SotorPerkValues.EfficientWindsCostId), personal,
+                -SotorPerkValues.EfficientEffectiveness, factor,
+                "", (PartyRole)0, -SotorPerkValues.EfficientWindsCost, factor, (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _improvision.Initialize(SotorText.Get("sotor_perk_improvision_name", "Improvision"), sc, 225, _catalyst,
-                SotorText.Get("sotor_perk_improvision_desc", "Your Winds of Magic is set to 25 if you have less than that at the beginning of the battle."), personal, 25f, add,
-                SotorText.Get("sotor_perk_improvision_desc2", "+10% Persuasion chance during speech checks."), personal, 0.1f, factor,
+                Desc("sotor_perk_improvision_desc", "WINDS", SotorPerkValues.ImprovisionWindsFloorId), personal,
+                SotorPerkValues.ImprovisionWindsFloor, add,
+                Desc("sotor_perk_improvision_desc2", "CHANCE", SotorPerkValues.ImprovisionPersuasionId), personal,
+                SotorPerkValues.ImprovisionPersuasion, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _catalyst.Initialize(SotorText.Get("sotor_perk_catalyst_name", "Catalyst"), sc, 225, _improvision,
-                SotorText.Get("sotor_perk_catalyst_desc", "For every enchanted item in your equipment slots you gain +5 extra Winds of magic at the start of battle."), personal, 5f, add,
-                SotorText.Get("sotor_perk_catalyst_desc2", "You gain +20% Winds of Magic regeneration while waiting in a town."), personal, 0.2f, factor,
+                Desc("sotor_perk_catalyst_desc", "WINDS", SotorPerkValues.CatalystWindsPerItemId), personal,
+                SotorPerkValues.CatalystWindsPerItem, add,
+                Desc("sotor_perk_catalyst_desc2", "REGEN", SotorPerkValues.CatalystTownRegenId), personal,
+                SotorPerkValues.CatalystTownRegenMultiplier - 1f, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _dampener.Initialize(SotorText.Get("sotor_perk_dampener_name", "Dampener"), sc, 250, _arcaneLink,
-                SotorText.Get("sotor_perk_dampener_desc", "Damage dealt by your damaging spells is reduced by 15%, but troops in your formation take 30% less damage from spells."), personal, -0.15f, factor,
-                SotorText.Get("sotor_perk_dampener_desc2", "You gain 5% ward save."), personal, -0.05f, factor,
+                Desc("sotor_perk_dampener_desc", "DAMAGE", SotorPerkValues.DampenerOwnSpellDamageId,
+                    "RESIST", SotorPerkValues.DampenerFormationSpellResistId), personal,
+                -SotorPerkValues.DampenerOwnSpellDamage, factor,
+                Desc("sotor_perk_dampener_desc2", "WARD", SotorPerkValues.DampenerWardSaveId), personal,
+                -SotorPerkValues.Get(SotorPerkValues.DampenerWardSaveId) / 100f, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _arcaneLink.Initialize(SotorText.Get("sotor_perk_arcane_link_name", "Arcane Link"), sc, 250, _dampener,
                 SotorText.Get("sotor_perk_arcane_link_desc", "Any buffs you cast on a friendly unit will now also apply to you even if you are not in range."), personal, 1f, add,
-                SotorText.Get("sotor_perk_arcane_link_desc2", "As formation Captain, all troops in your formation deal additional 10% magic damage."), captain, 0.1f, factor,
+                Desc("sotor_perk_arcane_link_desc2", "DAMAGE", SotorPerkValues.ArcaneLinkFormationDamageId), captain,
+                SotorPerkValues.Get(SotorPerkValues.ArcaneLinkFormationDamageId) / 100f, factor,
                 (TroopUsageFlags)0, (TroopUsageFlags)0);
 
             _trueTransmutation.Initialize(SotorText.Get("sotor_perk_archmage_name", "Archmage"), sc, 300, null,

@@ -36,6 +36,11 @@ namespace SOTOR.AbilitySystem.StatusEffects
                         resist = resArr[slot];
                     }
 
+                    if (victimStatus.IsImmune(channel, resistDamageType))
+                    {
+                        resist = 1f;
+                    }
+
                     int wardSlot = (int)DamageType.All;
                     if (wardSlot >= 0 && wardSlot < resArr.Length)
                     {

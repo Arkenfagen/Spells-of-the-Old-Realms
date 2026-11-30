@@ -18,8 +18,20 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
                 return;
             }
 
+            if (SotorMythicHooks.BansMagic(Mission.Current))
+            {
+                SotorLog.Info($"Summon '{originSpell}': BLOCKED, a Gravemoot round with no spells.");
+                return;
+            }
+
             if (triggeredByAgent == null || !triggeredByAgent.IsActive() || triggeredByAgent.Team == null)
             {
+                return;
+            }
+
+            if (!triggeredByAgent.IsMainAgent && SotorMythicHooks.CastingHeld(triggeredByAgent))
+            {
+                SotorLog.Info($"Summon '{originSpell}': BLOCKED, {triggeredByAgent.Name} is held out of the fight now; nothing raised.");
                 return;
             }
             if (template == null || string.IsNullOrWhiteSpace(template.TroopIdToSummon)
@@ -43,14 +55,27 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
 
             int count = template.NumberToSummon;
 
+            bool champion = template.StringID == SotorNecromanticChampionHelper.TriggeredEffectId;
+            string troopId = champion
+                ? SotorNecromanticChampionHelper.TroopFor(SotorNecromanticChampionHelper.PiecesFor(triggeredByAgent))
+                : template.TroopIdToSummon;
+
+            SummonHelper.Release(triggeredByAgent);
+            if (!SummonHelper.HasRoomFor(count))
+            {
+                SotorLog.Info($"Summon '{originSpell}': BLOCKED - no room on the battlefield for {count} "
+                              + $"({SummonHelper.GetAvailableSummonSlots()} free); nothing spawned.");
+                return;
+            }
+
             Vec3 at = position;
             for (int i = 0; i < count; i++)
             {
 
-                var buildData = SummonHelper.GetAgentBuildData(triggeredByAgent, template.TroopIdToSummon);
+                var buildData = SummonHelper.GetAgentBuildData(triggeredByAgent, troopId);
                 if (buildData == null)
                 {
-                    SotorLog.Warn($"Summon: troop '{template.TroopIdToSummon}' not found; aborting summon.");
+                    SotorLog.Warn($"Summon: troop '{troopId}' not found; aborting summon.");
                     return;
                 }
 
@@ -61,13 +86,33 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
                     Agent spawned = SummonHelper.SpawnAgent(buildData, at, withAnimation: true);
                     if (spawned != null)
                     {
+                        SummonHelper.NoteSummoner(spawned, triggeredByAgent);
                         SotorSummonNavalGuardMissionLogic.EnqueueSummonedAgent(spawned);
+                        if (champion)
+                        {
+                            SotorChampionMissionLogic.OnChampionSpawned(triggeredByAgent, spawned);
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    SotorLog.Warn($"Summon: spawn {i + 1}/{count} of '{template.TroopIdToSummon}' failed ({ex.GetType().Name}): {ex.Message}");
+
+                    SotorLog.Warn($"Summon: spawn {i + 1}/{count} of '{troopId}' failed ({ex.GetType().Name}): "
+                                  + $"{ex.Message}; stopping this summon.");
+                    break;
                 }
+            }
+
+            try
+            {
+                SummonHelper.CountLiveSummons(triggeredByAgent, out int his, out int allAi);
+                SotorLog.Info($"Summon '{originSpell}': {count} x {troopId} for {triggeredByAgent.Name}; his raised dead {his}, "
+                              + $"AI-raised in all {allAi}, agents {Mission.Current.AllAgents.Count} "
+                              + $"({SummonHelper.GetAvailableSummonSlots()} slots free).");
+            }
+            catch
+            {
+
             }
         }
 

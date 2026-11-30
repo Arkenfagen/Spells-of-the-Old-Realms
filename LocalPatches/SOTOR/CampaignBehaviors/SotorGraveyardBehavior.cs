@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using SOTOR.AbilitySystem;
 using SOTOR.Extensions;
 using Helpers;
@@ -34,6 +35,8 @@ namespace SOTOR.CampaignBehaviors
     public class SotorGraveyardBehavior : CampaignBehaviorBase
     {
         public const string GraveyardScene = "sotor_graveyard_01_atmo_w_night";
+
+        public const string NightAtmosphere = "sotor_graveyard_night";
         private const string RaisedTroopId = "sotor_skeleton";
 
         private const int MaxDefenderTroops = 5;
@@ -93,6 +96,75 @@ namespace SOTOR.CampaignBehaviors
                 args => GameMenu.SwitchToMenu("sotor_raising_dead"),
                 false, -1, false);
 
+            starter.AddGameMenuOption("sotor_graveyard", "sotor_dark_rite",
+                SotorText.Rendered("sotor_rite_opt"),
+                args =>
+                {
+                    args.optionLeaveType = GameMenuOption.LeaveType.Submenu;
+                    if (GetBestRaiser() == null || Settlement.CurrentSettlement.IsUnderSiege) return false;
+                    if (!AltarHere()) return false;
+                    return SotorDarkRite.RiteOption(args);
+                },
+                args => SotorDarkRite.OpenAltar(SotorDarkRite.BatchSizeFor(false), StartRite),
+                false, -1, false);
+
+            starter.AddGameMenuOption("sotor_graveyard", "sotor_feed",
+                SotorText.Rendered("sotor_feed_opt"),
+                args =>
+                {
+                    args.optionLeaveType = GameMenuOption.LeaveType.Submenu;
+                    if (!SotorMythicHooks.CanFeed(Hero.MainHero) || Settlement.CurrentSettlement.IsUnderSiege) return false;
+                    bool any = SotorDarkRite.HasOffering();
+                    return MenuHelper.SetOptionProperties(args, any, !any, SotorText.GetObject("sotor_rite_need_prisoners"));
+                },
+                args => SotorDarkRite.OpenAltar(SotorDarkRite.BatchSizeFor(false), StartFeeding, SotorDarkRite.RiteKind.Feeding),
+                false, -1, false);
+
+            starter.AddGameMenuOption("sotor_graveyard", "sotor_dark_rite_lord",
+                SotorText.Rendered("sotor_rite_lord_opt"),
+                args =>
+                {
+                    args.optionLeaveType = GameMenuOption.LeaveType.Submenu;
+                    if (GetBestRaiser() == null || Settlement.CurrentSettlement.IsUnderSiege) return false;
+                    if (!AltarHere()) return false;
+                    return SotorDarkRite.LordOption(args, GetBestRaiser());
+                },
+                args => SotorDarkRite.ChooseLord(lord =>
+                    SotorDarkRite.SacrificeLord(lord, Settlement.CurrentSettlement?.StringId, () => GameMenu.SwitchToMenu("sotor_graveyard"))),
+                false, -1, false);
+
+            starter.AddWaitGameMenu("sotor_dark_rite_wait",
+                "{SOTOR_RITE_WAIT}",
+                args =>
+                {
+                    MBTextManager.SetTextVariable("SOTOR_RITE_WAIT",
+                        SotorText.GetObject(_run?.Kind == SotorDarkRite.RiteKind.Feeding ? "sotor_feed_wait" : "sotor_rite_wait_chant"), false);
+                    _startWaitTime = CampaignTime.Now;
+                    PlayerEncounter.Current.IsPlayerWaiting = true;
+
+                    args.MenuContext.GameMenu.SetTargetedWaitingTimeAndInitialProgress(_run?.Hours ?? 1f, 0f);
+                    args.MenuContext.GameMenu.StartWait();
+                },
+                null,
+                DarkRiteConsequence,
+                DarkRiteTick,
+                GameMenu.MenuAndOptionType.WaitMenuShowProgressAndHoursOption,
+                GameMenu.MenuOverlayType.SettlementWithCharacters,
+                1f);
+
+            starter.AddGameMenuOption("sotor_dark_rite_wait", "sotor_dark_rite_leave",
+                SotorText.Rendered("sotor_graveyard_opt_leave"),
+                args => { args.optionLeaveType = GameMenuOption.LeaveType.Leave; return true; },
+                args =>
+                {
+
+                    FinishRite("you left");
+                    PlayerEncounter.Current.IsPlayerWaiting = false;
+                    args.MenuContext.GameMenu.EndWait();
+                    GameMenu.SwitchToMenu("sotor_graveyard");
+                },
+                true, -1, false);
+
             starter.AddGameMenuOption("sotor_graveyard", "sotor_graveyard_leave",
                 SotorText.Rendered("sotor_graveyard_opt_leave"),
                 args => { args.optionLeaveType = GameMenuOption.LeaveType.Leave; return true; },
@@ -119,8 +191,11 @@ namespace SOTOR.CampaignBehaviors
                 args => { args.optionLeaveType = GameMenuOption.LeaveType.Leave; return true; },
                 args =>
                 {
+
                     PlayerEncounter.Current.IsPlayerWaiting = false;
-                    SwitchToMenuIfThereIsAnInterrupt(args.MenuContext.GameMenu.StringId);
+                    args.MenuContext.GameMenu.EndWait();
+                    args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(0f);
+                    GameMenu.SwitchToMenu("sotor_graveyard");
                 },
                 true, -1, false);
 
@@ -131,6 +206,11 @@ namespace SOTOR.CampaignBehaviors
                     MBTextManager.SetTextVariable("SOTOR_GRAVEYARD_INTERRUPT",
                         SotorText.GetObject("sotor_graveyard_caught_body"), false);
                     CalculateAndApplyCrimeRatingChange();
+                    if (_riteCaught)
+                    {
+                        RiteCaughtRelations();
+                        FinishRite("caught");
+                    }
                 },
                 GameMenu.MenuOverlayType.SettlementWithCharacters);
 
@@ -160,6 +240,8 @@ namespace SOTOR.CampaignBehaviors
             _skeleton = MBObjectManager.Instance.GetObject<CharacterObject>(RaisedTroopId);
         }
 
+        private static bool AltarHere() => Settlement.CurrentSettlement?.IsTown == true;
+
         private bool GraveyardAccessCondition(MenuCallbackArgs args)
         {
 
@@ -176,7 +258,7 @@ namespace SOTOR.CampaignBehaviors
                 || Campaign.Current.Models.SettlementAccessModel.CanMainHeroAccessLocation(
                     settlement, "center", out disabled, out disabledText);
             if (canAccess)
-                canAccess = GetBestRaiser() != null && !settlement.IsUnderSiege;
+                canAccess = (GetBestRaiser() != null || SotorMythicHooks.WantsGraveyard(settlement)) && !settlement.IsUnderSiege;
             return MenuHelper.SetOptionProperties(args, canAccess, disabled, disabledText);
         }
 
@@ -257,7 +339,7 @@ namespace SOTOR.CampaignBehaviors
             InvokeOpenTroopSelection(args.MenuContext, heroesRoster, initial, canChange, onDone, MaxDefenderTroops, 1);
         }
 
-        private static void InvokeOpenTroopSelection(object menuContext, TroopRoster fullRoster,
+        public static void InvokeOpenTroopSelection(object menuContext, TroopRoster fullRoster,
             TroopRoster initial, Func<CharacterObject, bool> canChange, Action<TroopRoster> onDone,
             int maxSel, int minSel)
         {
@@ -451,12 +533,20 @@ namespace SOTOR.CampaignBehaviors
             if (genericStateMenu != currentMenuId)
             {
                 if (!string.IsNullOrEmpty(genericStateMenu)) GameMenu.SwitchToMenu(genericStateMenu);
+
+                else if (PlayerEncounter.Current != null && Settlement.CurrentSettlement != null) GameMenu.SwitchToMenu(ParentSettlementMenu());
                 else GameMenu.ExitToLast();
             }
         }
 
         private static string ParentSettlementMenu()
         {
+            string stateMenu = Campaign.Current?.Models?.EncounterGameMenuModel?.GetGenericStateMenu();
+            if (!string.IsNullOrEmpty(stateMenu))
+            {
+                return stateMenu;
+            }
+
             return Settlement.CurrentSettlement != null && Settlement.CurrentSettlement.IsVillage ? "village" : "town";
         }
 
@@ -487,6 +577,111 @@ namespace SOTOR.CampaignBehaviors
             args.MenuContext.GameMenu.EndWait();
             args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(0f);
             GameMenu.SwitchToMenu(ParentSettlementMenu());
+        }
+
+        private SotorDarkRite.Run _run;
+        private bool _riteCaught;
+
+        private void StartRite(SotorDarkRite.Offering offering)
+        {
+            _riteCaught = false;
+            _run = new SotorDarkRite.Run(offering, SotorDarkRite.BatchSizeFor(false), GetBestRaiser() ?? Hero.MainHero, Settlement.CurrentSettlement?.StringId);
+            if (_run.IsEmpty)
+            {
+                FinishRite("too few");
+                return;
+            }
+            GameMenu.SwitchToMenu("sotor_dark_rite_wait");
+        }
+
+        private void StartFeeding(SotorDarkRite.Offering offering)
+        {
+            _riteCaught = false;
+            _run = new SotorDarkRite.Run(offering, SotorDarkRite.BatchSizeFor(false), Hero.MainHero, Settlement.CurrentSettlement?.StringId,
+                SotorDarkRite.RiteKind.Feeding);
+            if (_run.IsEmpty)
+            {
+                FinishRite("too few");
+                return;
+            }
+            GameMenu.SwitchToMenu("sotor_dark_rite_wait");
+        }
+
+        private void DarkRiteTick(MenuCallbackArgs args, CampaignTime dt)
+        {
+            if (Settlement.CurrentSettlement.IsUnderSiege)
+            {
+                FinishRite("siege");
+                InterruptWaitSiege(args);
+                return;
+            }
+            if (_run == null)
+            {
+
+                args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(1f);
+                return;
+            }
+            float progress = args.MenuContext.GameMenu.Progress;
+            int elapsedHours = (int)_startWaitTime.ElapsedHoursUntilNow;
+            if (elapsedHours <= 0) return;
+            float now = _run.ProgressAt(elapsedHours);
+            args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(now);
+            if (args.MenuContext.GameMenu.Progress == progress) return;
+
+            bool safeInLair = _run.Kind == SotorDarkRite.RiteKind.Feeding && SotorMythicHooks.IsLair(Settlement.CurrentSettlement);
+            bool watched = Settlement.CurrentSettlement != null && Settlement.CurrentSettlement.OwnerClan != Clan.PlayerClan && !safeInLair;
+            float roll = MBRandom.RandomFloat;
+
+            SotorLog.Debug($"Dark rite watch, hour {elapsedHours} at {Settlement.CurrentSettlement?.StringId}: "
+                           + (watched ? $"roll {roll:0.000}, caught below 0.050 -> {(roll < 0.05f ? "CAUGHT" : "unseen")}" : "your own clan's town (or your lair): never watched") + ".");
+            if (watched && roll < 0.05f)
+            {
+                _riteCaught = true;
+                SotorLog.Info($"Dark rite at {Settlement.CurrentSettlement.StringId}: caught after {elapsedHours} hour(s), "
+                              + $"{_run.Next} of {_run.Batches.Count} batch(es) done.");
+                InterruptWait(args);
+                return;
+            }
+            _run.SacrificeUpTo(now, GetBestRaiser() ?? Hero.MainHero);
+
+            if (_run.PartyFull) args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(1f);
+        }
+
+        private void DarkRiteConsequence(MenuCallbackArgs args)
+        {
+            PlayerEncounter.Current.IsPlayerWaiting = false;
+            args.MenuContext.GameMenu.EndWait();
+            args.MenuContext.GameMenu.SetProgressOfWaitingInMenu(0f);
+            _run?.SacrificeUpTo(1f, GetBestRaiser() ?? Hero.MainHero);
+            FinishRite(_run?.PartyFull == true ? "the party is full" : "done");
+            GameMenu.SwitchToMenu("sotor_graveyard");
+        }
+
+        private void FinishRite(string why)
+        {
+            _run?.Finish(why);
+            _run = null;
+        }
+
+        private void RiteCaughtRelations()
+        {
+            var s = Settlement.CurrentSettlement;
+            _riteCaught = false;
+            if (s == null) return;
+            try
+            {
+                Hero owner = s.OwnerClan?.Leader;
+                if (owner != null && owner != Hero.MainHero) ChangeRelationAction.ApplyPlayerRelation(owner, -5, true, true);
+                foreach (Hero notable in s.Notables)
+                {
+                    if (notable != null && notable.IsAlive) ChangeRelationAction.ApplyPlayerRelation(notable, -3, false, false);
+                }
+                SotorLog.Info($"Dark rite at {s.StringId}: caught; relations lost with the owner (5) and {s.Notables.Count} notable(s) (3 each).");
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Warn($"Dark rite: relation hits failed ({ex.GetType().Name}): {ex.Message}");
+            }
         }
 
         private void CalculateAndApplyCrimeRatingChange()

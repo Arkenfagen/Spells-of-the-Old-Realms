@@ -11,7 +11,8 @@ namespace SOTOR.AbilitySystem
     [HarmonyPatch(typeof(DefaultPersuasionModel), nameof(DefaultPersuasionModel.GetChances))]
     public static class SotorImprovisionPersuasionPatch
     {
-        private const float ImprovisionPersuasionBonus = 0.1f;
+
+        private static float ImprovisionPersuasionBonus => SotorPerkValues.ImprovisionPersuasion;
 
         public static void Postfix(ref float successChance)
         {

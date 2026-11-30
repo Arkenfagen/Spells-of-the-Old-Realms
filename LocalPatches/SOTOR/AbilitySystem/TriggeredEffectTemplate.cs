@@ -15,6 +15,9 @@ namespace SOTOR.AbilitySystem
         public string BurstParticleEffectPrefab { get; set; } = "none";
 
         [XmlAttribute]
+        public bool BurstIsPrefab { get; set; } = false;
+
+        [XmlAttribute]
         public bool DoNotAlignParticleEffectPrefabOnImpact { get; set; } = false;
 
         [XmlAttribute]

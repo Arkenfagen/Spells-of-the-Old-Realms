@@ -8,8 +8,14 @@ using TaleWorlds.Core;
 
 namespace SOTOR.AbilitySystem
 {
+#if BL13 || BL14
     [HarmonyPatch(typeof(WeaponClassSelectionPopupVM), MethodType.Constructor,
         new Type[] { typeof(ICraftingCampaignBehavior), typeof(List<CraftingTemplate>), typeof(Action<int>), typeof(Func<CraftingTemplate, int>) })]
+#else
+
+    [HarmonyPatch(typeof(WeaponClassSelectionPopupVM), MethodType.Constructor,
+        new Type[] { typeof(List<CraftingTemplate>), typeof(Action<int>), typeof(Func<CraftingTemplate, int>), typeof(Func<CraftingTemplate, int>) })]
+#endif
     public static class SotorHideCraftingTemplatesPatch
     {
         public static void Prefix(List<CraftingTemplate> templatesList)

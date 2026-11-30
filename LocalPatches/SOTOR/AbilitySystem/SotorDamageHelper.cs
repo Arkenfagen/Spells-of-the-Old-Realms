@@ -14,6 +14,33 @@ namespace SOTOR.AbilitySystem
     public static class SotorDamageHelper
     {
 
+        private static float _spellScale = 1f;
+        private static Mission _spellScaleMission;
+
+        public static void SetSpellDamageScale(float scale)
+        {
+            _spellScale = scale;
+            _spellScaleMission = Mission.Current;
+            _spellScaleFor.Clear();
+        }
+
+        public static float SpellDamageScale => Mission.Current != null && Mission.Current == _spellScaleMission ? _spellScale : 1f;
+
+        private static readonly Dictionary<int, float> _spellScaleFor = new Dictionary<int, float>();
+
+        public static void SetSpellDamageScaleFor(Agent caster, float scale)
+        {
+            if (caster != null && Mission.Current != null && Mission.Current == _spellScaleMission) _spellScaleFor[caster.Index] = scale;
+        }
+
+        private static int SpellScaled(int amount, Agent caster)
+        {
+            float scale = SpellDamageScale;
+            if (scale != 1f && caster != null && _spellScaleFor.TryGetValue(caster.Index, out float own)) scale = own;
+            if (scale == 1f || amount <= 0) return amount;
+            return Math.Max(1, (int)(amount * scale));
+        }
+
         public static void ApplyDamageOverTime(Agent agent, int damageAmount, Agent applier)
         {
             if (agent == null || !agent.IsHuman || !agent.IsActive() || agent.Health < 1f || agent.IsFadingOut())
@@ -21,6 +48,12 @@ namespace SOTOR.AbilitySystem
                 return;
             }
             if (damageAmount <= 0)
+            {
+                return;
+            }
+            damageAmount = SpellScaled(damageAmount, applier);
+
+            if (SotorMistFormScript.IsInMist(agent))
             {
                 return;
             }
@@ -238,6 +271,7 @@ namespace SOTOR.AbilitySystem
                 }
 
                 num = ScaleBySpellcraft(num, damager, agent);
+                num = SpellScaled(num, damager);
 
                 var blow = new QueuedSpellBlow
                 {
@@ -258,7 +292,7 @@ namespace SOTOR.AbilitySystem
                 PendingBlows.Enqueue(blow);
             }
 
-            SotorLog.Info($"DamageAgents summary: effect='{template?.StringID}' considered={considered} "
+            SotorLog.Debug($"DamageAgents summary: effect='{template?.StringID}' considered={considered} "
                           + $"deferred={queued} (queue now {PendingBlows.Count}).");
         }
 
@@ -339,6 +373,12 @@ namespace SOTOR.AbilitySystem
                 factor *= Math.Max(0f, 1f + gearAmp - gearResist);
             }
 
+            factor *= SotorSpectralDead.SpellFactor(victim, damageType);
+
+            factor *= SotorMythicHooks.SpellFactor(victim, damageType);
+
+            factor *= SotorWitchHunters.SpellFactor(victim, damageType);
+
             float itemWard = StatusEffects.SotorWardSave.ItemWard(victim);
             float wardFactor = StatusEffects.SotorWardSave.FactorFrom(itemWard, ward);
             factor *= wardFactor;
@@ -406,6 +446,11 @@ namespace SOTOR.AbilitySystem
             bool hasShockWave, bool allowNonHuman = false, string context = null)
         {
             if (agent == null || (!agent.IsHuman && !allowNonHuman) || !agent.IsActive() || agent.Health < 1f)
+            {
+                return;
+            }
+
+            if (agent.CurrentMortalityState == Agent.MortalityState.Invulnerable)
             {
                 return;
             }

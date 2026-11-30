@@ -182,51 +182,8 @@ namespace SOTOR.CampaignBehaviors
                     var pick = selected?.FirstOrDefault();
                     if (!(pick?.Identifier is Hero hero)) return;
 
-                    StageRead(hero, trait);
-                }, null), true, false);
-        }
-
-        private static readonly List<(Hero hero, SotorItemTrait trait)> _stagedReads =
-            new List<(Hero, SotorItemTrait)>();
-
-        private static void StageRead(Hero hero, SotorItemTrait trait)
-        {
-            if (hero == null || trait == null) return;
-            if (_stagedReads.Any(s => s.hero == hero && s.trait == trait)) return;
-            _stagedReads.Add((hero, trait));
-            SotorLog.Info($"Staged read: {hero.Name} -> {trait.ItemTraitStringId}");
-        }
-
-        public static void CommitStagedReads()
-        {
-            if (_stagedReads.Count == 0) return;
-            var staged = _stagedReads.ToList();
-            _stagedReads.Clear();
-            foreach (var (hero, trait) in staged)
-            {
-                var book = BookFor(trait.ItemTraitStringId);
-                if (book == null) continue;
-                if (MobileParty.MainParty?.ItemRoster?.GetItemNumber(book) > 0)
-                {
                     TryLearn(hero, trait);
-                }
-                else
-                {
-                    var msg = SotorText.GetObject("sotor_blueprint_not_kept");
-                    msg.SetTextVariable("TRAIT", trait.ItemTraitName);
-                    SotorRibbon.Show(msg, SotorRibbon.DefaultMs, hero);
-                    SotorLog.Info($"Staged read dropped (book not kept): {trait.ItemTraitStringId} for {hero?.Name}");
-                }
-            }
-        }
-
-        public static void DiscardStagedReads()
-        {
-            if (_stagedReads.Count > 0)
-            {
-                SotorLog.Info($"Discarded {_stagedReads.Count} staged read(s) (inventory cancelled)");
-                _stagedReads.Clear();
-            }
+                }, null), true, false);
         }
 
         private static IEnumerable<Hero> PartyHeroes()

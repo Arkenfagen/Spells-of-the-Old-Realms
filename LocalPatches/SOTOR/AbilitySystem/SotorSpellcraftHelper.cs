@@ -59,7 +59,7 @@ namespace SOTOR.AbilitySystem
             int baseCost = GetSpellBaseGoldCost(template);
             if (hero != null && SotorPerks.Librarian != null && hero.GetPerkValue(SotorPerks.Librarian))
             {
-                baseCost = (int)(baseCost * 0.5f);
+                baseCost = (int)(baseCost * SotorPerkValues.LibrarianGoldMultiplier);
             }
             return baseCost;
         }
@@ -84,7 +84,7 @@ namespace SOTOR.AbilitySystem
             float factor = 1f + DurationPerSpellcraftPoint * SpellcraftValue(hero);
             if (hero != null && SotorPerks.Selfish != null && hero.GetPerkValue(SotorPerks.Selfish))
             {
-                factor += 0.15f;
+                factor += SotorPerkValues.SelfishDurationBonus;
             }
             return factor;
         }
@@ -92,8 +92,9 @@ namespace SOTOR.AbilitySystem
         public static float GetMaxWinds(Hero hero)
         {
 
-            return BaseMaxWinds + MaxWindsPerSpellcraftPoint * SpellcraftValue(hero)
-                 + Items.SotorItemTraitCampaign.SumEquipmentStat(hero, Items.SotorItemTraitStatType.WindsOfMagicMax);
+            return (BaseMaxWinds + MaxWindsPerSpellcraftPoint * SpellcraftValue(hero)
+                 + Items.SotorItemTraitCampaign.SumEquipmentStat(hero, Items.SotorItemTraitStatType.WindsOfMagicMax))
+                 * SotorMythicHooks.MaxWindsFactor(hero);
         }
 
         public static float GetWindsRechargeSkillBonus(Hero hero)
@@ -123,15 +124,15 @@ namespace SOTOR.AbilitySystem
             float factor = 1f;
             if (SotorPerks.OverCaster != null && hero.GetPerkValue(SotorPerks.OverCaster))
             {
-                factor += 0.2f;
+                factor += SotorPerkValues.OvercasterEffectiveness;
             }
             if (SotorPerks.EfficientSpellCaster != null && hero.GetPerkValue(SotorPerks.EfficientSpellCaster))
             {
-                factor -= 0.2f;
+                factor -= SotorPerkValues.EfficientEffectiveness;
             }
             if (SotorPerks.Dampener != null && hero.GetPerkValue(SotorPerks.Dampener))
             {
-                factor -= 0.15f;
+                factor -= SotorPerkValues.DampenerOwnSpellDamage;
             }
 
             return factor;
@@ -148,13 +149,13 @@ namespace SOTOR.AbilitySystem
 
             if (victim == caster && SotorPerks.Selfish != null && casterHero.GetPerkValue(SotorPerks.Selfish))
             {
-                factor *= 0.1f;
+                factor *= SotorPerkValues.SelfishSelfDamageMultiplier;
             }
 
             else if (victim != caster && !victim.IsEnemyOf(caster)
                      && SotorPerks.WellControlled != null && casterHero.GetPerkValue(SotorPerks.WellControlled))
             {
-                factor *= 0.7f;
+                factor *= SotorPerkValues.WellControlledFriendlyDamageMultiplier;
             }
 
             return factor;

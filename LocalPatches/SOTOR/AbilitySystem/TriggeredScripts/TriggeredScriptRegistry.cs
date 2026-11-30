@@ -13,6 +13,8 @@ namespace SOTOR.AbilitySystem.TriggeredScripts
 
                 ["SummonScript"] = new Summon(),
                 ["Summon"] = new Summon(),
+
+                ["ApplyHolyItemTraitScript"] = new ApplyHolyItemTraitScript(),
             };
 
         public static ITriggeredScript Resolve(string scriptName)

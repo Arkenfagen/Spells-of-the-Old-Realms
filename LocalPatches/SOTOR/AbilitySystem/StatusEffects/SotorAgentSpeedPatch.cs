@@ -34,13 +34,16 @@ namespace SOTOR.AbilitySystem.StatusEffects
                 }
 
                 var component = agent.GetComponent<StatusEffectComponent>();
-                if (component == null)
+
+                float mythMove = SotorMythicHooks.MoveBonus(agent);
+                float mythAtk = SotorMythicHooks.AttackBonus(agent);
+                if (component == null && mythMove == 0f && mythAtk == 0f)
                 {
                     return;
                 }
 
-                float moveMod = component.GetMovementSpeedModifier();
-                float atkMod = component.GetAttackSpeedModifier();
+                float moveMod = (component?.GetMovementSpeedModifier() ?? 0f) + mythMove;
+                float atkMod = (component?.GetAttackSpeedModifier() ?? 0f) + mythAtk;
 
                 if (moveMod != 0f)
                 {

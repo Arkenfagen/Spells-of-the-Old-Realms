@@ -21,6 +21,10 @@ namespace SOTOR.AbilitySystem
 
         public AbilityEffectType OwnerEffectType { get; set; } = AbilityEffectType.Missile;
 
+        public float RadiusBonus { get; set; }
+
+        public float DamageFactor { get; set; } = 1f;
+
         public TriggeredEffect(TriggeredEffectTemplate template)
         {
             _template = template;
@@ -106,7 +110,7 @@ namespace SOTOR.AbilitySystem
                 float wornDmg = SOTOR.Items.SotorItemExtensions.SumArmorDamageBonus(
                     triggererAgent, _template.DamageType);
                 SotorLog.Debug(
-                    $"BLAST damage sources: type={_template.DamageType} wornArmourBonus=+{wornDmg:0.###}"
+                    $"BLAST damage sources: type={_template.DamageType} wornArmorBonus=+{wornDmg:0.###}"
                     + (wornDmg != 0f ? "  (applies to every victim of this cast before their resists)" : ""));
             }
             catch (Exception ex)
@@ -122,7 +126,7 @@ namespace SOTOR.AbilitySystem
                 return;
             }
 
-            float radius = _template.Radius;
+            float radius = _template.Radius + (RadiusBonus > 0f ? RadiusBonus : 0f);
             float radiusFactor = 1f;
 
             var triggererHero = SOTOR.Extensions.AgentExtensions.GetHero(triggererAgent);
@@ -139,6 +143,8 @@ namespace SOTOR.AbilitySystem
             if (targets == null)
             {
                 targets = new MBList<Agent>();
+
+                Team side = SotorAgentSide.Of(triggererAgent);
                 switch (_template.TargetType)
                 {
                     case TargetType.Self:
@@ -146,13 +152,13 @@ namespace SOTOR.AbilitySystem
                         break;
 
                     case TargetType.Enemy:
-                        targets = triggererAgent.Team != null
-                            ? Mission.Current.GetNearbyEnemyAgents(position.AsVec2, radius, triggererAgent.Team, targets)
+                        targets = side != null
+                            ? Mission.Current.GetNearbyEnemyAgents(position.AsVec2, radius, side, targets)
                             : Mission.Current.GetNearbyAgents(position.AsVec2, radius, targets);
                         break;
                     case TargetType.Friendly:
-                        targets = triggererAgent.Team != null
-                            ? Mission.Current.GetNearbyAllyAgents(position.AsVec2, radius, triggererAgent.Team, targets)
+                        targets = side != null
+                            ? Mission.Current.GetNearbyAllyAgents(position.AsVec2, radius, side, targets)
                             : Mission.Current.GetNearbyAgents(position.AsVec2, radius, targets);
                         break;
                     default:
@@ -169,8 +175,9 @@ namespace SOTOR.AbilitySystem
 
             if (_template.DamageAmount > 0)
             {
-                int min = (int)(_template.DamageAmount * (1f - _template.DamageVariance) * damageMultiplier);
-                int max = (int)(_template.DamageAmount * (1f + _template.DamageVariance) * damageMultiplier);
+                float factor = DamageFactor > 0f ? DamageFactor : 1f;
+                int min = (int)(_template.DamageAmount * (1f - _template.DamageVariance) * damageMultiplier * factor);
+                int max = (int)(_template.DamageAmount * (1f + _template.DamageVariance) * damageMultiplier * factor);
 
                 SotorDamageHelper.DamageAgents(targets, min, max, triggererAgent, _template,
                     _template.HasShockWave, position, OwnerIsSingleTarget, OwnerSpellName, radius,
@@ -180,7 +187,8 @@ namespace SOTOR.AbilitySystem
             TryDamageShip(position, triggererAgent, targets, damageMultiplier);
 
             float scaledDuration = _template.ImbuedStatusEffectDuration;
-            if (_template.ImbuedStatusEffectDuration > 1.5f
+
+            if (_template.ImbuedStatusEffectDuration > 1.5f && !IsOwnedBy(SotorRedFury.AbilityId)
                 && SOTOR.Extensions.AgentExtensions.GetHero(triggererAgent) is TaleWorlds.CampaignSystem.Hero casterHero)
             {
                 scaledDuration *= SotorSpellcraftHelper.GetSpellDurationFactor(casterHero);
@@ -188,11 +196,82 @@ namespace SOTOR.AbilitySystem
 
             ApplyStatusEffects(targets, triggererAgent, scaledDuration);
 
+            if (SotorNecromanticChampionHelper.IsChampion(triggererAgent))
+            {
+                SotorLog.Info(ChampionProcLine(position, triggererAgent, targets, radius, scaledDuration));
+            }
+
             NotePracticeStatusEffects(targets, triggererAgent);
 
             RunTriggeredScript(position, triggererAgent, targets, scaledDuration);
 
-            SpawnVisuals(position, normal);
+            Vec3 burstAt = position, burstNormal = normal;
+            if (_template.DoNotAlignParticleEffectPrefabOnImpact)
+            {
+                try
+                {
+                    float down = 0f;
+                    Vec3 below = new Vec3(position.x, position.y, position.z - 5f);
+
+                    using (new TWSharedMutexReadLock(Scene.PhysicsAndRayCastLock))
+                        Mission.Current.Scene.RayCastForClosestEntityOrTerrain(position, below, out down, 0.01f, (BodyFlags)542224777);
+                    if (down >= 1E-07f) burstAt = new Vec3(position.x, position.y, position.z - down);
+                }
+                catch (Exception ex)
+                {
+                    SotorLog.Debug($"TriggeredEffect: the burst's ground ray failed ({ex.GetType().Name}): {ex.Message}");
+                }
+                burstNormal = Vec3.Forward;
+            }
+            SpawnVisuals(burstAt, burstNormal, triggererAgent);
+        }
+
+        private string ChampionProcLine(Vec3 position, Agent champion, MBList<Agent> targets, float radius, float duration)
+        {
+            try
+            {
+                var centre = position.AsVec2;
+                int men = 0, horses = 0, carrying = 0;
+                float farthest = 0f;
+                string firstStatus = _template.ImbuedStatusEffects.Count > 0 ? _template.ImbuedStatusEffects[0] : null;
+                foreach (var a in targets)
+                {
+                    if (a == null) continue;
+                    if (a.IsHuman) men++; else horses++;
+                    farthest = Math.Max(farthest, a.Position.AsVec2.Distance(centre));
+                    if (firstStatus != null && a.IsActive()
+                        && a.GetComponent<StatusEffectComponent>()?.GetActiveEffectCount(firstStatus) > 0)
+                    {
+                        carrying++;
+                    }
+                }
+
+                int inside = -1;
+                var team = champion.Team;
+                if (team != null && (_template.TargetType == TargetType.Enemy || _template.TargetType == TargetType.Friendly))
+                {
+                    inside = 0;
+                    foreach (var a in Mission.Current.Agents)
+                    {
+                        if (a == null || !a.IsActive() || !a.IsHuman || a.Health < 1f || a.Team == null) continue;
+                        bool side = _template.TargetType == TargetType.Enemy ? a.Team.IsEnemyOf(team) : a.Team.IsFriendOf(team);
+                        if (side && a.Position.AsVec2.Distance(centre) <= radius) inside++;
+                    }
+                }
+
+                string line = $"Champion: '{_template.StringID}' went off {centre.Distance(champion.Position.AsVec2):0.0} m from "
+                              + $"him: {men} men{(horses > 0 ? $" + {horses} horses" : "")} caught within {radius:0.#} m "
+                              + $"(farthest {farthest:0.0} m{(inside >= 0 ? $"; {inside} men stand inside it by our own count" : "")})";
+                if (firstStatus != null)
+                {
+                    line += $", {carrying} now carry {string.Join(" + ", _template.ImbuedStatusEffects)} for {duration:0.#} s";
+                }
+                return line + ".";
+            }
+            catch (Exception ex)
+            {
+                return $"Champion: '{_template.StringID}' went off ({targets?.Count ?? 0} caught; proc line failed: {ex.Message}).";
+            }
         }
 
         private void NotePracticeStatusEffects(MBList<Agent> targets, Agent triggererAgent)
@@ -269,6 +348,13 @@ namespace SOTOR.AbilitySystem
             }
         }
 
+        private bool IsOwnedBy(string abilityId)
+        {
+            if (string.IsNullOrEmpty(OwnerSpellName)) return false;
+            var name = AbilityFactory.GetTemplate(abilityId)?.Name;
+            return !string.IsNullOrEmpty(name) && OwnerSpellName == name;
+        }
+
         private void RunTriggeredScript(Vec3 position, Agent triggererAgent, MBList<Agent> targets, float scaledDuration)
         {
             var script = SOTOR.AbilitySystem.TriggeredScripts.TriggeredScriptRegistry.Resolve(_template.ScriptNameToTrigger);
@@ -318,7 +404,11 @@ namespace SOTOR.AbilitySystem
                 casterForXp != null ? new System.Collections.Generic.HashSet<int>() : null;
 
             bool isArcaneConduit = OwnerSpellName == AbilitySystem.SotorArcaneConduitHelper.AbilityDisplayName;
-            if (isArcaneConduit)
+
+            bool isMistForm = !string.IsNullOrEmpty(OwnerSpellName)
+                && OwnerSpellName == AbilityFactory.GetTemplate(SotorMythicPowers.MistFormId)?.Name;
+
+            if (isArcaneConduit || isMistForm || IsOwnedBy(SotorRedFury.AbilityId))
             {
                 xpAwardedTargets = null;
             }
@@ -372,7 +462,9 @@ namespace SOTOR.AbilitySystem
             return result;
         }
 
-        private void SpawnVisuals(Vec3 position, Vec3 normal)
+        private static readonly HashSet<string> BurstNamesChecked = new HashSet<string>();
+
+        private void SpawnVisuals(Vec3 position, Vec3 normal, Agent triggererAgent)
         {
             string prefab = _template?.BurstParticleEffectPrefab?.Trim();
             if (string.IsNullOrWhiteSpace(prefab) || prefab.Equals("none", StringComparison.OrdinalIgnoreCase))
@@ -380,8 +472,21 @@ namespace SOTOR.AbilitySystem
                 return;
             }
 
+            if (_template.BurstIsPrefab)
+            {
+                SpawnPrefabVisuals(prefab, position, triggererAgent);
+                return;
+            }
+
             try
             {
+
+                if (BurstNamesChecked.Add(prefab))
+                {
+                    int runtimeId = ParticleSystemManager.GetRuntimeIdByName(prefab);
+                    if (runtimeId < 0) SotorLog.Warn($"TriggeredEffect burst '{prefab}': no such particle system loaded (runtime id {runtimeId}); nothing will show.");
+                    else SotorLog.Info($"TriggeredEffect burst '{prefab}': particle system loaded (runtime id {runtimeId}).");
+                }
                 var entity = GameEntity.CreateEmpty(Mission.Current.Scene, true, true, true);
                 var identity = MatrixFrame.Identity;
                 ParticleSystem.CreateParticleSystemAttachedToEntity(prefab, entity, ref identity);
@@ -402,6 +507,38 @@ namespace SOTOR.AbilitySystem
             catch (Exception ex)
             {
                 SotorLog.Warn($"TriggeredEffect.SpawnVisuals('{prefab}') failed: {ex.Message}");
+            }
+        }
+
+        private void SpawnPrefabVisuals(string prefab, Vec3 position, Agent triggererAgent)
+        {
+            try
+            {
+                var entity = GameEntity.Instantiate(Mission.Current.Scene, prefab, true, true, string.Empty);
+                if (entity == null)
+                {
+                    SotorLog.Warn($"TriggeredEffect.SpawnVisuals: prefab '{prefab}' did not instantiate.");
+                    return;
+                }
+
+                Vec3 fwd = Vec3.Forward;
+                if (triggererAgent != null && triggererAgent.IsActive())
+                {
+                    var look = triggererAgent.LookDirection;
+                    var flat = new Vec3(look.x, look.y, 0f);
+                    if (!float.IsNaN(flat.x) && !float.IsNaN(flat.y) && flat.Length > 0.0001f)
+                    {
+                        fwd = flat.NormalizedCopy();
+                    }
+                }
+
+                var frame = new MatrixFrame(Mat3.CreateMat3WithForward(fwd), position).Elevate(1f);
+                entity.SetGlobalFrame(frame, true);
+                GameEntityExtensions.FadeOut(entity, Math.Max(_template.SoundEffectLength, 0.5f), true);
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Warn($"TriggeredEffect.SpawnVisuals prefab '{prefab}' failed: {ex.Message}");
             }
         }
 

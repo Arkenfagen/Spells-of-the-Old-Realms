@@ -288,13 +288,25 @@ namespace SOTOR.CampaignBehaviors
             _apprentice = null;
         }
 
+        private bool _finishing;
+
         private void FinishMenu()
         {
+            if (_finishing)
+            {
+                SotorLog.Warn("ApprenticeDuel: FinishMenu re-entered; ignoring (a menu teardown is already in flight).");
+                return;
+            }
+            _finishing = true;
             try
             {
-                if (Settlement.CurrentSettlement != null)
+
+                string stateMenu = Campaign.Current?.Models?.EncounterGameMenuModel?.GetGenericStateMenu();
+                if (!string.IsNullOrEmpty(stateMenu))
                 {
-                    GameMenu.SwitchToMenu(Settlement.CurrentSettlement.IsVillage ? "village" : "town");
+                    SotorLog.Info($"ApprenticeDuel: returning to the '{stateMenu}' menu "
+                                  + $"(settlement={Settlement.CurrentSettlement?.StringId ?? "(none)"}).");
+                    GameMenu.SwitchToMenu(stateMenu);
                     return;
                 }
                 if (PlayerEncounter.Current != null)
@@ -302,12 +314,30 @@ namespace SOTOR.CampaignBehaviors
                     PlayerEncounter.Finish(true);
                     return;
                 }
-                GameMenu.ExitToLast();
+
+                if (Campaign.Current?.CurrentMenuContext != null)
+                {
+                    GameMenu.ExitToLast();
+                }
+                else
+                {
+                    SotorLog.Info("ApprenticeDuel: no menu context to leave; control is already back on the map.");
+                }
             }
             catch (Exception ex)
             {
-                SotorLog.Error($"ApprenticeDuel: could not return from the duel menu: {ex.GetType().Name}: {ex.Message}");
-                GameMenu.ExitToLast();
+
+                SotorLog.Error($"ApprenticeDuel: could not return from the duel menu: {ex.GetType().Name}: {ex.Message}. "
+                               + "Not retrying - a second teardown crashes the game in MapScreen.ExitMenuContext."
+                               + $"\nsettlement={Settlement.CurrentSettlement?.StringId ?? "(none)"} "
+                               + $"encounter={(PlayerEncounter.Current != null)} "
+                               + $"menuContext={(Campaign.Current?.CurrentMenuContext != null)} "
+                               + $"menuId={Campaign.Current?.CurrentMenuContext?.GameMenu?.StringId ?? "(none)"}"
+                               + $"\n{ex.StackTrace}");
+            }
+            finally
+            {
+                _finishing = false;
             }
         }
     }

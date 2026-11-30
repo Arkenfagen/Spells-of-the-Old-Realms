@@ -27,6 +27,8 @@ namespace SOTOR.AbilitySystem.StatusEffects
             public readonly Dictionary<AttackTypeMask, float[]> DamageAmplifications = NewMaskTable();
             public readonly Dictionary<AttackTypeMask, float[]> Resistances = NewMaskTable();
 
+            public readonly Dictionary<AttackTypeMask, float[]> Immunities = NewMaskTable();
+
             private static Dictionary<AttackTypeMask, float[]> NewMaskTable()
             {
                 var d = new Dictionary<AttackTypeMask, float[]>();
@@ -53,7 +55,9 @@ namespace SOTOR.AbilitySystem.StatusEffects
                     case StatusEffectTemplate.EffectType.DamageAmplification:
                         AddToMaskTable(DamageAmplifications, t.DamageType, t.AttackTypeMask, v); break;
                     case StatusEffectTemplate.EffectType.Resistance:
-                        AddToMaskTable(Resistances, t.DamageType, t.AttackTypeMask, v); break;
+                        AddToMaskTable(Resistances, t.DamageType, t.AttackTypeMask, v);
+                        if (v >= 1f) AddToMaskTable(Immunities, t.DamageType, t.AttackTypeMask, 1f);
+                        break;
                     case StatusEffectTemplate.EffectType.TemporaryAttributeOnly:
 
                         if (t.TemporaryAttributes != null &&
@@ -112,6 +116,15 @@ namespace SOTOR.AbilitySystem.StatusEffects
 
         public bool RunStatusEffect(string effectId, Agent applierAgent, float duration, bool append, string originSpellName = null, bool stack = false)
         {
+
+            effectId = SotorVampireUpgrades.Redirect(effectId, applierAgent);
+            bool result = RunStatusEffectCore(effectId, applierAgent, duration, append, originSpellName, stack);
+            if (Agent != null && !_disabled) SotorVampireUpgrades.AfterApply(Agent, effectId, applierAgent, duration);
+            return result;
+        }
+
+        private bool RunStatusEffectCore(string effectId, Agent applierAgent, float duration, bool append, string originSpellName, bool stack)
+        {
             if (Agent == null || _disabled) return false;
 
             var existing = stack ? null : _currentEffects.Keys.FirstOrDefault(e => e.Template.StringID == effectId);
@@ -139,13 +152,46 @@ namespace SOTOR.AbilitySystem.StatusEffects
 
             AddEffect(effect);
 
-            SotorLog.Debug($"StatusEffect '{effectId}' applied to '{Agent?.Name}' for {duration}s (type={effect.Template.Type}).");
+            SotorLog.Write(IsPlayerAgent ? SotorLog.Level.Info : SotorLog.Level.Debug,
+                $"StatusEffect '{effectId}' applied to '{Agent?.Name}' for {duration:0.#}s (type={effect.Template.Type}).");
             return true;
         }
 
         private static void ApplyArcaneConduitScaling(StatusEffect effect, string effectId, Agent applierAgent)
         {
             if (effect == null || string.IsNullOrEmpty(effectId)) return;
+
+            if (effectId == SotorMythicPowers.MistHealStatusId || effectId == SotorMythicPowers.MistWindsStatusId)
+            {
+                var mistHero = SOTOR.Extensions.AgentExtensions.GetHero(applierAgent);
+                if (mistHero != null)
+                {
+
+                    int steps = SotorMythicPowers.MistStepsFor(mistHero);
+                    effect.EffectValueOverride = effectId == SotorMythicPowers.MistHealStatusId
+                        ? SotorMythicPowers.MistHealthFor(steps) : SotorMythicPowers.MistWindsFor(steps);
+                }
+                return;
+            }
+
+            if (SotorRedFury.IsRedFuryStatus(effectId))
+            {
+                if (SOTOR.Extensions.AgentExtensions.GetHero(applierAgent) != null)
+                {
+                    effect.EffectValueOverride = SotorRedFury.ValueFor(effectId, applierAgent);
+                }
+                return;
+            }
+
+            if (effectId == SotorNecromanticChampionHelper.BodyWardStatusId)
+            {
+                var wardHero = SOTOR.Extensions.AgentExtensions.GetHero(applierAgent);
+                if (wardHero != null)
+                {
+                    effect.EffectValueOverride = SotorNecromanticChampionHelper.BodyWardFor(SotorNecromanticChampionHelper.GetPieces(wardHero));
+                }
+                return;
+            }
             if (effectId != SotorArcaneConduitHelper.WindsRegenStatusId
                 && effectId != SotorArcaneConduitHelper.SlowStatusId
                 && effectId != SotorArcaneConduitHelper.VulnerabilityStatusId
@@ -225,9 +271,7 @@ namespace SOTOR.AbilitySystem.StatusEffects
                 {
                     try
                     {
-                        e?.RemoveAllParticleSystems();
-                        if (HasUsableVisuals()) { Agent.AgentVisuals.RemoveChildEntity(e, 0); }
-                        else { e?.Remove(0); }
+                        DetachCarrier(e, ground: false);
                     }
                     catch {  }
                 }
@@ -281,7 +325,8 @@ namespace SOTOR.AbilitySystem.StatusEffects
                     SotorDamageHelper.ApplyDamageOverTime(Agent, tickDmg, eff.ApplierAgent);
                     int dealt = (int)(hpBefore - Agent.Health);
                     bool killed = hpBefore > 0f && (!Agent.IsActive() || Agent.Health < 1f);
-                    SotorLog.Info($"StatusEffect DoT tick: '{Agent?.Name}' takes {dealt} from '{eff.OriginSpellName ?? eff.Template.StringID}' (health now {Agent?.Health:0}).");
+
+                    SotorLog.Debug($"StatusEffect DoT tick: '{Agent?.Name}' takes {dealt} from '{eff.OriginSpellName ?? eff.Template.StringID}' (health now {Agent?.Health:0}).");
 
                     if (dealt > 0 && eff.ApplierAgent != null)
                     {
@@ -340,6 +385,13 @@ namespace SOTOR.AbilitySystem.StatusEffects
         }
 
         public float[] GetResistances(AttackTypeMask mask) => (_aggregate ?? (_aggregate = new Aggregate())).Resistances[mask];
+
+        public bool IsImmune(AttackTypeMask mask, DamageType damageType)
+        {
+            var arr = (_aggregate ?? (_aggregate = new Aggregate())).Immunities[mask];
+            int slot = (int)damageType;
+            return slot >= 0 && slot < arr.Length && arr[slot] > 0f;
+        }
         public float[] GetAmplifiers(AttackTypeMask mask) => (_aggregate ?? (_aggregate = new Aggregate())).DamageAmplifications[mask];
         public float GetMovementSpeedModifier() => (_aggregate ?? (_aggregate = new Aggregate())).SpeedProperties;
         public float GetAttackSpeedModifier() => (_aggregate ?? (_aggregate = new Aggregate())).AttackSpeedProperties;
@@ -357,6 +409,50 @@ namespace SOTOR.AbilitySystem.StatusEffects
         }
 
         public float GetDamageOverTimeAggregate() => (_aggregate ?? (_aggregate = new Aggregate())).DamageOverTime;
+
+        public void ExpireStatusEffect(string effectId)
+        {
+            if (string.IsNullOrEmpty(effectId)) return;
+            foreach (var e in _currentEffects.Keys)
+            {
+                if (e?.Template != null && e.Template.StringID == effectId)
+                {
+                    e.CurrentDuration = 0f;
+                }
+            }
+        }
+
+        public static int ExpireAllSpellEffects(Mission mission)
+        {
+            if (mission == null) return 0;
+            int n = 0;
+            foreach (Agent a in mission.Agents)
+            {
+                if (a == null || !a.IsActive()) continue;
+                var c = a.GetComponent<StatusEffectComponent>();
+                if (c != null) n += c.ExpireEffects(e => e.CurrentDuration < PermanentFloor);
+            }
+            if (n > 0) SotorLog.Info($"Status effects: {n} buff(s) and debuff(s) ended at a fight's edge.");
+            return n;
+        }
+
+        private const float PermanentFloor = 50000f;
+
+        public int ExpireEffects(Func<StatusEffect, bool> which)
+        {
+            if (which == null) return 0;
+            int n = 0;
+            foreach (var e in _currentEffects.Keys)
+            {
+                if (e == null || e.CurrentDuration <= 0f) continue;
+                bool pick;
+                try { pick = which(e); } catch { pick = false; }
+                if (!pick) continue;
+                e.CurrentDuration = 0f;
+                n++;
+            }
+            return n;
+        }
 
         private static bool IsMeleeWeaponClass(WeaponClass wc)
         {
@@ -513,34 +609,41 @@ namespace SOTOR.AbilitySystem.StatusEffects
             RemoveVisuals(data);
             _currentEffects.Remove(effect);
 
-            SotorLog.Debug($"StatusEffect '{effect.Template.StringID}' expired on '{Agent?.Name}'.");
+            SotorLog.Write(IsPlayerAgent ? SotorLog.Level.Info : SotorLog.Level.Debug,
+                $"StatusEffect '{effect.Template.StringID}' expired on '{Agent?.Name}'.");
         }
+
+        private bool IsPlayerAgent => Agent != null && Agent == Mission.Current?.MainAgent;
 
         private void RemoveVisuals(EffectData data)
         {
             if (data?.ParticleEntity == null) return;
             try
             {
-                data.ParticleEntity.RemoveAllParticleSystems();
 
-                if (_groundEntities.Remove(data.ParticleEntity))
-                {
-                    data.ParticleEntity.Remove(0);
-                }
-                else if (HasUsableVisuals())
-                {
-                    Agent.AgentVisuals.RemoveChildEntity(data.ParticleEntity, 0);
-                }
-                else
-                {
-                    data.ParticleEntity.Remove(0);
-                }
+                bool ground = _groundEntities.Remove(data.ParticleEntity);
+                DetachCarrier(data.ParticleEntity, ground);
             }
             catch (Exception ex)
             {
                 SotorLog.Warn($"StatusEffectComponent.RemoveVisuals failed: {ex.Message}");
             }
             data.ParticleEntity = null;
+        }
+
+        private void DetachCarrier(GameEntity entity, bool ground)
+        {
+            if (entity == null) return;
+            if (ground)
+            {
+                if (Mission.Current == null || Mission.Current.CurrentState != Mission.State.Continuing) return;
+                entity.RemoveAllParticleSystems();
+                entity.Remove(0);
+                return;
+            }
+            if (Agent == null || Agent.AgentVisuals == null || !Agent.AgentVisuals.IsValid()) return;
+            entity.RemoveAllParticleSystems();
+            Agent.AgentVisuals.RemoveChildEntity(entity, 0);
         }
 
         public override void OnAgentRemoved() => CleanUp();
@@ -557,9 +660,7 @@ namespace SOTOR.AbilitySystem.StatusEffects
             {
                 try
                 {
-                    e?.RemoveAllParticleSystems();
-                    if (HasUsableVisuals()) { Agent.AgentVisuals.RemoveChildEntity(e, 0); }
-                    else { e?.Remove(0); }
+                    DetachCarrier(e, ground: false);
                 }
                 catch {  }
             }

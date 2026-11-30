@@ -97,6 +97,17 @@ namespace SOTOR.AbilitySystem
             in Blow blow, in AttackCollisionData attackCollisionData)
         {
             base.OnAgentHit(affectedAgent, affectorAgent, in affectorWeapon, in blow, in attackCollisionData);
+
+            try
+            {
+                if (affectedAgent != null && affectorAgent != null && affectedAgent.IsHuman && affectedAgent.Health < 1f
+                    && affectorWeapon.Item?.StringId == ThrownWeaponAbility.AmberJavelinItemId && affectedAgent.IsEnemyOf(affectorAgent))
+                    Rivals.SotorPracticeTracker.NoteKill(affectorAgent, "AmberSpear");
+            }
+            catch (Exception ex)
+            {
+                SotorLog.Warn($"SotorThrownJavelinMissionLogic: the javelin kill's practice credit failed: {ex.Message}");
+            }
             try
             {
                 if (!_readied || affectedAgent == null || affectedAgent != _readyCaster)
