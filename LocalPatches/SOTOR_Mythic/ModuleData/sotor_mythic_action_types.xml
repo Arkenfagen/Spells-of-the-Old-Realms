@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<action_types>
+
+    <action name="act_lhm_ready_down" type="actt_ready_melee" usage_direction="ud_attack_down" action_stage="as_attack_ready"/>
+    <action name="act_lhm_stomp_attack_down_troll" type="actt_release_melee" usage_direction="ud_attack_down" action_stage="as_attack_release" />
+    <action name="act_quick_release_slashleft_2h_left_stance_troll" type="actt_release_melee" usage_direction="ud_attack_left" action_stage="as_attack_release" />
+    <action name="act_quick_release_slashleft_2h_troll" type="actt_release_melee" usage_direction="ud_attack_left" action_stage="as_attack_release" />
+    <action name="act_quick_release_slashright_2h_left_stance_troll" type="actt_release_melee" usage_direction="ud_attack_right" action_stage="as_attack_release" />
+    <action name="act_quick_release_slashright_2h_troll" type="actt_release_melee" usage_direction="ud_attack_right" action_stage="as_attack_release" />
+    <action name="act_release_overswing_2h_troll" type="actt_release_melee" usage_direction="ud_attack_up" action_stage="as_attack_release" />
+    <action name="act_release_slashleft_2h_left_stance_troll" type="actt_release_melee" usage_direction="ud_attack_left" action_stage="as_attack_release" />
+    <action name="act_release_slashleft_2h_troll" type="actt_release_melee" usage_direction="ud_attack_left" action_stage="as_attack_release" />
+    <action name="act_release_slashright_2h_left_stance_troll" type="actt_release_melee" usage_direction="ud_attack_right" action_stage="as_attack_release" />
+    <action name="act_release_slashright_2h_troll" type="actt_release_melee" usage_direction="ud_attack_right" action_stage="as_attack_release" />
+</action_types>

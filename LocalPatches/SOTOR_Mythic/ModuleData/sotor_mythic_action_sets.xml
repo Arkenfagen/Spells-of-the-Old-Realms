@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<action_sets>
+
+    <action_set id="as_human_warrior" skeleton="human_skeleton" movement_system="bipedal">
+        <action type="act_lookout" animation="anim_guard_lookout" />
+    </action_set>
+
+    <action_set id="as_sotor_troll_warrior" skeleton="troll_skeleton" base_set="as_human_warrior">
+        <action type="act_run_forward_unarmed" animation="troll_run_forwards" />
+        <action type="act_run_backward_unarmed" animation="troll_run_backwards" />
+        <action type="act_run_forward_unarmed_left_stance" animation="troll_run_forwards" />
+        <action type="act_run_backward_unarmed_left_stance" animation="troll_run_backwards" />
+        <action type="act_run_forward_1h" animation="troll_run_forwards" />
+        <action type="act_run_backward_1h" animation="troll_run_backwards" />
+        <action type="act_run_forward_1h_left_stance" animation="troll_run_forwards" />
+        <action type="act_run_backward_1h_left_stance" animation="troll_run_backwards" />
+        <action type="act_run_forward_polearm" animation="troll_run_forwards" />
+        <action type="act_run_backward_polearm" animation="troll_run_backwards" />
+        <action type="act_run_backward_polearm_left_stance" animation="troll_run_backwards" />
+        <action type="act_run_forward_2h_axe" animation="troll_run_forwards" />
+        <action type="act_run_backward_2h_axe" animation="troll_run_backwards" />
+        <action type="act_run_forward_2h_axe_left_stance" animation="troll_run_forwards" />
+        <action type="act_run_backward_2h_axe_left_stance" animation="troll_run_backwards" />
+        <action type="act_walk_forward_unarmed" animation="troll_run_forwards" />
+        <action type="act_walk_forward_unarmed_left_stance" animation="troll_run_forwards" />
+        <action type="act_walk_forward_1h" animation="troll_run_forwards" />
+        <action type="act_walk_forward_1h_left_stance" animation="troll_run_forwards" />
+        <action type="act_walk_forward_polearm" animation="troll_run_forwards" />
+        <action type="act_walk_forward_2h_axe" animation="troll_run_forwards" />
+        <action type="act_walk_forward_2h_axe_left_stance" animation="troll_run_forwards" />
+        <action type="act_lhm_stomp_attack_down_troll" animation="lhm_hitground_overhead" />
+        <action type="act_release_overswing_2h_troll" animation="release_overswing_2h" />
+		<action type="act_walk_forward_1h" animation="troll_walk_forwards" />
+		<action type="act_walk_forward_unarmed_left_stance" animation="troll_walk_forwards" />
+		<action type="act_walk_forward_unarmed" animation="troll_walk_forwards" />
+		<action type="act_walk_forward_2h" animation="troll_walk_forwards" />
+		<action type="act_walk_forward_2h_left_stance" animation="troll_walk_forwards" />
+		<action type="act_walk_idle_2h_left_stance" animation="stand_1h_left_stance" />
+		<action type="act_walk_idle_2h" animation="stand_1h" />
+		<action type="act_run_idle_2h" animation="stand_1h" />
+		<action type="act_run_idle_2h_left_stance" animation="stand_1h_left_stance" />
+		<action type="act_quick_release_slashleft_2h_troll" animation="quick_release_slashleft_2h" />
+		<action type="act_release_slashleft_2h_troll" animation="release_slashleft_2h" />
+		<action type="act_quick_release_slashleft_2h_left_stance_troll" animation="quick_release_slashleft_2h_left_stance" />
+		<action type="act_release_slashleft_2h_left_stance_troll" animation="release_slashleft_2h_left_stance" />
+		<action type="act_quick_release_slashright_2h_troll" animation="quick_release_slashright_2h" />
+		<action type="act_release_slashright_2h_troll" animation="release_slashright_2h" />
+		<action type="act_quick_release_slashright_2h_left_stance_troll" animation="quick_release_slashright_2h_left_stance" />
+		<action type="act_release_slashright_2h_left_stance_troll" animation="release_slashright_2h_left_stance" />
+
+        <action type="act_lhm_ready_down" animation="lhm_ready" />
+    </action_set>
+</action_sets>

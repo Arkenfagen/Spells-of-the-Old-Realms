@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_neb_crown" name="{=sotor_item_sotor_neb_crown}Lich Crown" mesh="aserai_crown" culture="Culture.aserai" weight="1.5" appearance="8" Type="HeadArmor" is_merchandise="false" value="40000">
+    <ItemComponent>
+      <Armor head_armor="56" has_gender_variations="false" hair_cover_type="all" beard_cover_type="type4" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_neb_robes" name="{=sotor_item_sotor_neb_robes}Carousing Lich's Robes" mesh="aserai_thobe" culture="Culture.aserai" weight="3" appearance="8" Type="BodyArmor" is_merchandise="false" value="40000">
+    <ItemComponent>
+      <Armor body_armor="54" leg_armor="18" arm_armor="16" has_gender_variations="true" covers_body="true" modifier_group="cloth_unarmoured" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_neb_pelt" name="{=sotor_item_sotor_neb_pelt}Carousing Lich's Pelt" mesh="leopard_pelt_a" culture="Culture.aserai" weight="1.5" appearance="8" Type="Cape" is_merchandise="false" value="25000">
+    <ItemComponent>
+      <Armor body_armor="24" arm_armor="12" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_neb_camel_barding" name="{=sotor_item_sotor_neb_camel_barding}Royal Camel Barding" mesh="camel_saddle1" culture="Culture.aserai" weight="130" appearance="1" Type="HorseHarness" is_merchandise="false" value="30000">
+    <ItemComponent>
+      <Armor body_armor="48" mane_cover_type="none" family_type="2" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_neb_dancer_silks" name="{=sotor_item_sotor_neb_dancer_silks}Dancer's Silks" mesh="rhyonar_dress2" culture="Culture.aserai" weight="1" appearance="1" Type="BodyArmor" is_merchandise="false" value="12000">
+    <ItemComponent>
+      <Armor body_armor="38" leg_armor="14" arm_armor="10" covers_body="false" modifier_group="cloth_unarmoured" material_type="Cloth" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" Civilian="true" />
+  </Item>
+  <CraftedItem id="sotor_neb_namtar" name="{=sotor_item_sotor_neb_namtar}Namtar" crafting_template="OneHandedSword" is_merchandise="false" culture="Culture.aserai" modifier_group="sword" value="60000">
+    <Pieces>
+      <Piece id="aserai_noble_blade_1" Type="Blade" scale_factor="108" />
+      <Piece id="aserai_noble_guard_4" Type="Guard" scale_factor="100" />
+      <Piece id="aserai_noble_grip_4" Type="Handle" scale_factor="100" />
+      <Piece id="aserai_noble_pommel_4" Type="Pommel" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+</Items>

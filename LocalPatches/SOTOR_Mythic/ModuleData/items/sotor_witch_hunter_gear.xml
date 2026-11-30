@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_empire_body_armor_witch_hunter_001" name="{=sotor_item_sotor_empire_body_armor_witch_hunter_001}Armored Leathers" mesh="empire_witch_hunter_body_001" weight="9.9" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="44800">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="16" arm_armor="18" covers_body="true" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_arm_gauntlet_witch_hunter_001" name="{=sotor_item_sotor_empire_arm_gauntlet_witch_hunter_001}Sturdy Leather Gloves" mesh="empire_witch_hunter_gauntlets_001" weight="0.6" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="14000">
+    <ItemComponent>
+      <Armor arm_armor="20" modifier_group="leather" material_type="Leather" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" Stealth="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_witch_hunter_001" name="{=sotor_item_sotor_empire_leg_boots_witch_hunter_001}Plated Leather Boots" mesh="empire_witch_hunter_boots_001" weight="2.5" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="17500">
+    <ItemComponent>
+      <Armor leg_armor="25" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" Stealth="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_witch_hunter_001" name="{=sotor_item_sotor_empire_shoulder_pauldron_witch_hunter_001}Empire Pauldrons" mesh="empire_witch_hunter_shoulders_001" weight="7.3" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="16000">
+    <ItemComponent>
+      <Armor body_armor="12" arm_armor="4" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_head_helm_hunter_001" name="{=sotor_item_sotor_empire_head_helm_hunter_001}Cloth Beret" mesh="empire_hat_002" weight="0.6" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="3500">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="10" hair_cover_type="type2" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_head_hat_001" name="{=sotor_item_sotor_empire_head_hat_001}Empire Marksman's Hat" mesh="empire_hat_007" weight="1" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="9800">
+    <ItemComponent>
+      <Armor modifier_group="leather" material_type="Leather" head_armor="14" hair_cover_type="type1" />
+    </ItemComponent>
+    <Flags Civilian="true" UseTeamColor="true" />
+  </Item>
+  <Item id="sotor_empire_body_armor_warrior_priest_001" name="{=sotor_item_sotor_empire_body_armor_warrior_priest_001}Warrior Priest Armor" mesh="empire_warrior_priest_body_001" weight="13" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="75000">
+    <ItemComponent>
+      <Armor body_armor="45" leg_armor="15" arm_armor="15" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_arm_bracers_warrior_priest_001" name="{=sotor_item_sotor_empire_arm_bracers_warrior_priest_001}Warrior Priest Braces" mesh="empire_warrior_priest_braces_001" weight="1.5" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="24000">
+    <ItemComponent>
+      <Armor arm_armor="24" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_leg_boots_warrior_priest_001" name="{=sotor_item_sotor_empire_leg_boots_warrior_priest_001}Warrior Priest Boots" mesh="empire_warrior_priest_boots_001" weight="3.5" appearance="3" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="20000">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_warrior_priest_001" name="{=sotor_item_sotor_empire_shoulder_pauldron_warrior_priest_001}Warrior Priest Pauldrons" mesh="empire_warrior_priest_shoulders_001" weight="7.5" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="30000">
+    <ItemComponent>
+      <Armor body_armor="18" arm_armor="12" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="true" />
+  </Item>
+  <Item id="sotor_empire_head_helm_warrior_priest_001" name="{=sotor_item_sotor_empire_head_helm_warrior_priest_001}Warrior Priest Headband" mesh="empire_warrior_priest_helmet_001" weight="0.9" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="20" />
+    </ItemComponent>
+  </Item>
+  <CraftedItem id="sotor_empire_weapon_mace_warrior_priest_001" name="{=sotor_item_sotor_empire_weapon_mace_warrior_priest_001}Warrior Priest Hammer" crafting_template="sotor_tor_mace_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_wp_hammer_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_hammer_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_warrior_priest_002" name="{=sotor_item_sotor_empire_weapon_mace_warrior_priest_002}Warrior Priest Hammer" crafting_template="sotor_tor_mace_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_wp_hammer_002_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_hammer_002_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_warrior_priest_003" name="{=sotor_item_sotor_empire_weapon_mace_warrior_priest_003}Warrior Priest Hammer" crafting_template="sotor_tor_mace_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_wp_hammer_003_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_hammer_003_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_warrior_priest_004" name="{=sotor_item_sotor_empire_weapon_mace_warrior_priest_004}Warrior Priest Hammer" crafting_template="sotor_tor_mace_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_wp_hammer_004_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_hammer_004_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_thmace_warrior_priest_001" name="{=sotor_item_sotor_empire_weapon_thmace_warrior_priest_001}Two Handed Warrior Priest Hammer" crafting_template="sotor_tor_twohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="35000">
+    <Pieces>
+      <Piece id="sotor_wp_twohanded_hammer_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_twohanded_hammer_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_thmace_warrior_priest_002" name="{=sotor_item_sotor_empire_weapon_thmace_warrior_priest_002}Two Handed Warrior Priest Hammer" crafting_template="sotor_tor_twohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="39000">
+    <Pieces>
+      <Piece id="sotor_wp_twohanded_hammer_002_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_twohanded_hammer_002_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_thmace_warrior_priest_003" name="{=sotor_item_sotor_empire_weapon_thmace_warrior_priest_003}Two Handed Warrior Priest Hammer" crafting_template="sotor_tor_twohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="39000">
+    <Pieces>
+      <Piece id="sotor_wp_twohanded_hammer_003_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_wp_twohanded_hammer_003_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <Item id="sotor_empire_weapon_shield_warrior_priest_001" name="{=sotor_item_sotor_empire_weapon_shield_warrior_priest_001}Warrior Priest Shield" body_name="bo_cap_empire_warrior_priest_shield_001" shield_body_name="bo_empire_warrior_priest_shield_001" recalculate_body="false" mesh="empire_warrior_priest_shield_001" using_tableau="false" weight="5.6" appearance="1.1" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="8" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.0,0.0,0.0" rotation="5.0,15.0,40.0" physics_material="wood_shield" weapon_length="60" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="520">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_empire_weapon_shield_warrior_priest_002" name="{=sotor_item_sotor_empire_weapon_shield_warrior_priest_002}Warrior Priest Shield" body_name="bo_cap_empire_warrior_priest_shield_002" shield_body_name="bo_empire_warrior_priest_shield_002" recalculate_body="false" mesh="empire_warrior_priest_shield_002" using_tableau="false" weight="5.6" appearance="1.1" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="8" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.0,0.0,0.0" rotation="5.0,15.0,40.0" physics_material="wood_shield" weapon_length="60" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="520">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_empire_weapon_shield_warrior_priest_003" name="{=sotor_item_sotor_empire_weapon_shield_warrior_priest_003}Warrior Priest Shield" body_name="bo_cap_empire_warrior_priest_shield_003" shield_body_name="bo_empire_warrior_priest_shield_003" recalculate_body="false" mesh="empire_warrior_priest_shield_003" using_tableau="false" weight="5.6" appearance="1.1" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="8" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.0,0.0,0.0" rotation="5.0,15.0,40.0" physics_material="wood_shield" weapon_length="60" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="520">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_empire_weapon_shield_warrior_priest_004" name="{=sotor_item_sotor_empire_weapon_shield_warrior_priest_004}Warrior Priest Shield" body_name="bo_cap_empire_warrior_priest_shield_004" shield_body_name="bo_empire_warrior_priest_shield_004" recalculate_body="false" mesh="empire_warrior_priest_shield_004" using_tableau="false" weight="5.6" appearance="1.1" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="8" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.0,0.0,0.0" rotation="5.0,15.0,40.0" physics_material="wood_shield" weapon_length="60" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="520">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_empire_weapon_shield_warrior_priest_005" name="{=sotor_item_sotor_empire_weapon_shield_warrior_priest_005}Warrior Priest Shield" body_name="bo_cap_empire_warrior_priest_shield_005" shield_body_name="bo_empire_warrior_priest_shield_005" recalculate_body="false" mesh="empire_warrior_priest_shield_005" using_tableau="false" weight="5.6" appearance="1.1" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="8" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.0,0.0,0.0" rotation="5.0,15.0,40.0" physics_material="wood_shield" weapon_length="60" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="520">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_empire_body_armor_volkmar" name="{=sotor_item_sotor_empire_body_armor_volkmar}Grand Lector&#x27;s Armor" mesh="empire_volkmar_body" weight="9.6" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="102000">
+    <ItemComponent>
+      <Armor body_armor="60" leg_armor="22" arm_armor="20" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_arm_gauntlet_volkmar" name="{=sotor_item_sotor_empire_arm_gauntlet_volkmar}Grand Lector&#x27;s Gauntlets" mesh="empire_volkmar_gauntlets" weight="1.5" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="38000">
+    <ItemComponent>
+      <Armor arm_armor="38" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_leg_boots_volkmar" name="{=sotor_item_sotor_empire_leg_boots_volkmar}Grand Lector&#x27;s Boots" mesh="empire_volkmar_boots" weight="3.5" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="35000">
+    <ItemComponent>
+      <Armor leg_armor="35" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_volkmar" name="{=sotor_item_sotor_empire_shoulder_pauldron_volkmar}Grand Lector&#x27;s Shoulders" mesh="empire_volkmar_shoulders" weight="4.9" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="28000">
+    <ItemComponent>
+      <Armor body_armor="20" arm_armor="8" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="true" />
+  </Item>
+  <CraftedItem id="sotor_empire_weapon_staff_volkmar" name="{=sotor_item_sotor_empire_weapon_staff_volkmar}Grand Lector&#x27;s Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="58800">
+    <Pieces>
+      <Piece id="sotor_volkmar_staff_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_volkmar_staff_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+
+  <Item id="sotor_empire_body_armor_tracker_001" name="{=sotor_item_sotor_empire_body_armor_tracker_001}Armored Leathers" mesh="empire_tracker_body_001" weight="6.7" appearance="1" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="26600">
+    <ItemComponent>
+      <Armor body_armor="22" leg_armor="10" arm_armor="6" covers_body="true" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_master_engineer_001" name="{=sotor_item_sotor_empire_leg_boots_master_engineer_001}Master Engineer Boots" mesh="empire_master_engineer_001_boots" weight="1" appearance="0.5" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="1800">
+    <ItemComponent>
+      <Armor leg_armor="10" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_greatsword_002" name="{=sotor_item_sotor_empire_shoulder_pauldron_greatsword_002}Empire Pauldron" mesh="empire_greatsword_shoulder_002" weight="3.5" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="14000">
+    <ItemComponent>
+      <Armor body_armor="8" arm_armor="6" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_head_helm_sallet_001" name="{=sotor_item_sotor_empire_head_helm_sallet_001}Sallet" mesh="sallet_base" weight="4.5" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="24000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="48" hair_cover_type="all" beard_cover_type="all" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_head_helm_sallet_002" name="{=sotor_item_sotor_empire_head_helm_sallet_002}Sallet no visor" mesh="sallet_no_visor" weight="4.5" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="22000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="44" hair_cover_type="all" beard_cover_type="type3" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_body_armor_pistolier_001" name="{=sotor_item_sotor_empire_body_armor_pistolier_001}Empire Medium Breastplate" mesh="empire_pistolier_armor_001_body" weight="8" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="50000">
+    <ItemComponent>
+      <Armor body_armor="32" leg_armor="8" arm_armor="10" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_body_armor_pistolier_002" name="{=sotor_item_sotor_empire_body_armor_pistolier_002}Empire Medium Breastplate" mesh="empire_pistolier_armor_002_body" weight="8" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="50000">
+    <ItemComponent>
+      <Armor body_armor="32" leg_armor="8" arm_armor="10" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_general_002" name="{=sotor_item_sotor_empire_shoulder_pauldron_general_002}Empire General's Cape" mesh="empire_general_002_shoulder" weight="5.3" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="28000">
+    <ItemComponent>
+      <Armor body_armor="18" arm_armor="10" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_plate_001" name="{=sotor_item_sotor_empire_leg_boots_plate_001}Plate Boots" mesh="plateboot" weight="1.8" appearance="3" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="28000">
+    <ItemComponent>
+      <Armor leg_armor="28" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_empire_body_armor_free_company_001" name="{=sotor_item_sotor_empire_body_armor_free_company_001}Free Company Breastplate" mesh="empire_free_company_armor" weight="11.3" appearance="1" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="7600">
+    <ItemComponent>
+      <Armor body_armor="26" leg_armor="6" arm_armor="6" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_halberdier_001" name="{=sotor_item_sotor_empire_shoulder_pauldron_halberdier_001}Empire Halberdier Shoulder" mesh="empire_halberdier_shoulders_001" weight="4.5" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="8000">
+    <ItemComponent>
+      <Armor body_armor="8" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <CraftedItem id="sotor_empire_weapon_rapier_005" name="{=sotor_item_sotor_empire_weapon_rapier_005}Empire Rapier" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="4200">
+    <Pieces>
+      <Piece id="sotor_empire_rapier_005_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_rapier_005_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_empire_rapier_005_guard" Type="Guard" scale_factor="100" />
+      <Piece id="sotor_empire_rapier_005_pommel" Type="Pommel" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_thsword_greatsword_001" name="{=sotor_item_sotor_empire_weapon_thsword_greatsword_001}Empire Greatsword" crafting_template="sotor_tor_twohandedswords_template" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_empire_greatsword_001_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_001_hilt" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_001_guard" Type="Guard" />
+      <Piece id="sotor_empire_greatsword_001_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_thsword_greatsword_002" name="{=sotor_item_sotor_empire_weapon_thsword_greatsword_002}Empire Greatsword" crafting_template="sotor_tor_twohandedswords_template" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_empire_greatsword_002_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_002_hilt" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_002_guard" Type="Guard" />
+      <Piece id="sotor_empire_greatsword_002_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+</Items>

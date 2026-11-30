@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_empire_head_hat_marius_leitdorf" name="{=sotor_item_sotor_empire_head_hat_marius_leitdorf}Averland General Hat" mesh="empire_marius_hat" weight="3.3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="7000">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="20" hair_cover_type="type2" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_count_coat" name="{=sotor_item_sotor_count_coat}Black and Crimson Coat" mesh="sotor_count_coat" weight="2.7" appearance="1" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture">
+    <ItemComponent>
+      <Armor body_armor="6" leg_armor="3" arm_armor="3" has_gender_variations="false" covers_body="true" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_woodsman_001" name="{=sotor_item_sotor_empire_head_hat_woodsman_001}Leather Brimmed Hat" mesh="empire_hat_005" weight="0.6" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2800">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="8" hair_cover_type="type1" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_cloth_smith_001" name="{=sotor_item_sotor_empire_body_cloth_smith_001}Smith Cloth" mesh="empire_blacksmith_001_body" weight="0.9" appearance="1" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="5250">
+    <ItemComponent>
+      <Armor body_armor="10" leg_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_gauntlet_smith_001" name="{=sotor_item_sotor_empire_arm_gauntlet_smith_001}Smith Gloves" mesh="empire_blacksmith_001_gloves" weight="0.5" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="7000">
+    <ItemComponent>
+      <Armor arm_armor="10" modifier_group="leather" material_type="Leather" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" Stealth="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_smith_001" name="{=sotor_item_sotor_empire_leg_boots_smith_001}Smith Boots" mesh="empire_blacksmith_001_boots" weight="0.9" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5600">
+    <ItemComponent>
+      <Armor leg_armor="8" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" Stealth="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_witch_hunter_001" name="{=sotor_item_sotor_empire_head_hat_witch_hunter_001}Witch Hunter Hat" mesh="empire_witch_hunter_hat_001" weight="0.8" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="1190">
+    <ItemComponent>
+      <Armor modifier_group="leather" material_type="Leather" head_armor="17" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_gravemoot_juice" name="{=sotor_item_sotor_gravemoot_juice}Juice" mesh="sotor_potion_juice" weight="0.5" item_category="jewelry" Type="Goods" is_merchandise="false" value="1000">
+    <Flags Civilian="false" />
+  </Item>
+
+  <CraftedItem id="sotor_gravemoot_nehushtan" name="{=sotor_item_sotor_gravemoot_nehushtan}Nehushtan" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="60000">
+    <Pieces>
+      <Piece id="sotor_exiled_wizard_dragon_staff_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_exiled_wizard_dragon_staff_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+
+  <Item id="sotor_gravemoot_captain_torch" name="{=ErOLa263}Torch" is_merchandise="false" body_name="bo_mace_a" recalculate_body="true" mesh="torch_g" culture="Culture.empire" value="4" weight="0.2" Type="OneHandedWeapon" item_holsters="sword_left_hip">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedSword" weapon_balance="100" thrust_speed="78" speed_rating="97" physics_material="wood_weapon" missile_speed="0" weapon_length="65" thrust_damage="1" thrust_damage_type="Blunt" swing_damage="1" swing_damage_type="Blunt" item_usage="onehanded_block_shield_swing">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags />
+  </Item>
+</Items>

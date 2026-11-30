@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+  <NPCCharacter id="sotor_troll" is_hidden_encyclopedia="true" default_group="Infantry" level="46" name="{=sotor_troop_sotor_troll}Troll"
+                occupation="Soldier" race="sotor_troll" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_troll" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="270" />
+      <skill id="OneHanded" value="270" />
+      <skill id="TwoHanded" value="280" />
+      <skill id="Polearm" value="90" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_greenskin_weapon_club_troll_001" />
+        <equipment slot="Body" id="Item.sotor_greenskin_body_armour_troll_001" />
+        <equipment slot="Gloves" id="Item.sotor_greenskin_bracers_troll_001" />
+        <equipment slot="Leg" id="Item.sotor_greenskin_leg_boots_troll_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

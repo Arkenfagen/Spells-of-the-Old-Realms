@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+
+  <NPCCharacter id="sotor_vampire_countess"
+                is_hidden_encyclopedia="true"
+                is_female="true"
+                default_group="Infantry"
+                level="30"
+                name="{=sotor_troop_sotor_vampire_countess}The Countess"
+                occupation="Soldier"
+                race="sotor_vampire"
+                culture="Culture.sotor_vampires">
+    <face>
+      <BodyProperties version="4" age="28" weight="0.4" build="0.4" key="0005600E52FC0017C868A17A8CE9A27853775886D8FB72469D46E8B96B48C576013776130362978500000000000000000000000000000000000000004E6C1003" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="220" />
+      <skill id="Charm" value="250" />
+      <skill id="Roguery" value="220" />
+      <skill id="Athletics" value="200" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_001" />
+        <equipment slot="Item1" id="Item.sotor_vc_weapon_shield_vampire_009" />
+        <equipment slot="Head" id="Item.sotor_countess_hair_helm" />
+        <equipment slot="Body" id="Item.sotor_vc_body_armor_vampire_lord_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_vampire_lord_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_vampire_lord_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vampire_lord_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_001" />
+        <equipment slot="Head" id="Item.sotor_countess_hair_helm" />
+        <equipment slot="Body" id="Item.sotor_vc_body_armor_vampire_lord_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_vampire_lord_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_vampire_lord_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vampire_lord_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_vampire_rowan"
+                is_hidden_encyclopedia="true"
+                default_group="Infantry"
+                level="26"
+                name="{=sotor_troop_sotor_vampire_rowan}Ser Rowan"
+                occupation="Soldier"
+                race="sotor_vampire"
+                culture="Culture.sotor_vampires">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <Traits>
+      <Trait id="Valor" value="2" />
+      <Trait id="Honor" value="1" />
+      <Trait id="Generosity" value="1" />
+      <Trait id="Calculating" value="-2" />
+    </Traits>
+    <skills>
+      <skill id="OneHanded" value="200" />
+      <skill id="Athletics" value="220" />
+      <skill id="Riding" value="150" />
+      <skill id="Polearm" value="130" />
+      <skill id="TwoHanded" value="200" />
+      <skill id="Scouting" value="70" />
+      <skill id="Leadership" value="60" />
+      <skill id="Throwing" value="60" />
+      <skill id="Roguery" value="50" />
+      <skill id="Bow" value="40" />
+      <skill id="Medicine" value="40" />
+      <skill id="Tactics" value="30" />
+      <skill id="Crossbow" value="30" />
+      <skill id="Steward" value="30" />
+      <skill id="Crafting" value="30" />
+      <skill id="Charm" value="20" />
+      <skill id="Trade" value="20" />
+      <skill id="Engineering" value="20" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_004" />
+        <equipment slot="Head" id="Item.sotor_vc_head_helm_dh_templar_001" />
+        <equipment slot="Body" id="Item.sotor_vc_body_breastplate_dh_templar_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_dh_templar_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_dh_templar_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vc_dh_templar_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_004" />
+        <equipment slot="Head" id="Item.sotor_vc_head_helm_dh_templar_001" />
+        <equipment slot="Body" id="Item.sotor_vc_body_breastplate_dh_templar_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_dh_templar_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_dh_templar_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vc_dh_templar_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_elder_servant"
+                is_hidden_encyclopedia="true"
+                default_group="Infantry"
+                level="1"
+                name="{=sotor_troop_sotor_elder_servant}Servant"
+                occupation="Townsfolk"
+                culture="Culture.empire">
+    <face>
+      <face_key_template value="BodyProperty.townsman_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.cloth_tunic" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tied_cloth_tunic" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tundra_tunic" />
+        <equipment slot="Leg" id="Item.strapped_leather_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.hemp_tunic" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.burlap_waistcoat" />
+        <equipment slot="Gloves" id="Item.armwraps" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.sackcloth_tunic" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.ragged_robes" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

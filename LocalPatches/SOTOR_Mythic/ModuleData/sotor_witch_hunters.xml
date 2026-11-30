@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+
+  <NPCCharacter id="sotor_wh_retinue" default_group="Ranged" level="16" name="{=sotor_troop_sotor_wh_retinue}Retinue Apprentice" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="Crossbow" value="90" />
+      <skill id="OneHanded" value="50" />
+      <skill id="Athletics" value="50" />
+      <skill id="Riding" value="20" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_wh_retinue_hunter" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_a" />
+        <equipment slot="Item1" id="Item.bolt_e" />
+        <equipment slot="Item2" id="Item.bolt_e" />
+        <equipment slot="Item3" id="Item.sturgia_sword_2_t3" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_woodsman_001" />
+        <equipment slot="Body" id="Item.nordic_sloven_leather" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_a" />
+        <equipment slot="Item1" id="Item.bolt_e" />
+        <equipment slot="Item2" id="Item.bolt_e" />
+        <equipment slot="Item3" id="Item.sturgia_sword_2_t3" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_001" />
+        <equipment slot="Body" id="Item.stitched_leather_vest" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_a" />
+        <equipment slot="Item1" id="Item.bolt_e" />
+        <equipment slot="Item2" id="Item.bolt_e" />
+        <equipment slot="Item3" id="Item.sturgia_sword_2_t3" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_hunter_001" />
+        <equipment slot="Body" id="Item.leather_tunic" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item3" id="Item.sturgia_sword_2_t3" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_woodsman_001" />
+        <equipment slot="Body" id="Item.nordic_sloven_leather" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_retinue_hunter" default_group="Ranged" level="26" name="{=sotor_troop_sotor_wh_retinue_hunter}Retinue Hunter" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="Crossbow" value="140" />
+      <skill id="OneHanded" value="90" />
+      <skill id="Athletics" value="80" />
+      <skill id="Riding" value="40" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_wh_retinue_headhunter" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_d" />
+        <equipment slot="Item1" id="Item.bolt_d" />
+        <equipment slot="Item2" id="Item.bolt_d" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_rapier_005" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_tracker_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_greatsword_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_master_engineer_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_d" />
+        <equipment slot="Item1" id="Item.bolt_d" />
+        <equipment slot="Item2" id="Item.bolt_d" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_rapier_005" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_witch_hunter_001" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_master_engineer_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_d" />
+        <equipment slot="Item1" id="Item.bolt_d" />
+        <equipment slot="Item2" id="Item.bolt_d" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_rapier_005" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_001" />
+        <equipment slot="Body" id="Item.banded_leather_over_mail" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_greatsword_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_master_engineer_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_rapier_005" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_tracker_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_greatsword_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_master_engineer_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_retinue_headhunter" default_group="Ranged" level="31" name="{=sotor_troop_sotor_wh_retinue_headhunter}Retinue Headhunter" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="Crossbow" value="190" />
+      <skill id="TwoHanded" value="130" />
+      <skill id="Athletics" value="110" />
+      <skill id="Riding" value="60" />
+    </skills>
+    <upgrade_targets>
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_f" />
+        <equipment slot="Item1" id="Item.bolt_c" />
+        <equipment slot="Item2" id="Item.bolt_c" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_thsword_greatsword_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_sallet_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_pistolier_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_witch_hunter_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_witch_hunter_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_f" />
+        <equipment slot="Item1" id="Item.bolt_c" />
+        <equipment slot="Item2" id="Item.bolt_c" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_thsword_greatsword_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_sallet_002" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_pistolier_002" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_general_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_plate_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.crossbow_f" />
+        <equipment slot="Item1" id="Item.bolt_c" />
+        <equipment slot="Item2" id="Item.bolt_c" />
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_thsword_greatsword_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_sallet_002" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_free_company_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_halberdier_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_plate_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item3" id="Item.sotor_empire_weapon_thsword_greatsword_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_sallet_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_pistolier_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_witch_hunter_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_witch_hunter_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_zealot" default_group="Infantry" level="11" name="{=sotor_troop_sotor_wh_zealot}Zealot" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="60" />
+      <skill id="Athletics" value="50" />
+      <skill id="Riding" value="10" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_wh_templar" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.empire_mace_1_t2" />
+        <equipment slot="Item1" id="Item.battered_kite_shield" />
+        <equipment slot="Head" id="Item.arming_coif" />
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_a" />
+        <equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.vlandia_mace_1_t2" />
+        <equipment slot="Item1" id="Item.flat_heater_shield" />
+        <equipment slot="Head" id="Item.open_padded_coif" />
+        <equipment slot="Body" id="Item.aketon" />
+        <equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.empire_mace_1_t2" />
+        <equipment slot="Item1" id="Item.battered_kite_shield" />
+        <equipment slot="Head" id="Item.arming_coif" />
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_a" />
+        <equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_templar" default_group="Infantry" level="21" name="{=sotor_troop_sotor_wh_templar}Templar" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="110" />
+      <skill id="Athletics" value="80" />
+      <skill id="Riding" value="30" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_wh_warrior_priest" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.vlandia_mace_2_t4" />
+        <equipment slot="Item1" id="Item.heavy_heater_shield" />
+        <equipment slot="Head" id="Item.nasal_helmet_over_laced_coif" />
+        <equipment slot="Body" id="Item.white_coat_over_mail" />
+        <equipment slot="Gloves" id="Item.padded_mitten" />
+        <equipment slot="Leg" id="Item.mail_cavalier_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.empire_mace_3_t4" />
+        <equipment slot="Item1" id="Item.reinforced_kite_shield" />
+        <equipment slot="Head" id="Item.nasal_cervelliere_over_laced_coif" />
+
+        <equipment slot="Body" id="Item.red_coat_over_mail" />
+        <equipment slot="Gloves" id="Item.padded_mitten" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.vlandia_mace_2_t4" />
+        <equipment slot="Item1" id="Item.heavy_heater_shield" />
+        <equipment slot="Head" id="Item.nasal_helmet_over_laced_coif" />
+        <equipment slot="Body" id="Item.white_coat_over_mail" />
+        <equipment slot="Gloves" id="Item.padded_mitten" />
+        <equipment slot="Leg" id="Item.mail_cavalier_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_warrior_priest" default_group="Infantry" level="26" name="{=sotor_troop_sotor_wh_warrior_priest}Warrior Priest" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="160" />
+      <skill id="TwoHanded" value="150" />
+      <skill id="Athletics" value="110" />
+      <skill id="Riding" value="50" />
+    </skills>
+    <upgrade_targets>
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_003" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_004" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_004" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_thmace_warrior_priest_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_thmace_warrior_priest_003" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_001" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_005" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_002" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_003" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_thmace_warrior_priest_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_003" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_warrior_priest_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_warrior_priest_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_warrior_priest_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_warrior_priest_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_inquisitor" default_group="Infantry" level="31" name="{=sotor_troop_sotor_wh_inquisitor}Inquisitor" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="230" />
+      <skill id="Athletics" value="170" />
+      <skill id="Crossbow" value="160" />
+      <skill id="Riding" value="100" />
+      <skill id="Leadership" value="120" />
+    </skills>
+    <upgrade_targets>
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_002" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_witch_hunter_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_witch_hunter_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_witch_hunter_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_witch_hunter_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_warrior_priest_002" />
+        <equipment slot="Item1" id="Item.sotor_empire_weapon_shield_warrior_priest_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_witch_hunter_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_witch_hunter_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_witch_hunter_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_warrior_priest_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_witch_hunter_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_halder" default_group="Infantry" level="36" name="{=sotor_troop_sotor_wh_halder}Anselm Halder" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+
+      <hair_tags>
+        <hair_tag name="Bald" />
+      </hair_tags>
+    </face>
+    <skills>
+      <skill id="Polearm" value="300" />
+      <skill id="TwoHanded" value="300" />
+      <skill id="OneHanded" value="300" />
+      <skill id="Athletics" value="300" />
+      <skill id="Riding" value="150" />
+      <skill id="Leadership" value="250" />
+      <skill id="Tactics" value="200" />
+    </skills>
+    <upgrade_targets>
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_staff_volkmar" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_volkmar" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_volkmar" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_gauntlet_volkmar" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_volkmar" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_staff_volkmar" />
+        <equipment slot="Body" id="Item.sotor_empire_body_armor_volkmar" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_volkmar" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_gauntlet_volkmar" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_volkmar" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wh_flagellant" default_group="Infantry" level="16" name="{=sotor_troop_sotor_wh_flagellant}Flagellant" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+
+      <hair_tags>
+        <hair_tag name="Bald" />
+      </hair_tags>
+    </face>
+    <skills>
+      <skill id="OneHanded" value="110" />
+      <skill id="TwoHanded" value="80" />
+      <skill id="Athletics" value="110" />
+      <skill id="Riding" value="10" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_wh_prophet" />
+    </upgrade_targets>
+    <Equipments>
+
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_flail_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_001" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_003" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_002" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_flail_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_003" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_flail_003" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_001" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_004" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_flail_001" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_003" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_wh_prophet" default_group="Infantry" level="26" name="{=sotor_troop_sotor_wh_prophet}Prophet of Doom" occupation="Soldier" culture="Culture.sotor_witch_hunters" is_hidden_encyclopedia="true">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+
+      <hair_tags>
+        <hair_tag name="Bald" />
+      </hair_tags>
+    </face>
+    <skills>
+      <skill id="OneHanded" value="150" />
+      <skill id="TwoHanded" value="170" />
+      <skill id="Athletics" value="150" />
+      <skill id="Riding" value="20" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_003" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_002" />
+        <equipment slot="Cape" id="Item.sotor_empire_body_yoke_worn_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_002" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_003" />
+        <equipment slot="Cape" id="Item.sotor_empire_body_yoke_worn_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_001" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_004" />
+        <equipment slot="Cape" id="Item.sotor_empire_body_yoke_worn_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_empire_weapon_mace_flagellant_002" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_flagellant_003" />
+        <equipment slot="Body" id="Item.sotor_empire_flagellant_armor_002" />
+        <equipment slot="Cape" id="Item.sotor_empire_body_yoke_worn_002" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_flagellant_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

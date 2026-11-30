@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Monsters>
+  <Monster id="sotor_necrarch" base_monster="human" action_set="as_human_warrior" />
+  <Monster id="sotor_necrarch_child" base_monster="human_child" />
+  <Monster id="sotor_necrarch_settlement" base_monster="sotor_necrarch" walking_speed_limit="1.4">
+    <Flags CanAttack="true" CanDefend="true" CanBeCharged="true" CanClimbLadders="true" CanBeInGroup="true" CanSprint="true" IsHumanoid="true" CanRide="true" CanWieldWeapon="true" CanCrouch="true" />
+  </Monster>
+  <Monster id="sotor_necrarch_settlement_slow" base_monster="sotor_necrarch_settlement" walking_speed_limit="1.1" />
+  <Monster id="sotor_necrarch_settlement_fast" base_monster="sotor_necrarch_settlement" walking_speed_limit="1.6" />
+</Monsters>

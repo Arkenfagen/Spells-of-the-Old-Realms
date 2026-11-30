@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_lich_robe" name="{=sotor_item_sotor_lich_robe}Lich Robe" mesh="necrarch_body_armour_001" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="30000">
+    <ItemComponent>
+      <Armor body_armor="18" leg_armor="14" arm_armor="8" covers_body="false" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_lich_mantle" name="{=sotor_item_sotor_lich_mantle}Lich Mantle" mesh="necrarch_cape_001" weight="1" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="25000">
+    <ItemComponent>
+      <Armor body_armor="18" arm_armor="6" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_lich_robe_ancient" name="{=sotor_item_sotor_lich_robe_ancient}Ancient Lich's Robe" mesh="necrarch_body_armour_001" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="30000">
+    <ItemComponent>
+      <Armor body_armor="18" leg_armor="14" arm_armor="8" covers_body="false" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_lich_mantle_ancient" name="{=sotor_item_sotor_lich_mantle_ancient}Ancient Lich's Mantle" mesh="necrarch_cape_001" weight="1" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="25000">
+    <ItemComponent>
+      <Armor body_armor="18" arm_armor="6" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <CraftedItem id="sotor_ancient_lich_staff" name="{=sotor_item_sotor_ancient_lich_staff}Ancient Lich's Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_magic_orb_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_nm_staff_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+
+  <Item id="sotor_elamite_boots" name="{=sotor_item_sotor_elamite_boots}Elamite Boots" mesh="boot_f" weight="0.6" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="3600">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+</Items>

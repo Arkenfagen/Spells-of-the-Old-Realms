@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<strings>
+  <string id="str_weapon_usage.sotor_TorTrollTwoHandedMace"       text="Two Handed Mace" />
+  <string id="str_weapon_usage.sotor_TorTrollTwoHandedMaceHuman"  text="Two Handed Mace" />
+
+  <string id="str_weapon_usage.sotor_TorFlagellantMace"           text="Mace" />
+  <string id="str_weapon_usage.sotor_TorFlagellantTwoHandedMace"  text="Two Handed Mace" />
+  <string id="str_crafting_template.sotor_tor_flagellant_mace"           text="Flagellant Mace" />
+  <string id="str_crafting_template.sotor_tor_flagellant_twohandedmace"  text="Flagellant Two Handed Mace" />
+</strings>

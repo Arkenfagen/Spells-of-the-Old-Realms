@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<MusicTracks>
+	<MusicTrack
+		id="sotor_tavern_party"
+		event_id="sotor_tavern_party"
+		culture="Culture.sotor_skeleton"
+		location="sotor_gravemoot"
+		tempo="120">
+		<Instruments>
+			<Instrument
+				id="flute" />
+			<Instrument
+				id="oud" />
+			<Instrument
+				id="bodhran" />
+			<Instrument
+				id="dancing" />
+		</Instruments>
+	</MusicTrack>
+
+	<MusicTrack
+		id="sotor_wedding_pyre"
+		event_id="sotor_wedding_pyre"
+		culture="Culture.sotor_skeleton"
+		location="sotor_wedding"
+		tempo="120">
+		<Instruments>
+			<Instrument
+				id="cornu" />
+			<Instrument
+				id="bodhran" />
+		</Instruments>
+	</MusicTrack>
+	<MusicTrack
+		id="sotor_wedding_feast"
+		event_id="sotor_wedding_feast"
+		culture="Culture.sotor_skeleton"
+		location="sotor_wedding"
+		tempo="120">
+		<Instruments>
+			<Instrument
+				id="hurdy_gurdy" />
+			<Instrument
+				id="harp" />
+		</Instruments>
+	</MusicTrack>
+</MusicTracks>

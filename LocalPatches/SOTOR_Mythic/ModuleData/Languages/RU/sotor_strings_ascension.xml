@@ -1,0 +1,1653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/BUTR/Bannerlord.XmlSchemas/master/ModuleLanguage.xsd">
+  <tags>
+    <tag language="Русский" />
+  </tags>
+  <strings>
+
+    <string id="sotor_myth_need_necro" text="Это под силу лишь некроманту." />
+    <string id="sotor_myth_quest_new" text="Новое задание: {TITLE}." />
+    <string id="sotor_myth_power_new" text="Новая Сила: {NAME}." />
+    <string id="sotor_myth_level_mythic" text="Мифический" />
+
+    <string id="sotor_myth_lich_title" text="Путь вознесения" />
+    <string id="sotor_myth_lich_log_calling" text="То, что вы пробудили на алтаре, следит за вами. Отправляйтесь на кладбище любого города и ответьте ему." />
+    <string id="sotor_myth_lich_log_souls" text="Древний лич хочет, чтобы вы принесли в жертву на алтаре {TARGET} пленников." />
+    <string id="sotor_myth_lich_log_lords" text="Принесите в жертву на алтаре {TARGET} лордов, чтобы поднять их верными слугами-нежитью." />
+    <string id="sotor_myth_lich_log_education" text="Древний лич записал вас на занятия для отстающих." />
+    <string id="sotor_myth_lich_log_sanctum" text="Древний лич поручил вам захватить курган некроманта и сделать его своим логовом." />
+    <string id="sotor_myth_lich_log_sanctum_hideout" text="Захватите убежище и сделайте его своим Тайным святилищем. Очистите любое убежище разбойников, и оно ваше." />
+    <string id="sotor_myth_lich_log_phylactery" text="Древний лич вручил вам список покупок, чтобы завершить вашу филактерию." />
+    <string id="sotor_myth_lich_log_wait_chapter" text="Древний лич хочет дочитать свою главу. Вернитесь в Тайное святилище завтра." />
+    <string id="sotor_myth_lich_log_wait_cram" text="Древний лич попросил ещё один день, а потом попросил вас встретиться с ним в ритуальном зале." />
+    <string id="sotor_myth_lich_log_wait_phylactery" text="Древнему личу нужен день, чтобы закончить вашу филактерию. Вернитесь в Тайное святилище завтра." />
+    <string id="sotor_myth_lich_log_spouse" text="Древний лич велел вам принести в жертву филактерии вашу истинную любовь." />
+    <string id="sotor_myth_lich_log_ascension" text="Отправляйтесь в зал филактерии и лягте на алтарь. Там Древний лич оборвёт вашу жизнь, и вы восстанете." />
+    <string id="sotor_myth_lich_log_return" text="Вернитесь к Древнему личу на городское кладбище." />
+    <string id="sotor_myth_lich_log_return_sanctum" text="Вернитесь к Древнему личу в ваше Тайное святилище." />
+    <string id="sotor_myth_lich_log_return_chamber" text="Возвращайтесь к Древнему личу в зал филактерии." />
+    <string id="sotor_myth_lich_end_death" text="Вы умерли, не успев вознестись. Путь оборвался вместе с вами." />
+    <string id="sotor_myth_lich_end_retired" text="Вы удалились от дел, не успев вознестись. Путь оборвался вместе с вами." />
+    <string id="sotor_myth_lich_end_refused" text="Вы отвергли Древнего лича. Путь вознесения закрыт для вас навсегда." />
+    <string id="sotor_myth_lich_end_killed" text="Вы убили Древнего лича. Путь вознесения закрыт для вас навсегда." />
+    <string id="sotor_myth_lich_end_attacked" text="Вы подняли руку на Древнего лича и проиграли. Путь вознесения закрыт для вас навсегда." />
+    <string id="sotor_myth_lich_end_risen" text="Вы умерли на алтаре и восстали личем." />
+    <string id="sotor_myth_sb_lbl_lich" text="Лич:" />
+    <string id="sotor_myth_sb_val_lich" text="+{WINDS}% Ветров · +{RAISE}% подъём мёртвых · +{BONES}% здоровья скелетов" />
+    <string id="sotor_myth_sb_lbl_powers" text="Слоты сил:" />
+    <string id="sotor_myth_sb_val_powers" text="{COUNT}" />
+    <string id="sotor_myth_sb_lbl_undead" text="Нежить:" />
+    <string id="sotor_myth_sb_val_undead" text="сопротивление святости -{HOLY}%, огню -{FIRE}%" />
+    <string id="sotor_myth_sb_lbl_elite_caster" text="Элитный заклинатель:" />
+    <string id="sotor_myth_sb_lbl_legendary_caster" text="Легендарный заклинатель:" />
+    <string id="sotor_myth_sb_val_battle_winds" text="+{WINDS} Ветров в секунду в бою" />
+    <string id="sotor_myth_sb_lbl_skeleton" text="Скелет:" />
+    <string id="sotor_myth_sb_val_skeleton" text="+{HEALTH}% здоровья · сопротивление физическому +{PHYS}%" />
+    <string id="sotor_myth_lich_calling_title" text="Зов" />
+    <string id="sotor_myth_lich_calling" text="Лорд замирает на алтаре, и воздух холодеет. Вы что-то пробудили, и теперь оно следит за вами. Отправляйтесь на городское кладбище и ответьте ему." />
+    <string id="sotor_myth_lich_execution_title" text="Древний лич обрывает вашу жизнь" />
+    <string id="sotor_myth_lich_execution_rise" text="Восстать" />
+    <string id="sotor_myth_lich_gift" text="Ах да, чуть не забыл. Вижу, ты начинаешь осваиваться в некромантии, так что вот тебе маленькая хитрость на случай, когда Ветры иссякнут. Направь силу собственной души во Взрыв агонии. Чем темнее душа, тем сильнее взрыв. Он не только разорвёт твоих врагов, но и втянет Ветры обратно в тебя и восполнит твой запас. Ты найдёшь его среди Сил в книге заклинаний." />
+
+    <string id="sotor_myth_lich_accept" text="Научи меня." />
+    <string id="sotor_myth_lich_accepted" text="Чудесно. Из этого выйдет прекрасная история, право." />
+    <string id="sotor_myth_lich_fight" text="Я уложу тебя обратно в землю, где тебе и место!" />
+    <string id="sotor_myth_lich_fight_npc" text="Правда? Какой неожиданный поворот!" />
+    <string id="sotor_myth_lich_fight_warn" text="О, бедное безмозглое создание. Вы, смертные, так спешите выбросить ту жалкую жизнь, что у вас есть. Бросишь мне вызов, и твоя душа станет моей." />
+    <string id="sotor_myth_lich_meet1" text="А, так это ты принёс в жертву на моём алтаре тот кусок мяса, чтобы пробудить меня. Что ж, смертный, говори, чего желаешь, и побыстрее. Но предупреждаю: не наскучь мне. Я слышал всё это тысячу раз." />
+    <string id="sotor_myth_lich_meet2" text="Постой... ты ведь понятия не имеешь, что натворил, верно? О, как забавно! Скажи, как такое безмозглое создание, как ты, умудрилось прожить так долго?" />
+    <string id="sotor_myth_lich_meet3" text="Ты меня забавляешь, маленький герой. К тому же я так давно не разминал эти старые кости. Как насчёт того, чтобы я научил тебя ходить среди мёртвых, как хожу я? Или ты предпочтёшь вернуться в свой драгоценный мир живых и продолжить своё... угасание?" />
+    <string id="sotor_myth_lich_p_so_be_it" text="Да будет так." />
+    <string id="sotor_myth_lich_p_sure" text="Я уверен." />
+    <string id="sotor_myth_lich_p_too_soon" text="Нет. Я поторопился." />
+    <string id="sotor_myth_lich_reconsider" text="Неужели я чую проблеск мудрости? Хм. Предложение всё ещё в силе." />
+    <string id="sotor_myth_lich_refuse" text="Нет, я не желаю иметь с тобой ничего общего." />
+    <string id="sotor_myth_lich_refuse_sure" text="Правда? Большинство некромантов отрубили бы себе и руки, и ноги за то, что я предлагаю тебе даром, а некоторые и вправду отрубили. Ты совершенно уверен?" />
+    <string id="sotor_myth_lich_refused" text="Как досадно. Что ж, ступай, смертный. Могила терпелива и рано или поздно найдёт тебя. Я же терпением не отличаюсь. Больше меня не призывай." />
+    <string id="sotor_myth_lich_won" text="Древний лич рассыпается прахом и старыми костями. То, что звало вас, затихло." />
+    <string id="sotor_myth_lich_won_title" text="Древний лич" />
+
+    <string id="sotor_myth_lich_q1_1" text="Похоже, тебе нравится приносить в жертву себе подобных. Хорошо, эта черта сослужит тебе добрую службу, мой маленький главный герой. Но такая небрежная растрата душ просто кощунство, не находишь?" />
+    <string id="sotor_myth_lich_q1_2" text="Скорми алтарю достаточно душ, и их остатки сгустятся в призрака, который будет сеять хаос среди твоих врагов на поле боя. Чем сильнее души, тем сильнее призрак! А теперь ступай и приведи толпу пленников для жертвоприношения. Пока ограничься простыми солдатами, чтобы набить руку." />
+    <string id="sotor_myth_lich_q1_3" text="Ну же, раздобудь несколько пленников. Сойдут любые, правда." />
+    <string id="sotor_myth_lich_lord_master" text="...Хозяин?" />
+    <string id="sotor_myth_lich_q2_1" text="Уже закончил? Как раз вовремя, у меня для тебя сюрприз. Это твой старый друг, вернувшийся из могилы и готовый служить. Будто {?LORD.GENDER}она никуда и не уходила{?}он никуда и не уходил{\?}. Ну же, поздоровайся." />
+    <string id="sotor_myth_lich_q2_2" text="Не стесняйся, иди поздоровайся." />
+    <string id="sotor_myth_lich_q2_3" text="Обычная нежить теряет большую часть рассудка при превращении. Но сильная душа сохраняет ясность ума, хотя {?LORD.GENDER}её{?}его{\?} прежние клятвы верности теперь утрачены. {?LORD.GENDER}Она{?}Он{\?} в твоём распоряжении. А теперь твой черёд. Захвати нескольких лордов с нужными тебе талантами, приведи их к алтарю, и я покажу тебе, как их переписать." />
+    <string id="sotor_myth_lich_q2_4" text="Как продвигается охота на лордов, смертный? Уверен, ты найдёшь нескольких. Не знай я лучше, сказал бы, что они растут на деревьях." />
+    <string id="sotor_myth_lich_packing" text="Ступай, мне нужно разобрать книги, что копились веками. Я скоро буду." />
+    <string id="sotor_myth_lich_q3_1" text="Собрал свою труппу, да? Хорошо. Знаешь, это старое кладбище начинает надоедать. Каждому порядочному личу нужно порядочное логово, и, к счастью, я нашёл подходящее место." />
+    <string id="sotor_myth_lich_q3_2" text="Вот где находится курган некроманта неподалёку. Этот глупец уже сделал за нас всю тяжёлую работу. Сбегай и захвати его, ладно? Может, заодно уговоришь его служить тебе. Для такого могучего героя, как ты, это не составит труда." />
+    <string id="sotor_myth_lich_q3_3" text="Ты захватил курган? Прелестно. Я соберу вещи и встречу тебя там. Надеюсь, там найдётся библиотека, мне нужно тихое место для чтения." />
+    <string id="sotor_myth_lich_q3_wait" text="Всё ещё без кургана? Логово некроманта найти нетрудно, просто иди на запах." />
+    <string id="sotor_myth_lich_p_gy_who" text="Кто ты на самом деле?" />
+    <string id="sotor_myth_lich_a_gy_who" text="Тот, у кого есть дела поважнее, чем болтать с мясом. Жертвы, будь {?PLAYER.GENDER}так любезна{?}так любезен{\?}." />
+    <string id="sotor_myth_lich_a_gy_who_3" text="Тот, у кого есть дела поважнее, чем болтать с мясом. Курган, будь {?PLAYER.GENDER}так любезна{?}так любезен{\?}." />
+    <string id="sotor_myth_lich_p_gy_why" text="Почему я?" />
+    <string id="sotor_myth_lich_a_gy_why" text="Потому что ты забавное маленькое создание. И лучше бы так всё и оставалось, не находишь?" />
+
+    <string id="sotor_servant_name_master" text="Мастер-некромант" />
+    <string id="sotor_servant_name_servant" text="Некромант-слуга" />
+    <string id="sotor_servant_name_real" text="Стефано" />
+    <string id="sotor_servant_claim_door" text="Гости! Спускайтесь, спускайтесь, в моём кургане места хватит на всех." />
+    <string id="sotor_servant_claim_meet" text="Ещё один? Прошлой весной деревня прислала мне жреца, теперь он подпирает мою восточную стену." />
+    <string id="sotor_servant_claim_bark_1" text="Мои детки! Вы хоть представляете, сколько времени уходит, чтобы подобрать две парные бедренные кости?" />
+    <string id="sotor_servant_yield_1" text="О, чудесно, {?PLAYER.GENDER}та самая, что вышибла{?}тот самый, что вышиб{\?} мою дверь. Мало тебе моих сломанных вещей?" />
+    <string id="sotor_servant_yield_p_serve" text="Служи мне." />
+    <string id="sotor_servant_yield_serve" text="Служить тебе? Я уж скорее послужу тому, кто тебя прислал." />
+    <string id="sotor_servant_yield_p_lich" text="Сюда въезжает лич." />
+    <string id="sotor_servant_yield_lich" text="Настоящий лич? С мантией и посохом, а не какой-нибудь деревенский колдун, который себя запустил?" />
+    <string id="sotor_servant_yield_p_real" text="Настоящий." />
+    <string id="sotor_servant_yield_stay" text="Тогда я остаюсь, кто-то же здесь должен знать, что где лежит." />
+    <string id="sotor_servant_yield_p_bye" text="Я ухожу." />
+    <string id="sotor_servant_yield_bye" text="Закрой за собой дверь, вернее, то, что от неё осталось." />
+    <string id="sotor_servant_yield_again" text="Опять ты? Так придёт твой лич или нет?" />
+    <string id="sotor_servant_meet_1" text="Мило? В эту комнату ушло девять лет моей жизни!" />
+    <string id="sotor_servant_meet_2" text="Оно что-то сказало? А, прежний жилец, я о тебе совсем забыл." />
+    <string id="sotor_servant_meet_3" text="Я, с вашего позволения, мастер-некромант, и зовут меня Сте..." />
+    <string id="sotor_servant_meet_4" text="Стив! Уверен, ты был превосходным мастером, Стив. А теперь пол, будь любезен, он грязный." />
+    <string id="sotor_servant_meet_5" text="...Я не Стив." />
+    <string id="sotor_servant_meet_6" text="Не устраивайся поудобнее, {?PLAYER.GENDER}студентка{?}студент{\?}. Разбудить его ты, может, и {?PLAYER.GENDER}успела{?}успел{\?} раньше, но курган мой, так что старший ученик здесь я." />
+    <string id="sotor_servant_hello" text="А, это ты. Только быстро, {?PLAYER.GENDER}студентка{?}студент{\?}, у меня ещё весь восточный зал не убран." />
+    <string id="sotor_servant_rival_1" text="Сегодня он заговорил со мной дважды, так что я практически его любимчик." />
+    <string id="sotor_servant_rival_2" text="Когда он наконец положит кого-нибудь на тот алтарь, это будет его ученик номер один. Я." />
+    <string id="sotor_servant_rival_3" text="Он зовёт деревенских мешками с мясом, так что я тоже стал звать их мешками с мясом." />
+    <string id="sotor_servant_wait_2" text="Это роман про лича, и он с самого завтрака выкрикивает ему советы." />
+    <string id="sotor_servant_cram_1" text="Мастер-лич со вчерашнего дня сидит за теми дверями с моим ключом, и время от времени там что-то бабахает." />
+    <string id="sotor_servant_s5_reveal" text="Ошибки новичка? Он три дня читал роман, а потом отдал мой сосуд тебе." />
+    <string id="sotor_servant_s5_wait" text="Он заперся с твоим сосудом в моём ритуальном зале и с полудня напевает одни и те же четыре ноты." />
+    <string id="sotor_servant_finish_1" text="Я мог бы подсказать ему, какая руна берёт варпкамень, а какая янтарь, но он не спрашивал, а стучаться я не стану." />
+    <string id="sotor_servant_s6_1" text="Свадьба, в моём ритуальном зале, и я должен сделать из него часовню при помощи двенадцати свечей и козьего черепа." />
+    <string id="sotor_servant_s6_after_wed" text="Вино, говорит он, а оно въелось прямо в затирку." />
+    <string id="sotor_servant_s6_after_kill" text="Я столько летучих мышей выдрессировал, а свадьбы так и не было." />
+    <string id="sotor_servant_s7_1" text="Он сделает это для тебя, на моём алтаре, а всякий раз, как я спрашивал, он отвечал, что пора бы помыть пол." />
+    <string id="sotor_servant_s7_2" text="Если что-то пойдёт не так, мне велено тебя замести, он мне даже выдал метлу поменьше." />
+    <string id="sotor_servant_p_can" text="Что ты можешь для меня сделать?" />
+    <string id="sotor_servant_a_can" text="Смотря что тебе нужно, {?PLAYER.GENDER}студентка{?}студент{\?}." />
+    <string id="sotor_servant_p_task" text="Есть совет по моему заданию?" />
+    <string id="sotor_servant_task_s4" text="Совет {?PLAYER.GENDER}сопернице{?}сопернику{\?}? Ладно, а то ведь пойдёшь донимать его." />
+    <string id="sotor_servant_p_hint_spells" text="Где учиться заклинаниям?" />
+    <string id="sotor_servant_a_hint_spells" text="Запри волшебника в своих темницах, и рано или поздно он обменяет тебе заклинание на ключ." />
+    <string id="sotor_servant_p_hint_enchants" text="А зачарования?" />
+    <string id="sotor_servant_a_hint_enchants" text="Книги. Купи их в квартале зачарователя или забери у побеждённого лорда, а от чтения книга не расходуется, так что потом её можно продать." />
+    <string id="sotor_servant_p_hint_scrolls" text="А свитки?" />
+    <string id="sotor_servant_a_hint_scrolls" text="Разграбь город, тут он хотя бы прав. Городская библиотека даёт двадцать или тридцать, а замок всего десять." />
+    <string id="sotor_servant_task_s5" text="Про мой сосуд? Тогда спрашивай, я знаю его лучше вас обоих." />
+    <string id="sotor_servant_p_hint_items" text="Где найти зачарованные предметы?" />
+    <string id="sotor_servant_a_hint_items" text="Ты {?PLAYER.GENDER}выучила{?}выучил{\?} для него двадцать зачарований, вот и отнеси меч в квартал зачарователя и зачаруй его своими руками. Да и с любого побеждённого может выпасть хорошая вещица." />
+    <string id="sotor_servant_p_hint_reagents" text="Где мне достать реагенты?" />
+    <string id="sotor_servant_a_hint_reagents" text="Больше всего тебе не хватает {REAGENT}, а это водится в {TERRAIN}." />
+    <string id="sotor_servant_reagent_amber" text="янтаря" />
+    <string id="sotor_servant_reagent_gems" text="драгоценных камней" />
+    <string id="sotor_servant_reagent_dust" text="варпкамня" />
+    <string id="sotor_servant_reagent_water" text="святой воды" />
+    <string id="sotor_servant_reagent_blood" text="драконьей крови" />
+    <string id="sotor_servant_terrain_amber" text="лесах" />
+    <string id="sotor_servant_terrain_gems" text="пустыне" />
+    <string id="sotor_servant_terrain_dust" text="степи" />
+    <string id="sotor_servant_terrain_water" text="снегах или в открытом море" />
+    <string id="sotor_servant_terrain_blood" text="кошельках лордов" />
+    <string id="sotor_servant_p_hint_disenchant" text="А если мне не хватит?" />
+    <string id="sotor_servant_a_hint_disenchant" text="Чего-то не хватает? Разбери лишнюю вещь в квартале зачарователя, и половина того, что в неё ушло, вернётся." />
+    <string id="sotor_servant_p_hint_dragon" text="Где мне достать драконью кровь?" />
+    <string id="sotor_caliban_sv_dragon" text="Никакого дракона в лорде нет, {?PLAYER.GENDER}студентка{?}студент{\?}. Драконья кровь у него в кошельке, а в кошелёк его ты, будь у тебя хоть капля ума, уже {?PLAYER.GENDER}залезла{?}залез{\?}." />
+    <string id="sotor_servant_task_s6" text="Свадьбы не по моей части, я отвечаю только за летучих мышей." />
+    <string id="sotor_servant_task_s7" text="Ложись, когда велит, и не шевелись, он не выносит, когда ёрзают." />
+    <string id="sotor_servant_task_none" text="Заданий больше нет, теперь, видимо, приказы раздаёшь ты." />
+    <string id="sotor_servant_p_sanctum" text="Как здесь всё устроено?" />
+    <string id="sotor_servant_a_sanctum" text="Разумный вопрос, для разнообразия." />
+    <string id="sotor_servant_p_dead" text="Как здесь устроены мертвецы?" />
+    <string id="sotor_servant_a_dead_1" text="У этого кургана свой гарнизон мертвецов. Каждую неделю я выкапываю из старых могил ещё нескольких и собираю их обратно." />
+    <string id="sotor_servant_a_dead_2" text="Я муштрую их каждый день, пока они не поймут, каким концом меча тыкать в людей. Потом доверяю им снаряжение получше. Оставляй у меня и своих мертвецов, я погоняю их вместе с остальными." />
+    <string id="sotor_servant_p_altar" text="Как работает алтарь?" />
+    <string id="sotor_servant_a_altar_1" text="Душа стоит столько же, сколько стоил человек, так что новобранец даёт одну, а ветеран пять. Мой алтарь просит за Сонм духов {HOST} душ, а городское кладбище {GRAVE}, потому что свой я построил как следует." />
+    <string id="sotor_servant_a_altar_2" text="Призраки разборчивее. Могильному призраку нужно {CAIRN} душ солдат третьего ранга и выше, проклятому призраку {HEX} душ от пятого, а что алтарь не может пустить в дело, возвращается в твои темницы." />
+    <string id="sotor_servant_p_prisoners" text="Какие пленники лучше всего?" />
+    <string id="sotor_servant_a_prisoners" text="Лучшие, каких сумеешь поймать. На алтаре рыцарь стоит пятерых новобранцев, а разбойники — дешёвые души, которых никто не хватится." />
+    <string id="sotor_servant_p_lords" text="А лорды?" />
+    <string id="sotor_servant_a_lords" text="По одному за раз, и он встаёт твоим, почти не растеряв ума, так что выбирай лорда по тому, в чём он хорош. Или отдай его постояльцу, если тебе больше нужен урок." />
+    <string id="sotor_servant_p_doors" text="Что за большими дверями?" />
+    <string id="sotor_servant_a_doors_1" text="Ритуальный зал." />
+    <string id="sotor_servant_a_doors_2" text="Мастер-лич велел мне об этом не упоминать, так что я не стану упоминать, что я там строил. И у кого теперь мой ключ." />
+    <string id="sotor_servant_p_doors_hint" text="Даже не намекнёшь?" />
+    <string id="sotor_servant_a_doors_hint" text="Ладно. Что бы он там ни строил, начал это я." />
+    <string id="sotor_servant_p_riddle_yes" text="Да." />
+    <string id="sotor_servant_p_riddle_no" text="Нет." />
+    <string id="sotor_servant_p_vessel" text="Как работает сосуд?" />
+    <string id="sotor_servant_a_vessel" text="Варпкамень держит душу, а руны не дают ей улизнуть. Я вырезал их четыреста штук вручную, а он называет это работой новичка." />
+    <string id="sotor_servant_p_mistakes" text="Какие ошибки новичка ты допустил?" />
+    <string id="sotor_servant_a_mistakes" text="Он мне не говорит, мол, я их только снова наделаю." />
+    <string id="sotor_servant_a_doors_risen" text="Теперь там твоя филактерия, и раз в неделю он велит мне смахивать с неё пыль, очень бережно." />
+    <string id="sotor_servant_p_self" text="Расскажи о себе." />
+    <string id="sotor_servant_a_self" text="Наконец-то хоть кто-то спросил." />
+    <string id="sotor_servant_p_name" text="Как тебя зовут?" />
+    <string id="sotor_servant_a_name" text="Наконец-то! Меня зовут..." />
+    <string id="sotor_servant_a_name_mort" text="Стивен, чаю." />
+    <string id="sotor_servant_a_name_cage" text="Поварёнок! Поварёнок, мы голодные!" />
+    <string id="sotor_servant_p_why" text="Почему ты ему служишь?" />
+    <string id="sotor_servant_a_why" text="Я сам решил ему служить, да будет тебе известно, это называется карьерный шаг. Я впустил твой сброд только затем, чтобы мою работу увидел настоящий лич." />
+    <string id="sotor_servant_p_lost" text="Ты мне проиграл." />
+    <string id="sotor_servant_a_lost" text="Я не проиграл, я сдался, это разные вещи. Не сдайся я, ты бы сейчас {?PLAYER.GENDER}подпирала{?}подпирал{\?} мою западную стену." />
+    <string id="sotor_servant_p_promise" text="Он тебе что-нибудь обещал?" />
+    <string id="sotor_servant_a_promise" text="Сказал, что подумает, и вернулся к своей книге." />
+    <string id="sotor_servant_p_liches" text="Какие они, личи?" />
+    <string id="sotor_servant_a_liches" text="Ленивые. Он четвёртый день сидит на одной главе и зовёт меня переворачивать страницы." />
+    <string id="sotor_servant_a_liches_risen" text="Это ты мне скажи, лич тут ты." />
+    <string id="sotor_caliban_sv_p_intro" text="Что это там в клетке?" />
+    <string id="sotor_caliban_sv_intro" text="Это постоялец. Я поймал его в старой башне на пугало в лордском камзоле, и с тех пор он каждый день просит у меня ужин." />
+    <string id="sotor_caliban_sv_p_why" text="Зачем ты его держишь?" />
+    <string id="sotor_caliban_sv_why" text="Он помнит наизусть каждую книгу, что когда-либо прочёл. Годами учит меня в долг, под лорда, которого я ему обещал и так и не привёл... а как ещё человеку без учителя научиться строить сосуд?" />
+    <string id="sotor_caliban_sv_p_cage" text="Из чего сделана клетка?" />
+    <string id="sotor_caliban_sv_cage" text="Свинец, обработанный варпкамнем, мой собственный рецепт. Сквозь эти прутья не проходит ни одно заклинание, ни туда, ни обратно, так что если тебе интересно, куда делся весь мой варпкамень, он держит его внутри." />
+    <string id="sotor_servant_p_back" text="Неважно." />
+    <string id="sotor_servant_back" text="Что-то ещё, или я могу вернуться к своему полу?" />
+    <string id="sotor_servant_p_bye" text="Можешь мести дальше." />
+    <string id="sotor_servant_bye" text="Я и не переставал." />
+    <string id="sotor_servant_p_got" text="Есть что-нибудь для меня?" />
+    <string id="sotor_servant_a_got" text="Может, и есть, если говорить потише." />
+    <string id="sotor_servant_q_notes_1" text="Свитки? Мои записи и сами по себе заняли бы целую полку, а бездарь, которому я их одолжил, окопался в кургане близ {SETTLEMENT}." />
+    <string id="sotor_servant_q_notes_p_why" text="С чего бы тебе мне помогать?" />
+    <string id="sotor_servant_q_notes_2" text="Помогать тебе? Мои записи встанут на его полку с моим именем на корешке, а ты их только поднесёшь." />
+    <string id="sotor_servant_q_notes_p_ok" text="Я их добуду." />
+    <string id="sotor_servant_q_notes_ok" text="Все до единой, учти, и если он что-нибудь на них пролил, я хочу знать, что именно." />
+    <string id="sotor_servant_q_notes_p_no" text="Не сейчас." />
+    <string id="sotor_servant_q_notes_no" text="Столько ждали, подождут и ещё, полагаю." />
+    <string id="sotor_servant_p_notes" text="Насчёт твоих записей." />
+    <string id="sotor_servant_log_notes" text="Заберите записи вашего слуги из кургана близ {SETTLEMENT}." />
+    <string id="sotor_servant_q_notes_boss" text="Он прислал тебя за своими записями? Ха! Он всегда боялся прийти сам." />
+    <string id="sotor_servant_q_notes_mort" text="Его записи? Я читал его записи, там в основном рисунки, где он сам в виде лича." />
+    <string id="sotor_servant_q_notes_spine" text="Корешком наружу, Мастер-лич, чтобы было видно имя." />
+    <string id="sotor_servant_q_notes_mort_2" text="Конечно, Стефани." />
+    <string id="sotor_servant_p_teach" text="А ты не мог бы меня научить?" />
+    <string id="sotor_servant_a_teach_jab" text="Ха! По пути сюда ты {?PLAYER.GENDER}переломала{?}переломал{\?} половину моих деток, а теперь хочешь уроков? Что ж ты за некромант-недоучка?" />
+    <string id="sotor_servant_a_teach_terms" text="Ладно, но это обойдётся тебе в варпкамень, и чем сложнее заклинание, тем больше банок." />
+    <string id="sotor_servant_p_teach_spell" text="Научи меня заклинанию «{SPELL}»." />
+    <string id="sotor_servant_p_teach_other" text="А другие учения?" />
+    <string id="sotor_servant_a_teach_cage" text="Не моё учение, спроси постояльца. У него есть те, за которые людей сжигают, а платят ему лордами." />
+    <string id="sotor_servant_a_teach_done" text="Это всё, что я знаю, и досталось тебе это за пару банок пыли." />
+    <string id="sotor_servant_teach_ask_title" text="Урок заклинания «{SPELL}»" />
+    <string id="sotor_servant_teach_ask" text="За урок он просит {COST} ед. варпкамня, а у вас с собой {HAVE}." />
+    <string id="sotor_servant_teach_spell_SummonSkeleton" text="Втолкни Дхар в землю и тяни. Любой дурак так умеет, теперь и ты тоже." />
+    <string id="sotor_servant_teach_spell_GraveCall" text="То же, что и поднятие, только глубже, там, где старые солдаты лежат в доспехах. Ты бы {?PLAYER.GENDER}удивилась{?}удивился{\?}, в чём только людей не хоронят." />
+    <string id="sotor_servant_teach_spell_NagashGaze" text="Посмотри на человека и выпусти Дхар через глаза, и он высохнет, как изюм. Я применяю его к тем, кто болтает, пока я работаю." />
+    <string id="sotor_servant_teach_spell_Shadowblood" text="Порежь руку, брось кровь с капелькой Дхара, и она обожжёт того, на кого попадёт. Свою руку, {?PLAYER.GENDER}студентка{?}студент{\?}, а не мою." />
+    <string id="sotor_servant_teach_spell_Morkharn" text="Подыши над своими сломанными мертвецами, и они срастутся обратно, что экономит мне уйму клея." />
+    <string id="sotor_servant_teach_spell_VanHelsDanseMacabre" text="Мертвецы от него становятся быстрыми, быстрее живых, но и рассыпаются от тряски скорее. Подними парочку запасных." />
+    <string id="sotor_servant_teach_spell_WindOfDeath" text="Выпусти его, и он прокатится по полю, а живые просто лягут. Стой за ним, а не в нём." />
+    <string id="sotor_servant_teach_spell_CurseOfYears" text="Произнеси слова, глядя на человека, и на него разом свалятся все годы, что ему причитались. Перед зеркалом не пробуй." />
+    <string id="sotor_servant_q_cache_1" text="Слышал, он дал тебе список покупок для моего сосуда, и ты, полагаю, собираешься заполнить его лавочным янтарём." />
+    <string id="sotor_servant_q_cache_2" text="Под третьей плитой от двери лежат двадцать банок варпкамня и янтаря, и они твои, если ты скажешь для меня одну вещь." />
+    <string id="sotor_servant_q_cache_p_what" text="Что сказать?" />
+    <string id="sotor_servant_q_cache_3" text="Что это мой сосуд." />
+    <string id="sotor_servant_q_cache_p_yes" text="Это твой сосуд." />
+    <string id="sotor_servant_q_cache_yes" text="...Это всё, чего я хотел. Третья плита от двери, и оставь мне одну банку, она мне пригодится." />
+    <string id="sotor_servant_q_cache_p_no" text="Теперь он мой." />
+    <string id="sotor_servant_q_cache_no" text="Тогда они пойдут в мой, а свой набивай лавочным янтарём, мне-то что." />
+    <string id="sotor_servant_q_cache_p_later" text="Дай подумать." />
+    <string id="sotor_servant_q_cache_later" text="Только не думай целый сезон." />
+    <string id="sotor_servant_p_cache" text="Насчёт плиты." />
+    <string id="sotor_servant_q_cache_again" text="Ну? Это мой сосуд или нет?" />
+    <string id="sotor_servant_log_cache" text="Банки вашего слуги отправились в ваш сосуд." />
+    <string id="sotor_servant_q_cache_mort" text="Подержанный варпкамень? А, уборщика, он, полагаю, захочет за это медаль." />
+    <string id="sotor_servant_cache_received" text="{HERO.NAME} {?HERO.GENDER}передала{?}передал{\?} вам {._}{ITEM}{.ap} ({COUNT})." />
+    <string id="sotor_servant_gem_1" text="Ты {?PLAYER.GENDER}забрала{?}забрал{\?} мой сосуд, так что я делаю другой. Мой варпкамень ушёл в твой, так что этот выйдет размером с ноготь." />
+    <string id="sotor_servant_gem_1b" text="Ты {?PLAYER.GENDER}забрала{?}забрал{\?} мой сосуд, так что я делаю другой, и хотя бы банки для него я сберёг." />
+    <string id="sotor_servant_gem_2" text="Дело движется. Я вырезаю руны иглой, а он говорит, что я испорчу себе глаза." />
+    <string id="sotor_servant_gem_3" text="Смотри, но не трогай, каждая руна на нём моя." />
+    <string id="sotor_servant_gem_mort" text="Филактерия размером с ноготок? Постарайся её не проглотить, Станислав. Кехехе!" />
+    <string id="sotor_servant_p_barrow" text="Поблизости есть другие некроманты?" />
+    <string id="sotor_servant_barrow_new_1" text="Кто-то раскопал курган близ {SETTLEMENT}, кто-то из старого круга, ставлю на это свою метлу. Он сидит на {HOARD}." />
+    <string id="sotor_servant_hoard_small" text="нескольких банках янтаря и варпкамня" />
+    <string id="sotor_servant_hoard_blood" text="янтаре, варпкамне и склянке драконьей крови" />
+    <string id="sotor_servant_barrow_new_2" text="Близ {SETTLEMENT} обосновался некромант. Мы учились вместе, и он три года списывал мои записи, так что можешь с ним не церемониться." />
+    <string id="sotor_servant_barrow_standing" text="Тот, что близ {SETTLEMENT}, всё ещё стоит со всеми сокровищами, и с каждым днём, что ты его не трогаешь, он становится чуточку самодовольнее." />
+    <string id="sotor_servant_barrow_none" text="На этой неделе грабить некого, с курганами сейчас затишье." />
+    <string id="sotor_servant_barrow_mort" text="Курганы? Спроси Станислава, он знает каждую нору на неделю пути вокруг." />
+    <string id="sotor_servant_p_shop" text="Что продаёшь?" />
+    <string id="sotor_servant_shop_open" text="Хочешь у меня купить? Ладно, Мастер-лич мне и медяка не платит." />
+    <string id="sotor_servant_shop_apprentice" text="Эти перчатки принадлежали моему последнему ученику, ему они больше не понадобятся, он в северной стене." />
+    <string id="sotor_servant_shop_mort" text="Покупаешь у Эстебана? Проверь карманы, он продаёт мои старые носки, когда думает, что я читаю." />
+    <string id="sotor_servant_shop_done" text="Приходи, когда кого-нибудь ограбишь." />
+    <string id="sotor_servant_hire_opt" text="Нанять скелетов вашего слуги" />
+    <string id="sotor_servant_hire_left" text="Его детки внаём" />
+    <string id="sotor_servant_hire_none" text="На этой неделе ему больше некого сдать внаём." />
+    <string id="sotor_servant_hire_cost" text="Они стоят {GOLD} денаров, а у вас {HAVE}." />
+    <string id="sotor_servant_hire_own" text="Эти ваши, он продаёт только своих." />
+    <string id="sotor_servant_v1_1" text="А, вот ты где, расставь эти книги по авторам, а потом по запаху." />
+    <string id="sotor_servant_v1_2" text="Мастер-лич, меня зовут Стеф..." />
+    <string id="sotor_servant_v1_3" text="Стефани? Странное имя для мужчины, но кто я такой, чтобы судить? Осторожнее с корешками." />
+    <string id="sotor_servant_v2_1" text="Ставрос! У меня погасла свеча, а она уже у самой двери башни!" />
+    <string id="sotor_servant_v2_2" text="Она прямо у вас под рукой." />
+    <string id="sotor_servant_v2_3" text="Тогда тебе и тянуться недалеко, верно?" />
+    <string id="sotor_servant_v3_1" text="Стефан, отполируй сосуд, пока {?PLAYER.GENDER}моя ученица не вернулась{?}мой ученик не вернулся{\?}, и не оставляй на нём отпечатков." />
+    <string id="sotor_servant_v3_2" text="Я его сделал, Мастер-лич." />
+    <string id="sotor_servant_v3_3" text="А теперь тебе выпала честь его отполировать, разве не прелесть?" />
+    <string id="sotor_servant_v4_1" text="Стилтон, летучие мыши разлетаются, когда я подниму левую руку, и ни мгновением раньше." />
+    <string id="sotor_servant_v4_2" text="Я уже шесть ночей сижу с ними под стропилами." />
+    <string id="sotor_servant_v4_3" text="Значит, седьмую никто и не заметит." />
+    <string id="sotor_servant_v6_1" text="Эстебан, не смахнёшь пыль с нашего новейшего лича? На {?PLAYER.GENDER}ней{?}нём{\?} ещё осталось немного алтаря." />
+    <string id="sotor_servant_v6_2" text="Не дёргайся, и никому ни слова об этом." />
+    <string id="sotor_servant_v7_1" text="Стефанио, мои лучшие драпировки нужно отгладить, и {?PLAYER.GENDER}моей ученицы{?}моего ученика{\?} тоже. Мы должны выглядеть темнее тёмного." />
+    <string id="sotor_servant_v7_1k" text="Румпельштильцхен, мои лучшие драпировки нужно отгладить, и {?PLAYER.GENDER}моей ученицы{?}моего ученика{\?} тоже. Мы должны выглядеть темнее тёмного." />
+    <string id="sotor_servant_v7_2" text="Мне ехать с вами, Мастер-лич?" />
+    <string id="sotor_servant_v7_3" text="Разумеется, нет, кто-то же должен быть здесь, чтобы подмести, когда мы вернёмся." />
+    <string id="sotor_servant_v7_4" text="...Да, Мастер-лич." />
+    <string id="sotor_servant_v8_1" text="Расставь доску для таблута, Румпельштильцхен, а потом ступай мести у клетки. Не хватало ещё, чтобы ты докучал моим гостям." />
+    <string id="sotor_servant_v8_2" text="А кто придёт?" />
+    <string id="sotor_servant_v8_3" text="Никто, с кем тебе нужно знакомиться." />
+    <string id="sotor_servant_ack" text="Значит, ты меня {?PLAYER.GENDER}опередила{?}опередил{\?}, на моём же алтаре. Молодец, я просто в восторге... {?PLAYER.GENDER}миледи{?}милорд{\?}." />
+    <string id="sotor_servant_hello_risen" text="Да, {?PLAYER.GENDER}миледи{?}милорд{\?}, что на этот раз?" />
+    <string id="sotor_servant_died_1" text="Снова {?PLAYER.GENDER}вернулась{?}вернулся{\?}, и {?PLAYER.GENDER}накапала{?}накапал{\?} на каждую ступеньку от купели досюда." />
+    <string id="sotor_servant_died_2" text="Я теперь оставляю тебе полотенце у купели, раз уж больше никто в этом кургане о таком не думает." />
+    <string id="sotor_servant_died_3" text="Потрясающе, я только что вымыл пол." />
+    <string id="sotor_servant_risen_wait" text="Он дочитал свой роман про лича в башне и начал заново, и до сих пор ахает на той же странице." />
+    <string id="sotor_servant_bc_1" text="Мастер-лич не хотел, чтобы я докучал его гостям, так что я мету здесь, с постояльцем, пока не стихнет музыка." />
+    <string id="sotor_servant_bc_2" text="Мне никто не говорил, что будут музыканты." />
+    <string id="sotor_servant_bc_after" text="Тот громкий оставил лужу под каждым стулом, на котором сидел." />
+    <string id="sotor_servant_risen_wait_2" text="Он всю неделю пишет письма и почти все сжигает." />
+    <string id="sotor_servant_gm_after_won" text="Он вернулся домой, напевая, и отпустил меня на полдня, так что, что бы ты там ни {?PLAYER.GENDER}сделала{?}сделал{\?}, спасибо." />
+    <string id="sotor_servant_gm_after_lost" text="Он вернулся домой молча и с тех пор не перевернул ни страницы. Я бы не стал его об этом спрашивать." />
+    <string id="sotor_servant_gm_never" text="Из-за тебя он неделю напролёт мне пел, а я бы и сам поехал вместо тебя, если бы меня кто-нибудь спросил." />
+    <string id="sotor_gm_srv_back" text="Только не начинай, полы я вымою вечером, у некоторых из нас был очень долгий день на трибунах." />
+    <string id="sotor_gm_srv_back_m" text="Ставрос! Странно, я готов был поклясться, что видел тебя на трибунах. Верно, это был какой-то другой маленький лич." />
+    <string id="sotor_servant_lair_1" text="Когда ты уже заведёшь собственное логово лича?" />
+    <string id="sotor_servant_p_lair" text="Это моё логово." />
+    <string id="sotor_servant_lair_2" text="Ты так думаешь?" />
+    <string id="sotor_servant_ask" text="Мой камень готов, не хватает лишь одного: ему нужна душа, связанная клятвой с моей... а такая была только одна." />
+    <string id="sotor_servant_p_ask_who" text="Чья?" />
+    <string id="sotor_servant_ask_who" text="Леди Кларибель, как она теперь себя называет, живёт в своё удовольствие в замке {SETTLEMENT}. Никакая она не леди, она ведьма... мы поклялись друг другу душами на крови под полной луной, а потом она вышла за человека с замком." />
+    <string id="sotor_servant_p_ask_then" text="И что дальше?" />
+    <string id="sotor_servant_ask_then" text="Вытащи её оттуда и приведи сюда, а потом прочти над нами слова, как он прочёл над тобой, сначала над ней, потом надо мной. Камень потом оставишь себе, в уплату." />
+    <string id="sotor_servant_p_ask_yes" text="Я её добуду." />
+    <string id="sotor_servant_ask_yes" text="Берегись стражи, её там будет очень много. И не дай ей себя заговорить, у неё это прекрасно выходит." />
+    <string id="sotor_servant_p_ask_kill" text="А может, мне просто тебя поднять?" />
+    <string id="sotor_servant_ask_kill" text="Стой, стой, погоди! Лич, который метёт полы и никогда не просит жалованья, ты только подумай. Я знаю каждую руну в твоём сосуде лучше, чем он!" />
+    <string id="sotor_servant_ask_kill_2" text="И кто ещё будет мести? Он, что ли?" />
+    <string id="sotor_servant_p_favor" text="Насчёт той услуги." />
+    <string id="sotor_servant_spared" text="Нервы сдали? Отлично! Говорил же, никто другой не станет подметать эти полы. А теперь хватит валять дурака, давай обсудим должок, который за тобой!" />
+    <string id="sotor_servant_p_kill_fair" text="Справедливо." />
+    <string id="sotor_servant_kill_fair" text="Как и всегда, только никто не слушает. Итак, о моей старой любви..." />
+    <string id="sotor_servant_p_kill_still" text="Я всё равно тебя убью." />
+    <string id="sotor_servant_kill_still" text="...Тогда хоть сделай это как следует, хорошим ножом." />
+    <string id="sotor_servant_killed_raised" text="Чудееесно... Я скелет! Девять лет тяжёлой работы, все эти подметённые полы, и теперь я просто обычный скелет. Так добей меня, а? На этот раз насовсем." />
+    <string id="sotor_servant_bones_1" text="А, это ты. Пришёл полюбоваться на свою работу? Смотри как следует, от меня мало что осталось." />
+    <string id="sotor_servant_bones_2" text="Мастер-лич сегодня утром прошёл мимо меня и спросил, кто оставил скелет в коридоре. Как думаешь, кто?" />
+    <string id="sotor_servant_bones_3" text="Слышишь щёлканье? Это моя челюсть, она так щёлкает каждый раз, когда я говорю, так что давай покороче." />
+    <string id="sotor_servant_bones_4" text="Если ты не пришёл упокоить меня как следует, у меня полы не метены." />
+    <string id="sotor_servant_p_ask_no" text="Не сейчас." />
+    <string id="sotor_servant_ask_no" text="Конечно, что такое ещё одна неделя?" />
+    <string id="sotor_servant_ask_again" text="Ну? Она не будет сидеть в том замке вечно." />
+    <string id="sotor_servant_name_claribel" text="Леди Кларибель" />
+    <string id="sotor_servant_name_sycorax" text="Сикоракса" />
+    <string id="sotor_servant_ki_opt_enter" text="Пробраться ночью внутрь и найти {FLAME_NAME}" />
+    <string id="sotor_servant_ki_goal" text="Найдите {FLAME_NAME} и возьмите её живой, по возможности незаметно." />
+    <string id="sotor_servant_ki_down" text="{FLAME_NAME} повержена. Уходите, пока замок не проснулся." />
+    <string id="sotor_servant_flame_taken" text="Нет, куда вы меня тащите?" />
+    <string id="sotor_servant_flame_moved_1" text="Уже {?PLAYER.GENDER}вернулась{?}вернулся{\?}? Она перебралась в замок {SETTLEMENT} и прихватила с собой хорошие шторы." />
+    <string id="sotor_servant_flame_moved_2" text="Дай угадаю, у неё это прекрасно вышло. Теперь она в замке {SETTLEMENT}, так что постарайся на этот раз дожить хотя бы до конца коридора." />
+    <string id="sotor_servant_flame_moved_3" text="Лич, побеждённый женщиной в платье. Она переехала в замок {SETTLEMENT}, если тебе ещё интересно." />
+    <string id="sotor_servant_flame_moved_4" text="Опять из купели? Я её только что отчистил, а наша леди, кстати, теперь в замке {SETTLEMENT}." />
+    <string id="sotor_servant_log_ask" text="Ваш слуга хочет стать личем." />
+    <string id="sotor_servant_log_keep" text="Его старая любовь живёт в замке {SETTLEMENT}." />
+    <string id="sotor_servant_log_taken" text="Доставьте леди Кларибель в святилище." />
+    <string id="sotor_servant_log_risen" text="Ваш слуга теперь лич." />
+    <string id="sotor_servant_log_killed" text="Ваш слуга теперь скелет." />
+    <string id="sotor_servant_flame_ready" text="Ты всё-таки её {?PLAYER.GENDER}поймала{?}поймал{\?}! Быстрее, свяжи её вон там, у ритуального зала, а я схожу за своим любимым ножом." />
+    <string id="sotor_servant_flame_wake" text="О, гляньте, мальчик с метлой! Это из-за той истории с луной?" />
+    <string id="sotor_servant_flame_wake_s" text="Это из-за твоей души, леди Кларибель, которую ты мне клятвенно обещала." />
+    <string id="sotor_servant_flame_name" text="Кларибель? Ахаха! Кларибель была только платьем, меня зовут Сикоракса, и он это знает." />
+    <string id="sotor_servant_flame_name_m" text="Сикоракса. Ну разумеется." />
+    <string id="sotor_servant_flame_demand" text="Клятва? Под луной? Она никогда ничего не значила, и ты это знаешь, так что я требую суда!" />
+    <string id="sotor_servant_flame_demand_s" text="Тебе положен не суд, а нож!" />
+    <string id="sotor_servant_flame_granted" text="О, суд! Как цивилизованно. Знаете, за семнадцать веков меня никто ни разу о нём не просил? Ходатайство удовлетворено!" />
+    <string id="sotor_servant_court_title" text="Дело о нарушенной клятве крови" />
+    <string id="sotor_servant_court_open" text="Заседание суда объявляется открытым. Слушается дело обвинения, чьё имя суду не припоминается, против Сикораксы, о нарушении клятвы крови. Каждому подсудимому положен защитник, поэтому суд назначает защитником {?PLAYER.GENDER}мою ученицу{?}моего ученика{\?}." />
+    <string id="sotor_caliban_court_mother" text="Матушка?" />
+    <string id="sotor_servant_court_never_seen" text="Фу, нет! Я в жизни не видела эту тварь." />
+    <string id="sotor_servant_court_open_o" text="{?PLAYER.GENDER}Моя защитница? Ахаха! Это же она притащила{?}Мой защитник? Ахаха! Это же он притащил{\?} меня сюда в мешке!" />
+    <string id="sotor_servant_court_open_m" text="Суд принял к сведению возражение подсудимой против её защитника и оставляет его без внимания. Обвинение может начинать." />
+    <string id="sotor_servant_court_charges" text="Ваша честь, она поклялась отдать мне душу под полной луной и сбежала к человеку с замком. Я хочу вернуть душу, а её муж мне ни к чему." />
+    <string id="sotor_servant_court_p_hold" text="Минуточку!" />
+    <string id="sotor_servant_court_p_object" text="Протестую!" />
+    <string id="sotor_servant_court_p_take" text="Получайте!" />
+    <string id="sotor_servant_court_p_pass" text="Возражений нет." />
+    <string id="sotor_servant_court_p_throw" text="Моя подзащитная явно виновна." />
+    <string id="sotor_servant_court_throw_o" text="Предатель! Ты вообще на чьей стороне?" />
+    <string id="sotor_servant_court_warn_1" text="Защитник, суд не потерпит беспочвенных протестов. Считайте, что вас предупредили." />
+    <string id="sotor_servant_court_warn_2" text="Защитник, это ваше последнее предупреждение, третьего суд не делает." />
+    <string id="sotor_servant_court_point" text="Суд признаёт показания свидетеля опровергнутыми. Очко в пользу защиты." />
+    <string id="sotor_servant_court_t1_intro" text="Суд заслушает показания обвинения." />
+    <string id="sotor_servant_court_t1_1" text="Мы поклялись друг другу душами под полной луной." />
+    <string id="sotor_servant_court_t1_2" text="На крови, как того требуют старые книги." />
+    <string id="sotor_servant_court_t1_3" text="При свидетелях, всё как положено." />
+    <string id="sotor_servant_court_t1_4" text="А потом она вышла за человека с замком." />
+    <string id="sotor_servant_court_t1_hold_1" text="Полная луна, ваша честь, она говорила, что луна подчёркивает мои глаза." />
+    <string id="sotor_servant_court_t1_hold_2" text="Её и моя, смешанные в чаше, и чаша у меня до сих пор хранится." />
+    <string id="sotor_servant_court_t1_hold_3" text="Свидетели, да, очень много, имён не припомню, было темно." />
+    <string id="sotor_servant_court_t1_o" text="Минуточку! Он сказал мне, что это пикник, и даже принёс пирожные!" />
+    <string id="sotor_servant_court_t1_hold_4" text="Замок со рвом, ваша честь, а у меня теперь даже двери нет." />
+    <string id="sotor_servant_court_t1_hit_s" text="Это... это канцелярская ошибка!" />
+    <string id="sotor_servant_court_t2_intro" text="Обвинение вызывает покойную двоюродную бабушку подсудимой." />
+    <string id="sotor_servant_court_t2_o" text="Это не моя бабуля, мою бабулю похоронили в её лучшем платье!" />
+    <string id="sotor_servant_court_t2_1" text="..." />
+    <string id="sotor_servant_court_t2_2" text="..." />
+    <string id="sotor_servant_court_t2_3" text="..." />
+    <string id="sotor_servant_court_t2_s" text="Прошу занести в протокол: она кивнула." />
+    <string id="sotor_servant_court_t2_hold" text="Свидетельница воздерживается от пояснений." />
+    <string id="sotor_servant_court_t2_hit_m" text="Суд устанавливает, что платок свидетельницы на деле кухонная тряпка с кухни самого обвинения, ещё влажная. Свидетельница и её челюсть свободны." />
+    <string id="sotor_servant_court_t2_hit_s" text="Ты же {?PLAYER.GENDER}должна{?}должен{\?} проиграть!" />
+    <string id="sotor_servant_court_t2_c" text="На нас не смотрите, она одни кости, мы бы к ней и не притронулись." />
+    <string id="sotor_servant_court_t3_intro" text="Суд вызывает собственного свидетеля. Присяжные доставят его к трибуне." />
+    <string id="sotor_servant_court_oath_m" text="Клянётся ли свидетель говорить правду, всю правду и ничего, кроме правды?" />
+    <string id="sotor_servant_court_oath_c" text="Мы клянёмся синими корешками, клянёмся третьей полкой, клянёмся эльфом... а нам за это лорда дадут?" />
+    <string id="sotor_servant_court_obj_witness" text="Протестую! Свидетель — гоблин в птичьей клетке!" />
+    <string id="sotor_servant_court_obj_witness_m" text="Протест отклонён. Видовая принадлежность свидетеля не имеет отношения к его показаниям." />
+    <string id="sotor_servant_court_t3_1" text="Мы видели клятву своими глазами, обоими, у нас их два." />
+    <string id="sotor_servant_court_t3_2" text="Луна была полна, и мы были полны: мы как раз съели барона." />
+    <string id="sotor_servant_court_t3_3" text="Мы стояли прямо рядом с ними, так близко, что могли лизнуть." />
+    <string id="sotor_servant_court_t3_4" text="А потом мы с ними поужинали, во сне, она принесла лорда, было чудесно." />
+    <string id="sotor_servant_court_t3_hold_1" text="Два глаза, да, оба наши, мы держим их в голове, проверяем каждое утро." />
+    <string id="sotor_servant_court_t3_hold_2" text="Чудесный барон, спросите поварёнка... нет, не спрашивайте поварёнка, он никогда не приносит нам баронов. Наверное, это был барон из сна." />
+    <string id="sotor_servant_court_t3_hold_3" text="Близко, так близко, что можно попробовать на вкус... мы всё лижем, спросите поварёнка." />
+    <string id="sotor_servant_court_t3_hold_4" text="Она дала нам откусить первыми, во сне, мы так ею гордились..." />
+    <string id="sotor_servant_court_t3_break" text="Нет... нет, нет, клетка, мы же были в клетке! Мы ничего не видели, мы видели всё, мы едим улики, мы их едим... они на вкус как ложь!" />
+    <string id="sotor_servant_court_t3_hit_m" text="К порядку! Свидетель, прекратите есть материалы дела." />
+    <string id="sotor_servant_court_t3_hit_s" text="Я это запомню, {?PLAYER.GENDER}студентка{?}студент{\?}!" />
+    <string id="sotor_servant_court_t3_excused" text="Свидетель свободен." />
+    <string id="sotor_servant_court_t3_c" text="Свободен? Тогда мы пойдём домой... мы не можем пойти домой, мы в клетке. Никто никогда об этом не думает." />
+    <string id="sotor_servant_court_t4_intro" text="Суд заслушает заключительное слово обвинения." />
+    <string id="sotor_servant_court_t4_1" text="Она поклялась отдать мне душу, ваша честь, на крови." />
+    <string id="sotor_servant_court_t4_2" text="Мой камень создан, чтобы её хранить." />
+    <string id="sotor_servant_court_t4_3" text="И я хочу получить причитающееся." />
+    <string id="sotor_servant_court_t4_hold_1" text="Всю, до последнего клочка, ваша честь, она выразилась очень ясно." />
+    <string id="sotor_servant_court_t4_hold_2" text="Каждая руна вырезана вручную, ваша честь, иглой." />
+    <string id="sotor_servant_court_t4_hold_3" text="Её душу, ваша честь, и письменные извинения." />
+    <string id="sotor_servant_court_t4_hit_o" text="Ой, какой малюсенький камешек! Я видела бородавки побольше." />
+    <string id="sotor_servant_court_t4_hit_m" text="Суд осмотрел камень и не убеждён, что в нём поместится душа хоть какого-то размера." />
+    <string id="sotor_servant_court_t4_hit_s" text="Невероятно! Девять лет я всё делал правильно, а суд встаёт на её сторону против моего камня!" />
+    <string id="sotor_servant_court_verdict" text="Присяжные удаляются для вынесения вердикта... Присяжные могут обсудить вердикт, не сходя с мест." />
+    <string id="sotor_servant_court_acquit_m" text="Суд признаёт подсудимую... невиновной." />
+    <string id="sotor_servant_court_acquit_o" text="Свободна! Спасибо, {?PLAYER.GENDER}защитница{?}защитник{\?}, и напомни мне больше никогда ни в чём не клясться некроманту." />
+    <string id="sotor_servant_court_acquit_c" text="Она свободна? Она свободна, а мы в клетке? Где справедливость? Где наш лорд?" />
+    <string id="sotor_servant_court_acquit_s" text="Это всё ты! У меня всё было готово, а ты... Тогда я заберу твою душу!" />
+    <string id="sotor_servant_court_duel_m" text="К порядку! Порядок в зале суда!" />
+    <string id="sotor_servant_court_guilty_m" text="Суд признаёт подсудимую виновной." />
+    <string id="sotor_servant_court_object" text="Протестую! {?PLAYER.GENDER}Моя собственная защитница желает{?}Мой собственный защитник желает{\?} мне смерти, вы представляете?" />
+    <string id="sotor_servant_court_overruled" text="Протест отклонён. Подсудимая остаётся на скамье подсудимых." />
+    <string id="sotor_servant_court_object_all" text="Тогда я протестую против вас всех! Вставайте, мои милые, вставайте!" />
+    <string id="sotor_servant_court_stefano" text="Она поднимает присяжных против меня! Не выпускайте её, она уходит!" />
+    <string id="sotor_servant_court_fight_c" text="Ешьте их! Ешьте всех! Ведьму оставьте Калибану!" />
+    <string id="sotor_servant_court_recess" text="К порядку! Подсудимую никто не отпускал! ...Суд объявляет перерыв до возвращения подсудимой." />
+    <string id="sotor_servant_court_door" text="{KEY} Догнать её" />
+    <string id="sotor_servant_court_back" text="Заседание суда продолжается, мы остановились на вынесении приговора." />
+    <string id="sotor_servant_court_back_o" text="...Вы же не всерьёз, я выигрывала!" />
+    <string id="sotor_servant_court_sentence" text="Суд всегда всерьёз. Подсудимая приговаривается к камню, приговор приведёт в исполнение защита." />
+    <string id="sotor_servant_court_sentence_c" text="К камню? Не к нам? Никто никогда не думает о Калибане." />
+    <string id="sotor_servant_court_p_last" text="Последнее слово?" />
+    <string id="sotor_servant_court_last" text="Да! Пока-пока, Стефано, а когда ты снова встанешь, ты всё равно останешься уборщиком! Ахаха!" />
+    <string id="sotor_servant_court_name" text="Занести в протокол: имя обвинения — Стефано." />
+    <string id="sotor_servant_court_after" text="...Ну что ж. Теперь я. Возьми хороший нож и постарайся не выглядеть {?PLAYER.GENDER}такой довольной{?}таким довольным{\?}." />
+    <string id="sotor_servant_court_all_rise" text="Всем встать." />
+    <string id="sotor_servant_bind_2" text="...Всё? Я ничего не чувствую ниже воротника." />
+    <string id="sotor_servant_bind_fee" text="Вот камень, как договаривались. Не так хорош, как твой, но своё дело делает. Я буду служить тебе, пока не расплачусь с долгом." />
+    <string id="sotor_servant_bind_mort" text="Стефано! Я и сам не распределил бы роли лучше. Ну что ж, Стефанио, спать тебе больше не нужно, так что ритуальный зал этой ночью не помешает прибрать ещё разок." />
+    <string id="sotor_servant_bind_4" text="Ну и куда мне теперь? Я никогда не сражался в поле, всегда посылал своих деток." />
+    <string id="sotor_servant_title_ask" text="Прежде чем я возьмусь за ритуальный зал... Я теперь лич, как и вы, так что отныне, с вашего позволения, я Мастер-лич." />
+    <string id="sotor_servant_title_decline" text="Мастер-лич? Ох, Штрудель, такой здесь может быть только один. Лич-слуга подходит тебе куда больше, не находишь?" />
+    <string id="sotor_servant_m_altar" text="Ничто не должно пропадать зря, вот что я всегда говорю, хотя, признаюсь, мне было любопытно, решишься ли ты." />
+    <string id="sotor_servant_court_adjourned" text="Заседание закрыто!" />
+    <string id="sotor_servant_item_received" text="Вы получили: {ITEM}." />
+    <string id="sotor_servant_p_release" text="Возвращаю твой камень, ты свободен." />
+    <string id="sotor_servant_release" text="Свободен, и долг уплачен? ...Не знаю, что сказать, так что промолчу и уйду, пока ты не {?PLAYER.GENDER}передумала{?}передумал{\?}." />
+    <string id="sotor_servant_comp_hello" text="Если это насчёт марша, то я не отставал всю дорогу и пожаловался всего дважды." />
+    <string id="sotor_servant_comp_after" text="Дай я займусь теми, кого мы потеряли, больше никто в этом отряде не утруждается ровно приставить им руки на место." />
+    <string id="sotor_servant_comp_gem" text="Храни мой камень где-нибудь в сухом месте, ладно? Руны не любят сырости." />
+    <string id="sotor_servant_comp_opt_talk" text="Поговорить с {SERVANT_NAME}" />
+    <string id="sotor_servant_lich_can" text="Сделать для тебя? У тебя в кармане бренчит моя душа, так что, пожалуй, почти что угодно." />
+    <string id="sotor_servant_lich_p_how" text="Ну и как тебе быть личем?" />
+    <string id="sotor_servant_lich_how" text="Честно? Не уверен, что я всё делаю правильно. Ты ещё ложишься спать по ночам? Я ложусь, а потом просто смотрю в потолок до самого утра." />
+    <string id="sotor_servant_lich_yes" text="О, хорошо, значит, не только у меня так!" />
+    <string id="sotor_servant_lich_no" text="Нет? Значит, только у меня... чудесно." />
+    <string id="sotor_servant_lich_miss" text="Знаешь, по чему я всё-таки скучаю? По пиву! Вчера попробовал кружку, а оно прошло прямо сквозь рёбра." />
+    <string id="sotor_servant_m_changed" text="Мне кажется, или Стюарт что-то сделал с волосами? Он как-то иначе выглядит." />
+    <string id="sotor_servant_court_record_title" text="Материалы дела" />
+    <string id="sotor_servant_ev_oath" text="Клятва крови" />
+    <string id="sotor_servant_ev_oath_desc" text="Заляпанный пергамент, не заверенный ни одним свидетелем." />
+    <string id="sotor_servant_ev_scarf" text="Платок бабушки" />
+    <string id="sotor_servant_ev_scarf_desc" text="Всё ещё влажный и пахнет кухней святилища." />
+    <string id="sotor_servant_ev_cage" text="Клетка Калибана" />
+    <string id="sotor_servant_ev_cage_desc" text="Свидетель всё это время сидел в ней." />
+    <string id="sotor_servant_ev_gem" text="Камень обвинения" />
+    <string id="sotor_servant_ev_gem_desc" text="Очень маленький." />
+    <string id="sotor_servant_court_banner_not_guilty" text="Невиновна" />
+    <string id="sotor_servant_court_banner_guilty" text="Виновна" />
+    <string id="sotor_servant_opt_raise" text="Поднять его" />
+    <string id="sotor_servant_opt_altar" text="Отдать его душу алтарю" />
+    <string id="sotor_servant_opt_bind" text="Привязать его душу к его камню" />
+    <string id="sotor_servant_opt_chase_retry" text="Она ушла туда" />
+    <string id="sotor_servant_title_lich" text="Лич-слуга" />
+    <string id="sotor_caliban_m_p_others" text="Насчёт остальных обитателей здесь, внизу..." />
+    <string id="sotor_caliban_m_others" text="А, мой маленький зверинец." />
+    <string id="sotor_servant_m_p_sweeper" text="Что ты думаешь об уборщике?" />
+    <string id="sotor_servant_m_sweeper" text="О, он восхитителен! Думает, я не слышу, как он репетирует в углу речи для меня. Такой должен быть в каждом логове." />
+    <string id="sotor_servant_m_sweeper_risen" text="Теперь он столько же твой, сколько мой, полагаю. Будь с ним поласковее, он здесь единственный, кто знает, как работают стоки." />
+    <string id="sotor_servant_m_sweeper_lich" text="Лич размером с ноготь. Я так горд, что прослезился бы, если бы у меня ещё остались слёзные протоки." />
+    <string id="sotor_caliban_m_p_cage" text="Что это за тварь в клетке?" />
+    <string id="sotor_caliban_m_name" text="Силы небесные, что это? Калибан в птичьей клетке, да ещё и начитанный! Восхитительно. Пусть будет Калибаном, а Стив будет его кормить. Кехехе!" />
+    <string id="sotor_caliban_m_p_caliban" text="Что ты думаешь о Калибане?" />
+    <string id="sotor_caliban_m_caliban" text="Калибан? Знаток древних родословных, живущий в птичьей клетке на баронской диете, что, честно говоря, и есть участь большинства учёных." />
+    <string id="sotor_caliban_m_p_danger" text="Он опасен?" />
+    <string id="sotor_caliban_m_caliban_danger" text="Только для баронов, и для моего романа, если он и дальше будет выкрикивать концовку сквозь прутья." />
+    <string id="sotor_caliban_m_p_teaching" text="Он учит меня магии." />
+    <string id="sotor_caliban_m_lazy" text="Теперь берёшь уроки у Калибана? Как трудолюбиво с твоей стороны: скармливать баронов твари в клетке, лишь бы не открывать ни одной книги." />
+    <string id="sotor_caliban_m_lazy_2" text="Лень, вот что это такое, и поверь, уж я-то знаю." />
+    <string id="sotor_caliban_m_shortcuts" text="Лёгкие пути, сплошь лёгкие пути. В моё время ученик переписывал каждое заклинание при свечах, а теперь просто швыряют твари барона и ждут, пока она отрыгнёт какой-нибудь простенький заговор." />
+    <string id="sotor_caliban_m_prospero" text="Я всегда воображал себя этаким Просперо, с моими книгами и моим чудовищем в подвале, а тут {?PLAYER.GENDER}моя собственная ученица платит{?}мой собственный ученик платит{\?} чудовищу за уроки." />
+    <string id="sotor_caliban_m_remains" text="Стефан, на полу моего кабинета лежит изрядная часть кого-то важного. Займись этим, пока не завоняло." />
+
+    <string id="sotor_caliban_name_thing" text="Тварь в клетке" />
+    <string id="sotor_caliban_name" text="Калибан" />
+    <string id="sotor_caliban_feed_opt_thing" text="Скормить лорда твари в клетке" />
+    <string id="sotor_caliban_feed_opt" text="Скормить лорда Калибану" />
+    <string id="sotor_caliban_feed_need_lord" text="В ваших темницах нет ни одного живого лорда." />
+    <string id="sotor_caliban_feed_title" text="Накормить чудовище" />
+    <string id="sotor_caliban_feed_text" text="Выберите, кто отправится в клетку." />
+    <string id="sotor_caliban_hint_undead_thing" text="Этого тварь есть не станет, на нём нет мяса." />
+    <string id="sotor_caliban_hint_undead" text="Этого Калибан есть не станет, на нём нет мяса." />
+    <string id="sotor_caliban_hint_lady_thing" text="Незамужняя, тварь в клетке будет за неё очень благодарна." />
+    <string id="sotor_caliban_hint_lady" text="Незамужняя, Калибан будет за неё очень благодарен." />
+    <string id="sotor_caliban_feed_confirm_thing" text="Казнить {LORD_NAME}, скормив {?LORD.GENDER}её{?}его{\?} твари в клетке?" />
+    <string id="sotor_caliban_feed_confirm" text="Казнить {LORD_NAME}, скормив {?LORD.GENDER}её{?}его{\?} Калибану?" />
+    <string id="sotor_caliban_meet" text="Гость! Ближе, ближе, дай-ка нам пересчитать пальчики... восемь, девять, десять, все на месте. У нас тоже когда-то было десять. Тебя поварёнок прислал с ужином? Он никогда не присылает ужин." />
+    <string id="sotor_caliban_fed" text="Спасибо, {LORD_NAME}, ты был прелестен, чуточку солоноват... Он говорит «не за что», он стал куда вежливее с тех пор, как живёт в нас. Ха... ха-ха... О чём это мы? Какого цвета у тебя глаза?" />
+    <string id="sotor_caliban_all_known" text="Вот и всё, каждая страничка, что у нас осталась, остальное унесли в мешках... всё равно покорми нас. Покорми, потому что нам грустно." />
+    <string id="sotor_caliban_risen" text="Ничего... в тебе теперь ничего нет, холодно, как в погребе. Что они с тобой сделали? Ох, нам так жаль, мы плачем по тебе, смотри... А лордов твоих нам всё ещё можно?" />
+    <string id="sotor_caliban_srv_bones" text="Щёлк, щёлк, щёлк, вон идёт поварёнок, одни косточки! ...Раньше он нам мурлыкал, хм, хм, а теперь только щёлкает." />
+    <string id="sotor_caliban_srv_wraith" text="Оооох, оооох, это теперь поварёнок! Алтарь съел его и выплюнул холодную часть. Мы поделимся с ним ужином, поделимся... нет, не поделимся." />
+    <string id="sotor_caliban_srv_lich" text="Душа поварёнка теперь в маленьком камушке! Сеть, сеть, сеть, это было наше, мы ему сказали! ...И ни одного спасибо Калибану." />
+    <string id="sotor_caliban_gm_after" text="Живой? Старый красный рыцарь собственной персоной, живой и скачет на турнирах по праздникам? Мы съедим его коня, мы съедим его копьё, мы... принеси нам лорда, пожалуйста, мы так расстроены." />
+    <string id="sotor_caliban_beg_1" text="Пожалуйста, пожалуйста, лорда, хоть маленького... сойдёт и барон. За барона мы прочтём тебе наизусть всю третью полку, синие корешки, те, что с хорошими картами." />
+    <string id="sotor_caliban_flip" text="Доброе лицо, щедрое лицо, мы чуем лорда на твоих сапогах... нет лорда? Тогда мы наденем это лицо, когда выберемся, ссс... простите, простите, мы просто голодные, такие голодные, что опять грызли прутья." />
+    <string id="sotor_caliban_unfed" text="Нет лорда, нет урока. Поварёнок написал это для нас на стене, и мы не можем разобрать его почерк, он ужасен, но мы знаем, что там написано." />
+    <string id="sotor_caliban_cage" text="Ночью мы опять грызли прутья. Они на вкус как свинец и что-то зелёное, у нас зубы стали какие-то не такие, и мы пели до утра... ты {?PLAYER.GENDER}слышала{?}слышал{\?}, как мы пели?" />
+    <string id="sotor_caliban_threat_1" text="Когда мы выберемся, мы раскроем тебя, как книгу, начнём с поварёнка... нет, нет, поварёнок нам читает. Начнём с тебя, а поварёнка оставим на потом." />
+    <string id="sotor_caliban_p_lesson" text="Ты должен мне урок." />
+    <string id="sotor_caliban_p_terms" text="Как мне получить урок?" />
+    <string id="sotor_caliban_terms" text="Лорда, живого, с мясом на костях. Один лорд, один урок, и два за незамужнюю леди... приведи сейчас, сейчас же! Мы подождём, мы всегда ждём." />
+    <string id="sotor_caliban_p_soldier" text="А солдат сойдёт?" />
+    <string id="sotor_caliban_no_common_1" text="Солдат? Будто мы собака под столом! Мы Калибан, мы ужинаем баронами, и мы скорее умрём с голоду, как подобает джентльмену, чем притронемся к прислуге." />
+    <string id="sotor_caliban_no_common_2" text="Ссс... простолюдин, мы отсюда чуем от него репу. Уведи его, пока мы не соблазнились, мы бы потом всю неделю себя ненавидели." />
+    <string id="sotor_caliban_p_undead" text="А один из моих восставших лордов?" />
+    <string id="sotor_caliban_no_undead" text="На этом нет мяса, совсем, это кости в красивом камзоле... Ты пытаешься обмануть Калибана?" />
+    <string id="sotor_caliban_p_like" text="Что ты любишь есть?" />
+    <string id="sotor_caliban_like_1" text="Что любит Калибан? Незамужних леди из очень старых семей с длинными родословными... такая леди хранит всю свою кровь при себе, мы чуем её сквозь прутья. Но ты никогда не приносишь нам леди, никогда! Только жирных старых баронов." />
+    <string id="sotor_caliban_like_2" text="Старую кровь, из старых семей, как хорошее вино... был у нас однажды герцог, на вкус как погреба и деньги, он нам до сих пор снится. И жирненьких, Калибан любит и жирненьких." />
+    <string id="sotor_caliban_like_3" text="{?PLAYER.GENDER}Стала{?}Стал{\?} бы ты есть пирог, в который вся таверна совала палец? Нет, нет, никто бы не стал. Жена — это пирог, который попробовал каждый холоп в доме, а девица, которую никто не оприходовал, о, это пирог с нетронутой корочкой... ссс, вот такой Калибан и хочет." />
+    <string id="sotor_caliban_p_books" text="Расскажи о книгах." />
+    <string id="sotor_caliban_library_1" text="Четыре тысячи одиннадцать книг было у нас. Потом пришли красные рыцари, в ту ночь, когда стихли Ветры, и унесли их в мешках... корешками вниз! Корешками вниз! Мы спросили, кто из них умеет читать, а они всё смеялись и смеялись." />
+    <string id="sotor_caliban_p_knights" text="Кто такие красные рыцари?" />
+    <string id="sotor_caliban_knights" text="Красные доспехи, красные знамёна, всё красное! Они въехали в ту ночь, когда стихли Ветры, и не постучали... никто больше не стучит. Поварёнок тоже не стучит." />
+    <string id="sotor_caliban_knights_named" text="Кровавые Драконы, так они теперь себя зовут? И бьются на копьях по праздникам, пока наши книги гниют в их твердыне... ссс. Принеси нам лорда, и мы перестанем трястись." />
+    <string id="sotor_caliban_p_elf" text="Как ты выучил Высшую магию?" />
+    <string id="sotor_caliban_elf" text="Эльф, настоящий мастер знаний, в такой же клетке... каждую ночь по ложечке его умной головы, кусочек за кусочком за кусочком, и каждое утро мы знали чуточку больше. Так учатся все лучшие учёные." />
+    <string id="sotor_caliban_p_caught" text="Как ты оказался в клетке?" />
+    <string id="sotor_caliban_library_2" text="У нас была башня с замком изнутри, и триста лет никто не стучал. Чудесно, было чудесно. А потом стук... мы до сих пор слышим стук. Это ты? Это ты стучишь?" />
+    <string id="sotor_caliban_caught" text="Мы прятались в башне без крыши и читали свои книги, пока не съели их. Потом пришёл лорд, жирный лорд в бархатном камзоле, и мы побежали к нему... солома! Солома насквозь! И дверь за нами захлопнулась." />
+    <string id="sotor_caliban_p_place" text="Что ты знаешь об этом месте?" />
+    <string id="sotor_caliban_place" text="Об этом месте? Сыро, поварёнок мурлычет под нос, тот, с книгой, никогда не делится... спрашивай, спрашивай, мы знаем всё, нам только и оставалось, что слушать." />
+    <string id="sotor_caliban_p_mort" text="Что скажешь о том, что с книгой?" />
+    <string id="sotor_caliban_mort" text="Тот, с книгой, слишком громко переворачивает страницы, нарочно. Мы знаем эту книгу, мы знаем, чем кончается про девушку и башню! Крикнуть? Крикнем... не крикнем... подождём самого интересного." />
+    <string id="sotor_caliban_p_doors" text="Что за большими дверями?" />
+    <string id="sotor_caliban_doors" text="Двери? О, мы знаем. Там что-то гудит по ночам, как чайник, и поварёнок раньше ходил туда со своими инструментиками... мы расскажем тебе за барона. Нет? Тогда там ночной горшок, очень большой, хи-хи-хи..." />
+    <string id="sotor_caliban_doors_open" text="Теперь оно гудит твоё имя, ты {?PLAYER.GENDER}знала{?}знал{\?}? Всю ночь, твоё имя, твоё имя, мы уже выучили мотив... спеть? Споём, не споём... принеси лорда, и мы споём." />
+    <string id="sotor_caliban_p_back" text="Неважно." />
+    <string id="sotor_caliban_back" text="Что-то ещё? Да, да, спрашивай быстрее, пока мы не забыли, о чём говорили..." />
+    <string id="sotor_caliban_p_bye" text="Прощай." />
+    <string id="sotor_caliban_bye" text="Иди, иди! Возвращайся с лордом, возвращайся с двумя... мы будем прямо здесь. Где же ещё нам быть?" />
+    <string id="sotor_caliban_offer" text="Да, да, {LORD_NAME} прекрасно обживается, рассказывает нам, где его отец спрятал серебро... Итак. Посмотри на полки в нашей голове, те, до которых рыцари не добрались, и выбирай, пока мы не забыли, куда их поставили." />
+    <string id="sotor_caliban_offer_lady" text="Леди, незамужняя, из старой семьи... ох, мы плачем, смотри, мы не плакали так счастливо со времён башни. Два, тебе можно два! Выбирай дважды и выбирай быстрее, она бьёт нам прямо в голову." />
+    <string id="sotor_caliban_offer_second" text="И ещё один, потому что она была ну очень хороша, мы до сих пор чувствуем на языке её родословное древо... выбирай снова." />
+    <string id="sotor_caliban_offer_lore" text="Сначала всё учение целиком, прежде любых его заклинаний? Умно, умно... тот, с книгой, не засчитает учение в свои двадцать, ха-ха, только заклинания. Но оно тебе всё равно пригодится." />
+    <string id="sotor_caliban_pick_title" text="Урок" />
+    <string id="sotor_caliban_pick_text" text="Выберите учение или заклинание из известного вам учения." />
+    <string id="sotor_caliban_lore_DarkMagic" text="Дхар, тёмный ветер, тот самый, за который нас предали мечу... садись, протяни руку. Нет, другую, не ту, которую мы чуть не откусили. Хорошо, теперь начнём с первой полки." />
+    <string id="sotor_caliban_spell_Chillwind" text="Стылый ветер — всего лишь холодное дыхание, выдохни, и они замёрзнут, где стоят. Мы однажды применили его к супу... суп! Зачем ты {?PLAYER.GENDER}заставила{?}заставил{\?} нас вспомнить суп? Мы не ели супа сто лет!" />
+    <string id="sotor_caliban_spell_DeathSpasm" text="Предсмертная судорога обращает тело человека против него самого, пока он не проиграет, как мы и наш желудок! Мы спорим каждую ночь, и желудок всегда побеждает... вот и сейчас побеждает. Ты {?PLAYER.GENDER}принесла{?}принёс{\?} ещё одного?" />
+    <string id="sotor_caliban_spell_SoulRain" text="Дождь душ — это твоя собственная тучка над теми, кто тебе не нравится. Мы целую неделю держали одну над лагерем рыцарей, а они только жаловались на погоду... хи-хи, на погоду." />
+    <string id="sotor_caliban_spell_PowerOfDarkness" text="Сила тьмы входит в твоих людей и делает их храбрыми, и немножко тронутыми. Мы однажды наложили её на себя, чтобы осилить длинную главу. Посмотри на нас теперь!" />
+    <string id="sotor_caliban_spell_ScreamingSkull" text="Бросаешь череп, и он визжит на них всю дорогу. Мы научили свой выкрикивать номера страниц, и никто не смеялся... никто никогда не смеётся! Почему ты не смеёшься?" />
+    <string id="sotor_caliban_spell_DoomBolt" text="Камень, полный Дхара, бросаешь, и он взрывается. Мы однажды метнули такой мимо поварёнка, чтобы показать ему, а он уронил нашу книгу, нашу единственную книгу... мы плакали и плакали. А потом смеялись, сами не знаем, почему смеялись." />
+    <string id="sotor_caliban_spell_BlackHorror" text="Дверь Арнзипала! Чёрная штука за ней пожирает всё, на что укажешь. Мы указали на рыцаря, и она его съела, а потом долго-долго смотрела на нас... всегда закрывай дверь. Напиши это на руке, напиши прямо сейчас!" />
+    <string id="sotor_caliban_spell_SoulStealer" text="Оно вытягивает из человека душу, пока он ещё машет мечом. Мы хранили свои в банках, целая полка банок, а рыцари их выбросили... думали, банки пустые. Банки никогда не были пустыми." />
+    <string id="sotor_caliban_lore_HighMagic" text="Красивая магия, эльфийская магия... сиди смирно, сиди смирно, мы научим тебя так же, как он учил нас, только ложки будет поменьше." />
+    <string id="sotor_caliban_spell_Apotheosis" text="Апофеоз исцеляет. Эльф исцелял себя каждую ночь, чтобы к завтраку его было побольше, очень щедрый эльф... мы по нему скучаем. Мы скучаем по завтраку." />
+    <string id="sotor_caliban_spell_CourageOfAenarion" text="Аэнарион был эльфийским королём, очень храбрым и очень мёртвым, и заклинание делает твоих людей храбрыми, как он. А мёртвыми пусть становятся по желанию... тише там, милорд! Он смеётся над нами, лорд внутри нас смеётся." />
+    <string id="sotor_caliban_spell_SoulQuench" text="Оно гасит в человеке свет, как свечу пальцами. Мы погасили каждую свечу в башне, чтобы рыцари не нашли книги в темноте... они всё равно нашли. Нашли на ощупь, руками." />
+    <string id="sotor_caliban_spell_CurseOfArrowAttraction" text="Каждая стрела в небе летит в того единственного, кого ты проклянёшь. Мы проклинали им рыцарей целое лето, но они так и не привели ни одного лучника... очень тихое было лето." />
+    <string id="sotor_caliban_spell_ShieldOfSaphery" text="Стена, которой не видят стрелы, эльфийский фокус. Мы целый век держали такую вокруг своей постели, чтобы никто нас не разбудил, а потом пришёл поварёнок с пугалом... эльф ничего не говорил про пугала!" />
+    <string id="sotor_caliban_spell_FieryConvocation" text="Все огни приходят, когда их зовёшь, как гости. Мы упражнялись в поэтическом крыле и сожгли всё крыло... нам не нравилась поэзия, нравилась немножко, мы сейчас о ней плачем, смотри." />
+    <string id="sotor_caliban_spell_Tempest" text="Буря, которую откупориваешь у них над головами, молния на молнии. Однажды мы сделали это в помещении, и книги загорелись... никогда в помещении, никогда! Мы до сих пор с нами об этом не разговариваем." />
+    <string id="sotor_caliban_spell_MindControl" text="Самое лучшее. Залезаешь человеку в голову, садишься в его кресло и двигаешь за него руками... мы бы сделали это с тобой прямо сейчас, если бы у нас перестали трястись руки. Они трясутся, когда мы голодные. Принеси ещё!" />
+    <string id="sotor_caliban_sv_sweep_1" text="Утром я нашёл ухо за книжной полкой, а Мастер-лич спросил, не видел ли я его закладку." />
+    <string id="sotor_caliban_sv_sweep_2" text="В следующий раз, когда будешь его кормить, предупреди заранее, чтобы я постелил простыню. Я с самого завтрака собираю с пола кусочки того, кого звали {LORD_NAME}." />
+    <string id="sotor_caliban_sv_name" text="Неделю он здесь, а тварь в клетке уже получила от него настоящее имя. Я каждый божий день драю этот пол, а для него я до сих пор кто попало, как в голову взбредёт." />
+    <string id="sotor_caliban_tw_reading_1" text="...и рыцарь поднял своё... что это за слово?" />
+    <string id="sotor_caliban_tw_reading_2" text="Забрало! Это забрало! Четыре раза ты прочёл его неправильно, мы съедим твой язык, чтобы он перестал мучить слова." />
+    <string id="sotor_caliban_tw_reading_3" text="{?PLAYER.GENDER}Студентка{?}Студент{\?}, ты загораживаешь мне свет." />
+    <string id="sotor_caliban_tw_rat_1" text="Я принёс тебе крысу, большую, в знак расположения." />
+    <string id="sotor_caliban_tw_rat_2" text="Крысу? Он приносит нам крысу! Мы знать, мы едим знать. Унеси её и передай ей наши извинения за оскорбление." />
+    <string id="sotor_caliban_tw_moan_1" text="...и он зовёт меня Стилтоном при {?PLAYER.GENDER}студентке{?}студенте{\?}." />
+    <string id="sotor_caliban_tw_moan_2" text="Мы зовём тебя поварёнком, поварёнок — прекрасное имя. А когда мы выберемся, первым мы съедим того, с книгой, ради тебя, даже если на нём нет мяса." />
+    <string id="sotor_caliban_tw_moan_3" text="Это... вообще-то довольно мило." />
+    <string id="sotor_caliban_tw_p_friends" text="Вы что, друзья?" />
+    <string id="sotor_caliban_tw_moan_4" text="Разумеется, нет." />
+    <string id="sotor_caliban_tw_moan_5" text="Да." />
+    <string id="sotor_caliban_tw_measure_1" text="Не дёргайся, я измеряю твои зубы для своих записей." />
+    <string id="sotor_caliban_tw_measure_2" text="Ближе, поднеси пальчик ближе, мы будем сидеть так смирно, обещаем, обещаем синими корешками..." />
+    <string id="sotor_caliban_tw_measure_3" text="День три тысячи первый, подопытный снова пытался меня укусить." />
+    <string id="sotor_caliban_tw_p_lesson" text="Попросить у него урок." />
+    <string id="sotor_caliban_tw_p_leave" text="Не буду вам мешать." />
+    <string id="sotor_myth_lich_q4_1" text="А, темно и уныло, и даже есть наполовину обустроенная ритуальная комната. Постой, он что, пытался...? Как мило." />
+    <string id="sotor_myth_lich_q4_2" text="Итак. Я заметил, что твоему смертному естеству недостаёт хоть сколько-нибудь приличного образования, не так ли? Стыдиться нечего, все мы с чего-то начинаем." />
+    <string id="sotor_myth_lich_q4_3" text="Пора расправить крылья, как подобает настоящему подмастерью. Ступай и освой новые заклинания, открой зачарования и принеси немного магических свитков для моей библиотеки. Не ограничивайся некромантией, попробуй выйти за пределы привычного. И нет, малая магия не считается." />
+    <string id="sotor_myth_lich_q4_4" text="Заклинаниям и зачарованиям можно научиться у других волшебников, хотя сомневаюсь, что большинство обрадуется нашему брату. Неважно, просто возьми их в плен и выбей из них знания. Что до свитков, в большинстве городов есть большая библиотека, так что собери их прежде, чем предашь город огню. Это может занять у тебя несколько лет, а то и веков. Неважно, ты знаешь, где меня найти." />
+    <string id="sotor_myth_lich_q4_5" text="Разве ты не должен быть в великом приключении? Carpe diem! Audentes Fortuna Iuvat! Иди уже!" />
+    <string id="sotor_myth_lich_q4_6" text="А? Кто... о, мой ученик! Ты закончил? С... ах да, конечно. Свитки? Да-да, положи их вон туда. Можешь зайти завтра? Я только дочитаю эту главу." />
+    <string id="sotor_myth_lich_q4_7" text="А? Завтра, я сказал. О... она как раз добралась до башни лича! Нет, не входи туда, глупая!" />
+    <string id="sotor_myth_lich_q4_8" text="Хм? А, ты... точно! Прошу прощения, ещё один день, пожалуйста. А потом... ты встретишь меня в ритуальном зале!" />
+    <string id="sotor_myth_lich_q4_8_back" text="Да, да, ещё один день, а потом ритуальный зал. А теперь ступай!" />
+    <string id="sotor_myth_lich_q5_0" text="А, вот и ты. Узри свою филактерию! Сосуд, которому суждено вместить твою душу. Сейчас она, может, и не впечатляет, но уверяю тебя, когда будет готова, она будет великолепна. Ну же, взгляни." />
+    <string id="sotor_myth_lich_q5_1" text="Как видишь, пока тебя не было, я усердно её собирал. По правде говоря, большую часть сделал прежний хозяин этого места, но он допустил несколько ошибок новичка. Жутковатое было бы зрелище, попробуй он провести ритуал. Кехехе!" />
+    <string id="sotor_myth_lich_q5_1b" text="Иными словами, чтобы закончить сосуд, мне нужно немного материалов. Я составил для тебя список. Там совсем немного: всего несколько зачарованных предметов и кое-какие реагенты заодно. Всё это часть довольно сложного процесса, который я не могу объяснить в двух словах." />
+    <string id="sotor_myth_lich_q5_2" text="Их можно купить в квартале зачарователей любого крупного поселения, хотя в мои времена они ценились на вес золота. Будь я на твоём месте, я бы охотился на разбойников, побеждал лордов и грабил деревни." />
+    <string id="sotor_myth_lich_q5_3" text="Как правило, янтарь дают леса, драгоценные камни находят в пустыне, варпкамень добывают в степи, а святую воду находят в снегах или в открытом море. Что до драконьей крови, тебе придётся пустить кровь лордам этого королевства. Но тебе это уже не в новинку, верно?" />
+    <string id="sotor_myth_lich_q5_4" text="Что? Повторить тебе указания? Как я говорил, янтарь дают леса, драгоценные камни... а, к чёрту, сам разберёшься. Иди!" />
+    <string id="sotor_myth_lich_q5_5" text="Всё собрал? Отлично, давай сюда. Мы приближаемся к кульминации, ты и я, не будем же сейчас колебаться. Дай мне день, чтобы закончить филактерию. Ритуальный зал мне понадобится в полном распоряжении." />
+    <string id="sotor_myth_lich_q5_5_back" text="Один день, пожалуйста. Такие дела не терпят спешки, знаешь ли." />
+    <string id="sotor_myth_lich_p_no_spouse" text="У меня нет {?PLAYER.GENDER}мужа{?}жены{\?}." />
+    <string id="sotor_myth_lich_p_spouse_away" text="{SPOUSE_NAME} сейчас не со мной." />
+    <string id="sotor_myth_lich_p_spouse_do" text="Веди {SPOUSE_NAME} к алтарю." />
+    <string id="sotor_myth_lich_p_spouse_no" text="Я не могу этого сделать." />
+    <string id="sotor_myth_lich_q6_1" text="Вот мы и здесь. Твой сосуд готов и ждёт тебя. Должен предупредить: на следующем этапе большинство дрогнет. Но от тебя я многого жду." />
+    <string id="sotor_myth_lich_q6_2" text="Магия склонна к драматизму. Клятвы, страдания и жертвы укрепляют наше искусство. Если мы хотим, чтобы твоё превращение прошло безупречно, ты должен чем-то пожертвовать." />
+    <string id="sotor_myth_lich_q6_3" text="Ты {?PLAYER.GENDER}должна{?}должен{\?} принести в жертву на алтаре {?SPOUSE.GENDER}свою горячо любимую жену{?}своего горячо любимого мужа{\?} в доказательство решимости вознестись за пределы смертных границ. {?SPOUSE.GENDER}Её{?}Его{\?} душа отправится прямиком в твою филактерию и привяжет к сосуду твою собственную." />
+    <string id="sotor_myth_lich_q6_3b" text="Не волнуйся, немного чар, немного театра, и я позабочусь, чтобы {?SPOUSE.GENDER}она ничего не почувствовала{?}он ничего не почувствовал{\?}. Более того, скорее всего, это будет лучшая ночь в {?SPOUSE.GENDER}её{?}его{\?} жизни!" />
+    <string id="sotor_myth_lich_q6_4_1" text="Правда? Никого? У такого статного молодого лорда? Что ж, тогда сначала вступи в брак и возвращайся сюда." />
+    <string id="sotor_myth_lich_q6_4_1f" text="Правда? Никого? У такой красивой молодой леди? Что ж, тогда сначала вступи в брак и возвращайся сюда." />
+    <string id="sotor_myth_lich_q6_4_2" text="Совет: утоли все свои плотские желания, пока ещё можешь. Не волнуйся, у тебя будет целая вечность, чтобы следовать высшему призванию." />
+    <string id="sotor_myth_lich_q6_5_1" text="Серьёзно, отступаешь сейчас? Ну же, не будем заканчивать эту историю разочарованием." />
+    <string id="sotor_myth_lich_q6_5_2" text="Я буду здесь, когда ты наберёшься смелости. Может, тебе нужно ещё несколько лет пожить бок о бок со своей половиной, чтобы посеять достаточно презрения." />
+    <string id="sotor_myth_lich_q6_6" text="А, мой ученик. Не разочаруй меня теперь." />
+    <string id="sotor_myth_lich_q6_7" text="Надо же, ты и правда это {?PLAYER.GENDER}сделала{?}сделал{\?}? Я и впрямь не думал, что ты доведёшь дело до конца. Видимо, столько душ, зарезанных на алтаре, сделали твою душу чёрной как смоль. Восхитительно!" />
+    <string id="sotor_myth_lich_q6_7a" text="Пока смерть не разлучит вас... вот и разлучила." />
+    <string id="sotor_myth_lich_q6_7b" text="Боюсь, под конец {?SPOUSE.GENDER}она кое-что заподозрила{?}он кое-что заподозрил{\?}. Душа чуть свернулась по краям, но за год-другой отстоится." />
+    <string id="sotor_myth_lich_q6_7c" text="Зато души в {?SPOUSE.GENDER}ней{?}нём{\?} хватило бы на троих, ты определённо {?PLAYER.GENDER}выбрала{?}выбрал{\?} удачно. Таких, как {?SPOUSE.GENDER}она{?}он{\?}, мы больше не увидим..." />
+    <string id="sotor_myth_lich_q6_away" text="Что ж, тогда ступай и приведи {?SPOUSE.GENDER}её{?}его{\?}. Я буду здесь." />
+    <string id="sotor_myth_lich_p_spouse_concerns" text="У меня есть кое-какие вопросы." />
+    <string id="sotor_myth_lich_q6_concerns" text="Ну разумеется." />
+    <string id="sotor_myth_lich_q6_what_else" text="Что ещё?" />
+    <string id="sotor_myth_lich_p_spouse_why" text="Почему именно {?SPOUSE.GENDER}моя жена{?}мой муж{\?}?" />
+    <string id="sotor_myth_lich_p_spouse_feelings" text="Я не {?PLAYER.GENDER}уверена{?}уверен{\?} в своих чувствах к {?SPOUSE.GENDER}ней{?}нему{\?}." />
+    <string id="sotor_myth_lich_p_spouse_feel" text="Что ты имел в виду, когда сказал, что {?SPOUSE.GENDER}она{?}он{\?} ничего не почувствует?" />
+    <string id="sotor_myth_lich_p_spouse_after" text="Что будет с {?SPOUSE.GENDER}ней{?}ним{\?} потом?" />
+    <string id="sotor_myth_lich_p_spouse_how" text="Что мне нужно сделать?" />
+    <string id="sotor_myth_lich_p_spouse_other" text="Должен быть другой способ." />
+    <string id="sotor_myth_lich_p_spouse_trust" text="{?SPOUSE.GENDER}Она{?}Он{\?} мне доверяет." />
+    <string id="sotor_myth_lich_p_spouse_kill" text="Это нелепо. Я просто убью {?SPOUSE.GENDER}её{?}его{\?} прямо сейчас." />
+    <string id="sotor_myth_lich_a_why_1" text="Проще говоря, одна душа в сосуде просто стоит и скисает, как молоко. Две связанные клятвой души тянут друг друга, кружась и бурля без конца." />
+    <string id="sotor_myth_lich_a_why_2" text="Ты никогда не {?PLAYER.GENDER}замечала{?}замечал{\?}, что старые супруги часто уходят в могилу друг за другом в течение года? Так рушатся супружеские узы, когда одну их сторону перерезают. Это могущественная магия." />
+    <string id="sotor_myth_lich_a_why_3" text="Клятвы и обряд образуют духовные узы. Смертные тысячи лет, сами того не ведая, совершают первую половину этого ритуала, но так и не доводят его до конца. Какое расточительство. Мы же найдём ему применение." />
+    <string id="sotor_myth_lich_a_why_4" text="{?PLAYER.GENDER}Расчувствовалась{?}Расчувствовался{\?}, да? Не терзайся вопросом, достаточно ли ты {?PLAYER.GENDER}любила{?}любил{\?} {?SPOUSE.GENDER}свою дражайшую супругу{?}своего дражайшего супруга{\?}. Любовь горит чище всего, но и злоба горит почти не хуже. Десять лет перебранок, да это же целая печь!" />
+    <string id="sotor_myth_lich_a_feel_1" text="Испуганная душа может свернуться и испортить весь сосуд. Поэтому {?SPOUSE.GENDER}она{?}он{\?} войдёт сюда в уверенности, что сегодня день вашей свадьбы. Из {?SPOUSE.GENDER}счастливой невесты{?}счастливого жениха{\?} выходит превосходная жертва." />
+    <string id="sotor_myth_lich_a_feel_2" text="Одно предупреждение: чары могут дать сбой, обычно во время клятв. Если так случится, продолжай и предоставь {?SPOUSE.GENDER}её{?}его{\?} мне. Наполовину скреплённые узы хуже, чем никаких." />
+    <string id="sotor_myth_lich_a_after_0" text="{?SPOUSE.GENDER}Она{?}Он{\?} умрёт, разумеется. Но, в отличие от прочих лордов, {?SPOUSE.GENDER}её{?}его{\?} уже не поднять: {?SPOUSE.GENDER}её{?}его{\?} душа отправится в сосуд." />
+    <string id="sotor_myth_lich_a_after_1" text="Когда твоё тело будет уничтожено, твоя душа последует по этим узам обратно к {?SPOUSE.GENDER}ней{?}нему{\?}. В твою филактерию, если точнее." />
+    <string id="sotor_myth_lich_a_after_2" text="{?SPOUSE.GENDER}Её{?}Его{\?} душа будет совсем рядом, в сосуде, но всегда чуть вне досягаемости. Это как пружина: именно это натяжение и удержит тебя в этом мире. Тоска, как ни странно, весьма действенный источник энергии." />
+    <string id="sotor_myth_lich_a_after_3" text="Когда ты возродишься, тебя соберут заново по {?SPOUSE.GENDER}её{?}его{\?} памяти о тебе, так что я очень надеюсь, что {?SPOUSE.GENDER}она{?}он{\?} помнит тебя с теплом. Я знавал одного старого барона, который вернулся на две головы выше и с пышной шевелюрой на черепе. Правда, в жертву мы принесли не его жену, а любовницу, кехехе." />
+    <string id="sotor_myth_lich_a_how_1" text="Мы устроим свадьбу, разумеется! Я превосходно провожу венчания. {?SPOUSE.GENDER}Она{?}Он{\?} произносит свои клятвы, ты свои, а затем наступает самое восхитительное: твоя рука, {?SPOUSE.GENDER}твоя жена{?}твой муж{\?}, нож и твоя роспись!" />
+    <string id="sotor_myth_lich_a_how_2" text="Только держи руку твёрдо, ладно? Нет ничего жесточе для {?SPOUSE.GENDER}неё{?}него{\?}, чем твоё колебание." />
+    <string id="sotor_myth_lich_a_other_1" text="Другие способы, конечно, есть, но на них могут уйти века. И чаще всего они заканчиваются тем, что ты становишься стенающей банши в погребе какого-нибудь бедолаги. Впрочем, дело твоё, похороны-то твои. А может, пусть лучше будут {?SPOUSE.GENDER}её{?}его{\?}?" />
+    <string id="sotor_myth_lich_a_trust_1" text="В этом-то и смысл." />
+    <string id="sotor_myth_lich_cer_1" text="Великолепно! Встань вон там и сделай взволнованный вид, я сейчас вернусь." />
+    <string id="sotor_myth_lich_cer_2" text="{?SPOUSE.GENDER}Леди{?}Лорд{\?} {SPOUSE_NAME}, сюда. Смотри под ноги, {?SPOUSE.GENDER}моя дорогая{?}мой дорогой{\?}." />
+    <string id="sotor_myth_lich_cer_3" text="...Уже пора? Я {?SPOUSE.GENDER}опоздала{?}опоздал{\?}?" />
+    <string id="sotor_myth_lich_cer_4" text="Вовсе нет. Ты как раз вовремя." />
+    <string id="sotor_myth_lich_cer_5" text="С причёской всё в порядке?" />
+    <string id="sotor_myth_lich_cer_6" text="Ты просто сияешь!" />
+    <string id="sotor_myth_lich_cer_7" text="Святой отец, у вас усталый вид." />
+    <string id="sotor_myth_lich_cer_8" text="Работаю допоздна." />
+    <string id="sotor_myth_lich_cer_9" text="Вот ты где, {PLAYER_NAME}. Ты {?PLAYER.GENDER}такая красивая{?}такой красивый{\?}!" />
+    <string id="sotor_myth_lich_cer_10" text="Здесь так холодно. Мы что, в пещере?" />
+    <string id="sotor_myth_lich_cer_11" text="В пещере? Нет, что за нелепость. Мы в сельской часовне." />
+    <string id="sotor_myth_lich_cer_12" text="Это что, летучая мышь?" />
+    <string id="sotor_myth_lich_cer_13" text="Голуби у нас закончились, {?SPOUSE.GENDER}моя дорогая{?}мой дорогой{\?}. К счастью, к этому месту прилагается целая уйма летучих мышей." />
+    <string id="sotor_myth_lich_cer_14" text="О, как мило. А что это на полу? Это кровь?" />
+    <string id="sotor_myth_lich_cer_15" text="Вино." />
+    <string id="sotor_myth_lich_cer_16" text="О. Хороший год?" />
+    <string id="sotor_myth_lich_cer_17" text="Совсем свежий." />
+    <string id="sotor_myth_lich_cer_18" text="Кхм. Дорогие возлюбленные, мы собрались здесь сегодня перед лицом мёртвых, чтобы соединить эти две души священными узами брака на всю вечность." />
+    <string id="sotor_myth_lich_cer_19" text="Если кто-то из присутствующих знает причину, по которой эти две души не могут быть соединены, пусть скажет сейчас или молчит вечно." />
+    <string id="sotor_myth_lich_p_cer_object" text="Я возражаю!" />
+    <string id="sotor_myth_lich_p_cer_silent" text="..." />
+    <string id="sotor_myth_lich_cer_20" text="Ой, не обращайте на {?PLAYER.GENDER}неё{?}него{\?} внимания. {?PLAYER.GENDER}Она{?}Он{\?} просто волнуется." />
+    <string id="sotor_myth_lich_cer_21" text="Волнуется? {?PLAYER.GENDER}Она{?}Он{\?} срывает мне всю церемонию! Я кропотливо учил этих летучих мышей разлетаться по сигналу!" />
+    <string id="sotor_myth_lich_cer_22" text="Чудесно!" />
+    <string id="sotor_myth_lich_cer_23" text="...Чем это пахнет?" />
+    <string id="sotor_myth_lich_cer_24" text="Ох, кто-то из гостей принёс квашеную селёдку! Местный деликатес, как мне сказали." />
+    <string id="sotor_myth_lich_cer_25" text="Ой, г-где же они все?" />
+    <string id="sotor_myth_lich_cer_26" text="Прямо у тебя за спиной, {?SPOUSE.GENDER}моя дорогая{?}мой дорогой{\?}. Только не оборачивайся, это плохая примета!" />
+    <string id="sotor_myth_lich_cer_27" text="Ой... какие они тихие." />
+    <string id="sotor_myth_lich_cer_28" text="Превосходное воспитание, не иначе. А теперь клятвы!" />
+    <string id="sotor_myth_lich_cer_29" text="{?SPOUSE.GENDER}Согласна{?}Согласен{\?} ли ты, {SPOUSE_NAME}, взять {PLAYER_NAME} в {?PLAYER.GENDER}законные жёны{?}законные мужья{\?}, чтобы любить и беречь, в болезни и здравии, пока смерть не разлучит вас?" />
+    <string id="sotor_myth_lich_cer_30" text="{?SPOUSE.GENDER}Согласна! Я так счастлива{?}Согласен! Я так счастлив{\?}." />
+    <string id="sotor_myth_lich_cer_31" text="Пока смерть не разлучит вас. Если вдуматься, планка до смешного низкая." />
+    <string id="sotor_myth_lich_cer_32" text="А ты, {PLAYER_NAME}? {?PLAYER.GENDER}Согласна{?}Согласен{\?} ли ты взять {?SPOUSE.GENDER}её в законные жёны{?}его в законные мужья{\?}, чтобы любить и беречь, пока смерть не разлучит вас... и ещё долго после?" />
+    <string id="sotor_myth_lich_p_cer_ido" text="{?PLAYER.GENDER}Согласна{?}Согласен{\?}." />
+    <string id="sotor_myth_lich_p_cer_cant" text="Я не могу этого сделать." />
+    <string id="sotor_myth_lich_cer_out_1" text="Сейчас? У нас церемония в самом разгаре, и летучие мыши уже на позициях! Тебе что, одолжить мой хребет?" />
+    <string id="sotor_myth_lich_cer_urge_1" text="Сделаем вид, что я этого не слышал. Итак, на чём мы остановились? Ах да, клятвы!" />
+    <string id="sotor_myth_lich_cer_urge_2" text="Мужайся, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}." />
+    <string id="sotor_myth_lich_cer_urge_3" text="Помнишь? Нет ничего жесточе для {?SPOUSE.GENDER}неё{?}него{\?}, чем твоё колебание. Сделай это. Сейчас же." />
+    <string id="sotor_myth_lich_cer_33" text="Святой отец... а где ваше лицо?" />
+    <string id="sotor_myth_lich_cer_34" text="Там, где я его оставил, {?SPOUSE.GENDER}дорогая{?}дорогой{\?}." />
+    <string id="sotor_myth_lich_cer_35" text="...{PLAYER_NAME}? Почему ты так на меня смотришь?" />
+    <string id="sotor_myth_lich_p_cer_sorry" text="Прости." />
+    <string id="sotor_myth_lich_p_cer_silent2" text="..." />
+    <string id="sotor_myth_lich_cer_36" text="...За что?" />
+    <string id="sotor_myth_lich_cer_37" text="Прекрати, ты сбиваешь чары!" />
+    <string id="sotor_myth_lich_cer_38" text="Объявляю вас связанными на всю вечность. Можете убить {?SPOUSE.GENDER}невесту{?}жениха{\?}! Быстрее!" />
+    <string id="sotor_myth_lich_cer_39" text="...Ох." />
+    <string id="sotor_myth_lich_p_cer_execute" text="..." />
+    <string id="sotor_myth_lich_p_cer_cant2" text="Я не могу этого сделать." />
+    <string id="sotor_myth_lich_cer_out_2" text="Я же говорил тебе поторопиться! Теперь опять придётся стирать {?SPOUSE.GENDER}ей{?}ему{\?} память. Спи, {?SPOUSE.GENDER}миледи{?}милорд{\?}... спи-и-и-и." />
+    <string id="sotor_myth_lich_cer_out_3" text="Ладно, ладно! Попробуем ещё раз позже. И не думай, что я это забуду!" />
+    <string id="sotor_myth_lich_cer_out_4" text="...Я что, {?SPOUSE.GENDER}упала{?}упал{\?} в обморок?" />
+    <string id="sotor_myth_lich_cer_out_5" text="Просто предсвадебное волнение, {?SPOUSE.GENDER}моя дорогая{?}мой дорогой{\?}. Сейчас я провожу тебя домой." />
+    <string id="sotor_myth_lich_cer_out_6" text="Уже {?PLAYER.GENDER}вернулась{?}вернулся{\?}? Постарайся на этот раз довести дело до конца!" />
+    <string id="sotor_myth_lich_p_rite_no" text="Ещё нет." />
+    <string id="sotor_myth_lich_p_rite_yes" text="Начинай." />
+    <string id="sotor_myth_lich_q7_1" text="Ты хорошо потрудился, мой ученик. А теперь мой выход. Я совершу последний обряд на алтаре. Ты сбросишь смертную плоть и восстанешь вновь, как я." />
+    <string id="sotor_myth_lich_q7_2_1" text="Что? Отступаешь сейчас? Уж если и было время струсить, то до того, как ты {?PLAYER.GENDER}убила{?}убил{\?} {?SPOUSE.GENDER}свою жену{?}своего мужа{\?} на алтаре, не так ли?" />
+    <string id="sotor_myth_lich_q7_2_2" text="Или, может, ты мне не доверяешь? После стольких лет ты правда думаешь, что я устрою тебе такой разочаровывающий конец? Ну же, время сомнений давно прошло." />
+    <string id="sotor_myth_lich_q7_3" text="Ну что, набрался смелости?" />
+    <string id="sotor_myth_lich_q7_4" text="Хорошо. Не двигайся..." />
+
+    <string id="sotor_myth_lich_a_hisphyl_1" text="Моя филактерия? Уж точно не здесь! Наш брат очень скрытен в таких вопросах." />
+    <string id="sotor_myth_lich_a_hisphyl_2" text="По правде говоря, я затерял её лет сто назад. Может, она теперь безделушка в короне какого-нибудь короля? Или лежит на дне океана? Узнать можно только одним способом." />
+    <string id="sotor_myth_lich_a_phyl_1" text="Твоя филактерия теперь постоянный дом твоей души, и именно она удерживает тебя в этом мире. Если твоё тело будет уничтожено, со временем ты возродишься здесь." />
+    <string id="sotor_myth_lich_a_phyl_2" text="Только её уничтожение может убить тебя навсегда, хотя это не так-то просто. У большинства смертных, по правде, нет ни нужных знаний, ни упорства." />
+    <string id="sotor_myth_lich_a_phyl_3" text="Не волнуйся, твоя душа здесь, со мной, в безопасности. Я буду твоим вечным стражем в обозримом будущем." />
+    <string id="sotor_myth_lich_a_powers_1" text="Как лич, ты теперь можешь водить куда большие армии нежити, чем прежде. Кроме того, твой Взрыв агонии стал куда мощнее. С подходящими зачарованиями он испепелит всех врагов за один раз. Но где же в этом веселье?" />
+    <string id="sotor_myth_lich_a_powers_2" text="А, но знай, что теперь ты уязвимее к огню, а священный урон разорвёт твоё тело насквозь. Впрочем, это не конец света. Для того у тебя и есть филактерия." />
+    <string id="sotor_myth_lich_back" text="{?PLAYER.GENDER}Блудная дочь вернулась{?}Блудный сын вернулся{\?}! Чем могу помочь?" />
+    <string id="sotor_myth_lich_p_ask_hisphyl" text="А твоя филактерия?" />
+    <string id="sotor_myth_lich_p_ask_phyl" text="Расскажешь подробнее о моей филактерии?" />
+    <string id="sotor_myth_lich_p_ask_powers" text="Расскажешь подробнее о силах лича?" />
+    <string id="sotor_myth_lich_p_ask_teach" text="Можешь чему-нибудь меня научить?" />
+    <string id="sotor_myth_lich_p_ask_lich" text="У меня есть вопросы о том, каково быть личем." />
+    <string id="sotor_myth_lich_a_ask_lich" text="Спрашивай." />
+    <string id="sotor_myth_lich_p_ask_topup" text="Как мне поддерживать её полной?" />
+    <string id="sotor_myth_lich_a_topup_1" text="Об этом ещё долго-долго можно не беспокоиться. И всё же пара душ, время от времени принесённых в жертву здесь, в святилище, не помешает." />
+    <string id="sotor_myth_lich_p_ask_robe" text="Где мне взять такую же мантию, как у тебя?" />
+    <string id="sotor_myth_lich_a_robe" text="Забавно, что ты спрашиваешь! Я стирал всего пару лет назад, так что у меня как раз есть запасная. Возьми и плащ, и посох, они идут в комплекте." />
+    <string id="sotor_myth_lich_robe_given" text="Древний лич отдаёт вам свои запасные одеяния и посох: {ITEMS}." />
+    <string id="sotor_myth_lich_p_ask_others" text="Есть ли другие, подобные нам?" />
+    <string id="sotor_myth_lich_a_others_1" text="Другие? О, когда-то их было полно, но теперь уже не так много. В былые времена жить вечно было куда популярнее. Короли даже завещали солить себя, умащать маслами и заворачивать в лён, когда отойдут в мир иной." />
+    <string id="sotor_myth_lich_a_others_2" text="Столько ритуалов было тогда, и всё лишь затем, чтобы кусок гниющего мяса выглядел прилично. Впрочем, я никогда не видел в этом особого смысла. Кости куда опрятнее, а жуткая вонь привлекает живых целыми толпами." />
+    <string id="sotor_myth_lich_p_ask_rest" text="Что случилось с остальными?" />
+    <string id="sotor_myth_lich_a_rest_1" text="Ну, случились кое-какие неприятности. Пара стычек, несколько проклятий, как обычно. Большинство уцелевших до сих пор дуются в своих гробницах, словно кучка хнычущих детей." />
+    <string id="sotor_myth_lich_a_rest_2" text="Остальные из нас разбрелись кто куда. Мы ведь не умираем, как видишь, а время от времени ещё несколько выкарабкивались наверх. Лучше не собираться вместе, если не хочешь привлекать к себе внимания." />
+    <string id="sotor_myth_lich_p_ask_living" text="Ты избегаешь живых?" />
+    <string id="sotor_myth_lich_a_living_1" text="Да, живые склонны слишком бурно реагировать на наше присутствие, как ты, возможно, уже {?PLAYER.GENDER}заметила{?}заметил{\?}. И обычно это оборачивается охотниками на ведьм, кострами, жрецами и смертными магами. Как же это всё утомляет." />
+    <string id="sotor_myth_lich_a_living_2" text="Полагаю, отчасти дело в глубоко укоренившейся неуверенности. Они смотрят на нас и видят всё, чем сами не являются, и потому из зависти решают нас уничтожить. Об этом пишет Сегмунт аль-Фрейуд в своём «Трактате о разуме живых», если тебе любопытно." />
+    <string id="sotor_myth_lich_p_ask_changed" text="Что ещё изменилось?" />
+    <string id="sotor_myth_lich_a_changed" text="О, очень многое." />
+    <string id="sotor_myth_lich_p_ask_eat" text="Мне всё ещё нужно есть или спать?" />
+    <string id="sotor_myth_lich_a_eat_1" text="Есть? Чем, своим желудком? Вообще-то можно, но это требует некоторой подготовки." />
+    <string id="sotor_myth_lich_a_eat_2" text="А сон — дело сугубо добровольное. Если мир станет для тебя слишком скучен, можно и вздремнуть, в надежде проснуться во времена поинтереснее." />
+    <string id="sotor_myth_lich_p_ask_heal" text="Мои раны всё ещё будут заживать?" />
+    <string id="sotor_myth_lich_a_heal_1" text="Твоё тело заживает как обычно, однако чем ближе ты к своей филактерии, тем быстрее восстанавливаешься." />
+    <string id="sotor_myth_lich_p_ask_remarry" text="Могу ли я снова вступить в брак?" />
+    <string id="sotor_myth_lich_p_ask_friend" text="Куда делся твой друг?" />
+    <string id="sotor_myth_lich_a_friend_1" text="Этот старый козёл? Совершает свой обход. Где-нибудь всегда есть ещё одно сборище." />
+    <string id="sotor_myth_lich_a_friend_2" text="Дальше у него какой-то бал на севере. Я туда не хожу. Хозяин девятьсот лет сочинял свои стихи, и двери остаются запертыми, пока он не прочтёт всё до последнего слова." />
+    <string id="sotor_myth_lich_p_awake_power" text="Я полон силы." />
+    <string id="sotor_myth_lich_a_awake_power" text="Великолепно! Держись за это чувство, сколько сможешь!" />
+    <string id="sotor_myth_lich_p_awake_cold" text="Холодно. Пусто." />
+    <string id="sotor_myth_lich_a_awake_cold" text="Это из-за отсутствия органов. Привыкнешь, я уверен." />
+    <string id="sotor_myth_lich_p_awake_isthis" text="И это всё?" />
+    <string id="sotor_myth_lich_a_awake_isthis" text="Да. А ты {?PLAYER.GENDER}ждала{?}ждал{\?} фанфар и хора? Я, между прочим, вложил в эту церемонию немало сил. Неблагодарность." />
+    <string id="sotor_myth_lich_q8_1" text="Пробудись, дитя моё. Как ты себя чувствуешь? Всё так, как ты ожидал?" />
+    <string id="sotor_myth_lich_q8_2" text="Теперь ты ходишь среди бессмертных, как и я. Даже если твоё тело будет уничтожено, твоя душа вернётся в филактерию здесь, и со временем ты вновь обретёшь облик. Так что не забывай подпитывать её жертвой время от времени." />
+    <string id="sotor_myth_lich_q8_3" text="Ты также обнаружишь, что твоя магическая сила заметно возросла. Теперь вместе со Взрывом агонии ты можешь направлять ещё одну силу. Иди и опробуй их на первой попавшейся кучке беспомощных мешков с мясом." />
+    <string id="sotor_myth_lich_q8_4" text="Твоя новая жизнь теперь чистый холст. Заполни его как пожелаешь. Среди новообращённых из нас принято захватить королевство или основать империю нежити. Хотя многим из нас всё это рано или поздно надоедает." />
+    <string id="sotor_myth_lich_rv1" text="Что значит, он до сих пор не написал следующую книгу? Ты знаешь, сколько веков я жду? Что? А, что тебе нужно?" />
+    <string id="sotor_myth_lich_rv2" text="Какой здравомыслящий человек напишет столько романов за такой короткий срок? Не иначе нюхает варпкамень... О, как дела?" />
+    <string id="sotor_myth_lich_rv3" text="Как они вообще могли не понять, что это такое? Это же явно трактат о некромантии, написанный невежественным друидом. О, здравствуй." />
+    <string id="sotor_myth_lich_rv4" text="Вилы, значит? Ох уж эти глупые смертные, вот почему никогда нельзя проявлять милосердие! А, давно ты тут стоишь?" />
+    <string id="sotor_myth_lich_rv5" text="Лича перехитрила шайка детишек-мешков с мясом? Какое унижение. Привет! Минутку..." />
+    <string id="sotor_myth_lich_rv6" text="Ставрос, если эта тварь ещё раз выкрикнет концовку, я лично скормлю тебя ей... а, это всего лишь ты. Что такое?" />
+    <string id="sotor_myth_lich_rv7" text="Неужели уже время ужина? А, нет, это просто Калибан вопит. И снова здравствуй, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}!" />
+    <string id="sotor_myth_lich_a_teach_1" text="Твоё поколение вообще грамотно? Что ж, полагаю, я могу поделиться частью своих знаний в обмен на магические свитки." />
+    <string id="sotor_myth_lich_a_teach_2" text="Да, ты принёс мои магические свитки? Что ж, хорошо." />
+    <string id="sotor_myth_lich_p_teach_back" text="Неважно." />
+    <string id="sotor_myth_lich_p_teach_spells" text="А заклинания?" />
+    <string id="sotor_myth_lich_a_teach_spells" text="Мог бы, но тогда ты колдовал бы только как я. Ступай, найди других волшебников. Изучи их знания, укради их книги и возвращайся с тем, чего я ещё не видел." />
+    <string id="sotor_myth_lich_p_teach_field" text="Поход и поле боя." />
+    <string id="sotor_myth_lich_p_teach_rule" text="Правление и плутни." />
+    <string id="sotor_myth_lich_p_teach_sea" text="Море." />
+    <string id="sotor_myth_lich_p_teach_weapons" text="Оружие." />
+    <string id="sotor_myth_lich_taught" text="Древний лич учит вас. Навык «{SKILL}» растёт." />
+    <string id="sotor_myth_lich_teach_count" text="{COUNT} из {HAVE} свитков" />
+    <string id="sotor_myth_lich_teach_preview" text="Ожидаемый прирост: {XP} опыта" />
+    <string id="sotor_myth_lich_taught_levels" text="Древний лич учит вас. {SKILL} растёт с {FROM} до {TO}." />
+    <string id="sotor_myth_lich_teach_ask_title" text="Урок: {SKILL}" />
+    <string id="sotor_myth_lich_teach_ask" text="Сколько Магических свитков вы ему отдадите? У вас {HAVE}." />
+    <string id="sotor_myth_lich_teach_athletics" text="Бегать на своих двоих? Ах да, ты ещё не умеешь левитировать. Ладно." />
+    <string id="sotor_myth_lich_teach_boatswain" text="Управлять командой в деревянном ящике ещё утомительнее, чем постоянная качка. Ты не знаешь боли, пока не попробуешь стошнить, когда физически нечему выйти." />
+    <string id="sotor_myth_lich_teach_bow" text="Ты ведь знаешь, что с этим разобрались даже пещерные люди?" />
+    <string id="sotor_myth_lich_teach_charm" text="Обаяние приходит с возрастом, но, пожалуй, я дам тебе пару советов о лести и красноречии." />
+    <string id="sotor_myth_lich_teach_crafting" text="Постой, ты задумал выковать пару волшебных колечек? Я знаю, что ты замышляешь..." />
+    <string id="sotor_myth_lich_teach_crossbow" text="Если хочешь весь день крутить стальной ворот и стирать суставы, я не стану мешать." />
+    <string id="sotor_myth_lich_teach_engineering" text="Ах, эти современные чудеса. Раньше провести армию скелетов в хорошо защищённый замок было так трудно. Но те дни прошли." />
+    <string id="sotor_myth_lich_teach_leadership" text="Твои приспешники и так служат тебе беспрекословно. Но если это поможет тебе прожить фантазию о Тёмном Властелине, то пожалуйста." />
+    <string id="sotor_myth_lich_teach_mariner" text="Сражаться на качающейся палубе? Ты ведь понимаешь, что скелеты не умеют плавать и идут прямо ко дну?" />
+    <string id="sotor_myth_lich_teach_medicine" text="Обычно я просто зашиваю приспешников магией. Но, полагаю, Ветры не всегда послушны." />
+    <string id="sotor_myth_lich_teach_onehanded" text="Возомнил себя д'Артаньяном? Что ж, смотри." />
+    <string id="sotor_myth_lich_teach_polearm" text="Не думаешь же ты сражаться в первых рядах с пехотой. Или хочешь стать рыцарем? Как зелёный рыцарь! Да..." />
+    <string id="sotor_myth_lich_teach_riding" text="Лошади шумные, грязные и склонны умирать. Любой уважающий себя лич ездит на мёртвом скакуне." />
+    <string id="sotor_myth_lich_teach_roguery" text="Взятки, воровство и удары в спину. Ты будешь шаловливым маленьким лордом, верно?" />
+    <string id="sotor_myth_lich_teach_scouting" text="Как ты собрался видеть, если у тебя нет глаз? Прости, черепная шутка." />
+    <string id="sotor_myth_lich_teach_shipmaster" text="Ты читал историю о Летучем голландце? Так вот, правда куда скучнее легенды. На что только люди не идут, лишь бы не платить налоги." />
+    <string id="sotor_myth_lich_teach_spellcraft" text="Может, лучше набраться практического опыта? Теория далеко не уведёт. Что ж..." />
+    <string id="sotor_myth_lich_teach_steward" text="Твоим мёртвым слугам еда не нужна. Постой, хочешь сказать, ты всё ещё водишься со смертными? О, какой ужас..." />
+    <string id="sotor_myth_lich_teach_tactics" text="Вот это разговор. Двигать приспешников по полю боя почти то же самое, что играть в таблут. Слушай внимательно." />
+    <string id="sotor_myth_lich_teach_throwing" text="Постой, ты ещё и шаман? О, вот это да! Кехехе!" />
+    <string id="sotor_myth_lich_teach_trade" text="Считать медяки и торговаться такая скука. Но, полагаю, империям нужны деньги..." />
+    <string id="sotor_myth_lich_teach_twohanded" text="Хочешь махать огромным топором, как варвар? Грубо, но, полагаю, действенно." />
+    <string id="sotor_myth_lich_teach_which" text="Так что же?" />
+    <string id="sotor_myth_lich_ok" text="Будет сделано." />
+    <string id="sotor_myth_lich_bye" text="Мне пора." />
+    <string id="sotor_myth_lich_none" text="У тебя нет ничего, что мне нужно. Уходи." />
+    <string id="sotor_myth_ctr_souls" text="Пленников принесено в жертву" />
+    <string id="sotor_myth_ctr_lords" text="Лордов принесено в жертву" />
+    <string id="sotor_myth_ctr_spells" text="Выучено заклинаний" />
+    <string id="sotor_myth_ctr_enchants" text="Выучено зачарований" />
+    <string id="sotor_myth_barrow_made" text="Некромант со своими мертвецами захватил {NAME} и превратил его в курган. Он отмечен на вашей карте." />
+    <string id="sotor_myth_no_hideouts_title" text="На этой карте нет убежищ" />
+    <string id="sotor_myth_no_hideouts" text="На этой карте мира нет убежищ, поэтому задание «Путь вознесения» застряло и не может продолжиться. Чтобы это исправить, добавьте убежища на текущую карту, затем загрузите сохранение, сделанное до того, как вы завершили последнюю часть задания." />
+    <string id="sotor_myth_ctr_phyl_items" text="Магических предметов отдано" />
+    <string id="sotor_myth_ctr_phyl_blood" text="Драконья кровь" />
+    <string id="sotor_myth_ctr_phyl_dust" text="Пыль варпкамня" />
+    <string id="sotor_myth_ctr_phyl_gems" text="Драгоценные камни" />
+    <string id="sotor_myth_ctr_phyl_scrolls" text="Магические свитки" />
+
+    <string id="sotor_rl_party" text="Войско лича-соперника" />
+    <string id="sotor_myth_lich_log_wait_events" text="Ждите развития событий." />
+    <string id="sotor_myth_lich_log_word" text="Вы получили письмо от Древнего лича с просьбой прибыть в ваше Тайное святилище." />
+    <string id="sotor_myth_lich_log_rival" text="Разбейте лича-соперника и войско, которое он расположил лагерем у вашего Тайного святилища." />
+    <string id="sotor_rl_won" text="Войско лича-соперника разбито, а его хозяина нигде не видно." />
+    <string id="sotor_myth_lich_rival_1" text="А, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}. Тут приключилась одна довольно утомительная история. Какой-то лич-соперник с войском вторгся прямо в твои земли и устроился там совсем как дома." />
+    <string id="sotor_myth_lich_rival_again" text="А, ты снова здесь. Хочешь сказать, что с нашим незваным гостем покончено? Нет? Жаль." />
+    <string id="sotor_myth_lich_rival_reconsider" text="Снова здесь, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}? Надеюсь, ты {?PLAYER.GENDER}обдумала{?}обдумал{\?} нашу маленькую проблему. Этот выскочка сам себя не выселит." />
+    <string id="sotor_myth_lich_p_rival_who" text="Кто он?" />
+    <string id="sotor_myth_lich_rival_who" text="Какой-то напыщенный старый король, который так и не научился делиться. Он мёртв уже много веков и каким-то образом ничему за это время не научился." />
+    <string id="sotor_myth_lich_p_rival_why" text="Почему бы тебе самому не разобраться с ним?" />
+    <string id="sotor_myth_lich_rival_why" text="О, поверь, я бы с превеликим удовольствием высказал ему всё, что о нём думаю, но я только-только добрался до своей любимой главы в этой книге." />
+    <string id="sotor_myth_lich_rival_why_2" text="К тому же тебе нужна практика. Если ты хочешь стать почтенным личем, придётся научиться управляться с такими выскочками без чужой помощи. Считай это своим выпускным экзаменом." />
+    <string id="sotor_myth_lich_p_rival_go" text="Я с ним разберусь." />
+    <string id="sotor_myth_lich_rival_go" text="Великолепно! Только не забудь взять войско побольше: он... известен своим ужасным тщеславием и всюду таскает за собой всю дворцовую стражу." />
+    <string id="sotor_myth_lich_p_rival_later" text="Не сейчас." />
+    <string id="sotor_myth_lich_rival_later" text="Не мешкай, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}. Чем дольше он засиживается в гостях, тем меньше другие личи будут уважать твои владения." />
+    <string id="sotor_myth_lich_p_rival_lost" text="Лич-соперник меня победил." />
+    <string id="sotor_myth_lich_rival_lost_1" text="Победил? Что ты имеешь в виду? Ты же стоишь прямо здесь! В этом ведь и весь смысл бессмертия, не находишь?" />
+    <string id="sotor_myth_lich_rival_lost_2" text="Что ж, ступай, попробуй снова. Он в ближайшее время никуда не денется." />
+    <string id="sotor_rl_meet" text="Так-так-так, кто это у нас тут? Лич-младенец пришёл поднести дань королю? Надеюсь, вы прихватили достаточно выпивки, потому что другой дани я не принимаю!" />
+    <string id="sotor_rl_meet_return" text="Снова вы, ваше высочество? На этот раз не забыли выпивку?" />
+    <string id="sotor_rl_meet_again" text="Пришли за добавкой, ваше высочество? Отшлёпать вас снова, как раскапризничавшееся дитя? О-хо-хо-хо!" />
+    <string id="sotor_rl_p_fight" text="Твоё войско уйдёт с этих земель или поляжет здесь." />
+    <string id="sotor_rl_fight" text="И кем же вы себя возомнили, чтобы командовать королём? Новым тёмным властелином? Что ж, давайте посмотрим, из какого вы теста, ваше высочество! О-хо-хо!" />
+    <string id="sotor_rl_p_leave" text="В другой раз." />
+    <string id="sotor_rl_leave" text="Я буду прямо здесь, пить за ваше здоровье!" />
+    <string id="sotor_myth_vis_p_friends" text="Вы друзья?" />
+    <string id="sotor_myth_vis_friends_1" text="Друзья? О-хо-хо! Что он вам наговорил? Что я какой-то чужеземный захватчик, покоряющий ваши земли?" />
+    <string id="sotor_myth_vis_friends_2" text="Возможно, я слегка приукрасил. Кехехе." />
+    <string id="sotor_myth_vis_friends_3" text="О-хо-хо, ловко он вас разыграл! Ну-ну, не грустите, это всего лишь проделка старого лича. Вы провели целое войско через всю округу, только чтобы я наконец приехал на выходные!" />
+    <string id="sotor_myth_vis_friends_4" text="Как видишь, хозяин из меня бывает весьма требовательный." />
+    <string id="sotor_myth_vis_friends_5" text="Учту! О-хо-хо-хо!" />
+    <string id="sotor_myth_lich_p_gm_lied_friend" text="Насчёт твоего друга." />
+    <string id="sotor_myth_lich_gm_lied_friend" text="Ах, это? Ну, он был на наших землях, а формально каждый лич — соперник. Мы разыгрываем друг друга, без приглашения вламываемся на чужие вечеринки и приводим войска под двери друг друга. Так уж у нас заведено. Однажды поймёшь, когда подрастёшь." />
+
+    <string id="sotor_myth_vis_1_1" text="Расскажи ещё раз ту, про лицо!" />
+    <string id="sotor_myth_vis_1_1b" text="{?SPOUSE.GENDER}Она{?}Он{\?} спрашивает: «Отец... а где ваше лицо?» А я отвечаю: «Там же, где я его оставил, {?SPOUSE.GENDER}моя дорогая{?}мой дорогой{\?}»." />
+    <string id="sotor_myth_vis_1_1c" text="О-хо-хо-хо! Там же, где оставил! Эту я украду. И {?PLAYER.GENDER}она просто подыграла{?}он просто подыграл{\?}?" />
+    <string id="sotor_myth_vis_1_1d" text="На каждом шагу." />
+    <string id="sotor_myth_vis_1_2" text="О-хо-хо. Мордекай, ты хитрый маленький плут." />
+    <string id="sotor_myth_vis_1_3" text="А, вот и ты, наш новейший тёмный властелин! {?PLAYER.GENDER}Пришла{?}Пришёл{\?} почтить нас своим присутствием?" />
+    <string id="sotor_myth_vis_1_4" text="Рад знакомству, ваше высочество! Принесли в жертву какие-нибудь интересные души в последнее время?" />
+    <string id="sotor_myth_vis_1_5" text="Тсс! Кехехехехе!" />
+    <string id="sotor_myth_vis_1_6" text="Тост! За счастливую пару!" />
+    <string id="sotor_myth_vis_1_7" text="Это книжный клуб, а не свадебный пир. Кехехехе!" />
+    <string id="sotor_myth_vis_1_8" text="О-хо-хо-хо-хо!" />
+    <string id="sotor_myth_vis_nw_1" text="Ну! Как успехи у {?PLAYER.GENDER}новой ученицы{?}нового ученика{\?}?" />
+    <string id="sotor_myth_vis_nw_2" text="Рвения хоть отбавляй. {?PLAYER.GENDER}Она набросилась{?}Он набросился{\?} на дело, как стервятник на падаль." />
+    <string id="sotor_myth_vis_nw_3" text="Настолько хорошо?" />
+    <string id="sotor_myth_vis_nw_4" text="Да, и это слегка тревожит. Я задумал нечто весьма изящное, а {?PLAYER.GENDER}она разделала{?}он разделал{\?} {?SPOUSE.GENDER}бедную девушку{?}беднягу{\?}, как воскресное жаркое!" />
+    <string id="sotor_myth_vis_nw_5" text="О-хо-хо! Деловой подход! {?PLAYER.GENDER}Она{?}Он{\?} мне уже нравится!" />
+    <string id="sotor_myth_vis_nw_6" text="Кто бы сомневался." />
+    <string id="sotor_myth_vis_nw_7" text="Тост! За то, чтобы сразу переходить к делу!" />
+    <string id="sotor_myth_vis_nw_8" text="За это я пить не стану." />
+    <string id="sotor_myth_vis_nw_9" text="Тогда я выпью и твою долю! О-хо-хо-хо-хо!" />
+    <string id="sotor_myth_vis_ret_1" text="Слыхал о «Владыке Западных Пустошей»? Наконец-то шайка святых хулиганов разбила его душу вдребезги!" />
+    <string id="sotor_myth_vis_ret_2" text="Поделом ему! Совершенно предсказуемый конец для столь бездарного злодея." />
+    <string id="sotor_myth_vis_ret_3" text="До дна!" />
+    <string id="sotor_myth_vis_ret_4" text="Оно же проливается прямо сквозь рёбра." />
+    <string id="sotor_myth_vis_ret_5" text="Главное — внимание." />
+    <string id="sotor_myth_vis_ret_6" text="Твои музыканты опять фальшивят." />
+    <string id="sotor_myth_vis_ret_7" text="У них нет лёгких." />
+    <string id="sotor_myth_vis_ret_8" text="Фальшивят душой." />
+    <string id="sotor_myth_vis_ret_9" text="Зачем ты нарядил свою танцовщицу в это платье? В шестой главе похороны!" />
+    <string id="sotor_myth_vis_ret_10" text="Чьи?" />
+    <string id="sotor_myth_vis_ret_11" text="Сборщика налогов." />
+    <string id="sotor_myth_vis_ret_12" text="Тогда, я бы сказал, платье вполне уместно." />
+    <string id="sotor_myth_vis_ret_13" text="Так ходить нельзя." />
+    <string id="sotor_myth_vis_ret_14" text="В мои времена было можно." />
+    <string id="sotor_myth_vis_ret_15" text="В твои времена ещё не было правил." />
+    <string id="sotor_myth_vis_p_q1" text="Что вы тут делаете?" />
+    <string id="sotor_myth_vis_p_party" text="Разве это не вечеринка?" />
+    <string id="sotor_myth_vis_p_playing" text="Во что вы играете?" />
+    <string id="sotor_myth_vis_p_who" text="А ты кто такой?" />
+    <string id="sotor_myth_vis_p_q2" text="Есть советы для нового лича?" />
+    <string id="sotor_myth_vis_p_q3" text="Так что, «Мордекай» всегда был таким?" />
+    <string id="sotor_myth_vis_p_leave" text="У меня дела." />
+    <string id="sotor_myth_vis_q1_1" text="Обсуждаем литературу. Разве не видно? Сейчас мы спорим, смерть героя в пятой книге — это смелое повествовательное решение или автор просто не знает, что делает." />
+    <string id="sotor_myth_vis_q1_2" text="Он полный дилетант, очевидно. Лучше бы держался изначального плана. Повествование вышло бы куда стройнее." />
+    <string id="sotor_myth_vis_q2_1" text="Поручай. Никогда не поднимай скелетов сам, если можешь заставить это сделать ученика-некроманта." />
+    <string id="sotor_myth_vis_q2_2" text="Именно! Последний раз эти руки держали лопату, когда на них ещё была кожа." />
+    <string id="sotor_myth_vis_q2_3" text="И ещё: никогда никому не давай подержать свою филактерию. Морти вот свою потерял." />
+    <string id="sotor_myth_vis_q2_4" text="Я её куда-то задевал. Это разные вещи." />
+    <string id="sotor_myth_vis_q3_1" text="О, хуже. Давным-давно было одно королевство, помешанное на трёх блестящих камнях. Морти их украл и сбыл какому-то выскочке, тёмному властелину на севере. Вышла та ещё каша." />
+    <string id="sotor_myth_vis_q3_2" text="Я был обязан! Они просто не замолкали о них. Я бы сошёл с ума, если бы целую вечность читал трактаты о том, как красивы какие-то камни." />
+    <string id="sotor_myth_vis_leave_1" text="Отлично, займись ими где-нибудь в другом месте. Не видишь, мы пытаемся читать?" />
+    <string id="sotor_myth_vis_leave_2" text="Да, ступайте, ваше высочество. Живо-живо!" />
+    <string id="sotor_myth_vis_party_1" text="Ну, начиналось всё как книжный клуб." />
+    <string id="sotor_myth_vis_party_2" text="Но это было четыре часа назад!" />
+    <string id="sotor_myth_vis_party_3" text="Мы всё ещё обсуждаем книги. Просто гораздо громче и с оркестром." />
+    <string id="sotor_myth_vis_party_4" text="Я привёз музыкантов из самого дома. И танцовщицу тоже. Думали, я не пущу их в дело?" />
+    <string id="sotor_myth_vis_party_5" text="Это его придворные музыканты. Он велел похоронить их вместе с собой." />
+    <string id="sotor_myth_vis_party_6" text="Они сами настояли, говорю вам! Ах да, танцовщица изображает героиню нашей книги. Она разыгрывает для нас шестую главу!" />
+    <string id="sotor_myth_vis_party_7" text="Она очень... старается." />
+    <string id="sotor_myth_vis_playing_1" text="Таблут." />
+    <string id="sotor_myth_vis_playing_2" text="В которой я уверенно побеждаю. Глядите, он застрял!" />
+    <string id="sotor_myth_vis_playing_3" text="Я изучаю возможные ходы." />
+    <string id="sotor_myth_vis_playing_4" text="Он «изучает» их последние десять минут." />
+    <string id="sotor_myth_vis_playing_5" text="Небби жульничает." />
+    <string id="sotor_myth_vis_playing_6" text="Неправда! Ты просто дальше своих фигур не видишь." />
+    <string id="sotor_myth_vis_p_join" text="Можно мне сыграть?" />
+    <string id="sotor_myth_vis_p_playing_back" text="Неважно." />
+    <string id="sotor_myth_vis_who_1" text="Я? Скажите-ка, ваше высочество, вы когда-нибудь читали о тех садах, о которых все твердили в былые времена? Ничего не напоминает?" />
+    <string id="sotor_myth_vis_who_2" text="А ещё он семь лет ел траву." />
+    <string id="sotor_myth_vis_who_3" text="Это был... такой период." />
+    <string id="sotor_myth_vis_who_4" text="И он до сих пор должен мне город." />
+    <string id="sotor_myth_vis_who_5" text="Ой, брось, по нынешним меркам это был совсем крошечный город." />
+    <string id="sotor_myth_vis_who_6" text="И он младше меня!" />
+    <string id="sotor_myth_vis_who_7" text="Лет на десять от силы! Это пустяки. Как бы то ни было, я лишь в гостях. Меня пригласили на выходные." />
+    <string id="sotor_myth_vis_who_8" text="Я пригласил тебя семьдесят лет назад." />
+    <string id="sotor_myth_vis_who_9" text="Ну, мне нужно было править королевством." />
+    <string id="sotor_caliban_neb_p_pet" text="Вы видели тварь в клетке?" />
+    <string id="sotor_caliban_neb_pet_1" text="Того гоблинчика у дверей? О-хо-хо! Морти, ты никогда не говорил, что держишь питомцев! Чего ты за него хочешь? Назови цену!" />
+    <string id="sotor_caliban_neb_debt" text="тот город" />
+    <string id="sotor_caliban_neb_pet_2" text="Он не продаётся, и уж тем более не тебе. Ты мне всё ещё должен за {THE_DEBT}." />
+    <string id="sotor_caliban_neb_pet_3" text="Тогда запиши его на мой счёт!" />
+    <string id="sotor_caliban_neb_pet_4" text="Твой счёт? Небби, у твоего счёта к этому времени уже есть свой собственный счёт." />
+    <string id="sotor_caliban_neb_pet_5" text="О-хо-хо! Тогда я выиграю его у тебя в таблут!" />
+    <string id="sotor_myth_vis_wager_1" text="Новый соперник! Чудесно. Играть с новичком никакого удовольствия." />
+    <string id="sotor_myth_vis_wager_2" text="Я не новичок!" />
+    <string id="sotor_myth_vis_wager_3" text="Что же вы можете поставить на нашу партию? Может, свою душу?" />
+    <string id="sotor_myth_vis_p_wager_yes" text="По рукам." />
+    <string id="sotor_myth_vis_p_wager_no" text="Пожалуй, не стоит." />
+    <string id="sotor_myth_vis_p_wager_ask" text="А что ставите вы?" />
+    <string id="sotor_myth_vis_putup_1" text="Хм. Что-нибудь приятное. Думаю, вам понравится." />
+    <string id="sotor_myth_vis_putup_2" text="Это значит, он ещё не решил." />
+    <string id="sotor_myth_vis_putup_3" text="Я решил! Просто это сюрприз." />
+    <string id="sotor_myth_vis_declined_1" text="Мудро. Никогда не ставь душу против Небби. Он жульничает." />
+    <string id="sotor_myth_vis_declined_2" text="Я не жульничаю! Зануда." />
+    <string id="sotor_myth_vis_lose_1" text="Ха! Теперь ваша душа принадлежит мне!" />
+    <string id="sotor_myth_vis_lose_2" text="Удачи вытащить её из того сосуда. Сомневаюсь, что даже мне это удалось бы... без изрядных усилий." />
+    <string id="sotor_myth_vis_lose_3" text="Хм. Какая аляповатая филактерия. Куда делись простые, незатейливые вещи? Моей был очень славный старый сапог." />
+    <string id="sotor_myth_vis_lose_again" text="Что скажешь насчёт ещё одной партии? Удваиваем ставку!" />
+    <string id="sotor_myth_vis_lose_quad" text="Ещё раз! Учетверяем ставку!" />
+    <string id="sotor_myth_vis_lose_eight" text="В восемь раз! Шансы никогда не были лучше!" />
+    <string id="sotor_myth_vis_lose_track" text="Я уже сбился со счёта, сколько ты мне {?PLAYER.GENDER}должна{?}должен{\?}. Скажем, одна душа, и сыграем ещё!" />
+    <string id="sotor_myth_vis_win_1" text="Так-так! Похоже, в нашем кругу завелась новая акула. Я теперь должен вам свою душу? Какая жалость, я, кажется, потерял её давным-давно." />
+    <string id="sotor_myth_vis_win_2" text="Ты тоже? Как вообще можно уследить за этими штуками?" />
+    <string id="sotor_myth_vis_win_3" text="О-хо-хо! Вот, возьмите-ка лучше это. Так, безделушка, валялась без дела. Режет неплохо." />
+    <string id="sotor_myth_vis_win_4" text="Ты отдаёшь {?PLAYER.GENDER}ей{?}ему{\?}... это?" />
+    <string id="sotor_myth_vis_win_5" text="Что-то мне подсказывает, что {?PLAYER.GENDER}ей{?}ему{\?} он ещё понадобится." />
+    <string id="sotor_myth_vis_back" text="Так, на чём мы остановились?" />
+    <string id="sotor_myth_vis_rematch_lost" text="Вернулись проиграть ещё одну? Осторожнее, такими темпами у вас не останется душ для ставок." />
+    <string id="sotor_myth_vis_no_rematch" text="Ни за что. Одного унижения на столетие вполне достаточно." />
+    <string id="sotor_myth_vis_deal_1" text="Вот, садись на моё место." />
+    <string id="sotor_myth_vis_draw_1" text="Ничья? Как скучно. Мы просто обязаны сыграть ещё раз." />
+    <string id="sotor_myth_vis_tablut_off" text="{?PLAYER.GENDER}Передумала{?}Передумал{\?}? Тогда я заберу своё место обратно." />
+    <string id="sotor_myth_vis_p_join_again" text="Как насчёт партии в таблут?" />
+    <string id="sotor_myth_vis_deal_again" text="Ха! Да вы любитель наказаний. Что ж, начнём сначала!" />
+    <string id="sotor_myth_vis_shamshir_given" text="Кутящий лич вручает вам {ITEM}." />
+    <string id="sotor_myth_vis_p_teach" text="Можешь чему-нибудь меня научить?" />
+    <string id="sotor_myth_vis_teach_1" text="Сейчас? Когда у меня гости? Как грубо." />
+    <string id="sotor_myth_vis_teach_2" text="Сказку на ночь мы вам почитаем потом, ваше высочество." />
+
+    <string id="sotor_gi_first" text="А, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}. Мне нужно поговорить с тобой о деле, не терпящем отлагательств." />
+    <string id="sotor_gi_p_what" text="В чём дело?" />
+    <string id="sotor_gi_p_not_now" text="Не сейчас." />
+    <string id="sotor_gi_not_now" text="Что? Нет, послушай, это правда срочное дело. А ну вернись!" />
+    <string id="sotor_gi_again" text="Ну что, {?PLAYER.GENDER}готова{?}готов{\?} меня выслушать?" />
+    <string id="sotor_gi_pitch_1" text="Теперь, когда ты ходишь среди бессмертных, тебе надлежит познакомиться с прочими видными особами нашего рода и наладить отношения. Это тонкое дело. На таких собраниях союзы заключаются и рушатся!" />
+    <string id="sotor_gi_pitch_2" text="Скоро состоится Великое могильное вече. Это важнейшее собрание нашего рода, и бывает оно лишь раз в столетие. Не показаться там после твоего недавнего превращения было бы попросту светским самоубийством!" />
+    <string id="sotor_gi_pitch_3" text="Я сам перенесу нас туда. Оденься потемнее и постарайся выглядеть серьёзно." />
+    <string id="sotor_gi_p_go" text="Перенеси меня туда сейчас." />
+    <string id="sotor_gi_p_no" text="Нет, меня это не касается." />
+    <string id="sotor_gi_reconsider" text="Настоятельно прошу тебя передумать. Наш род, может, и терпелив, но только не когда речь о Вече!" />
+    <string id="sotor_gi_ready" text="{?PLAYER.GENDER}Готова{?}Готов{\?}? Ты {?PLAYER.GENDER}надела{?}надел{\?} свои лучшие драпировки?" />
+    <string id="sotor_gi_timed_out" text="Вот ты где. Я же говорил, что мне нужна твоя помощь, а ты просто {?PLAYER.GENDER}ушла{?}ушёл{\?}! Ну и ладно. Посмотрим, как тебе понравится холодный приём." />
+    <string id="sotor_gi_sulk" text="Ла-ла-ла, ничего не слышу. О, это была какая-то назойливая мошка? Кто знает? Ла-ла-ла." />
+    <string id="sotor_gq_title" text="Великое могильное вече" />
+    <string id="sotor_gq_raised" text="У Древнего лича к вам срочное дело." />
+    <string id="sotor_gq_pitched" text="Древний лич пригласил вас на Великое могильное вече, что бывает лишь раз в столетие. Лучше не опаздывать!" />
+    <string id="sotor_gq_market" text="Древний лич оставил вас общаться с гостями на рынке и записаться на турнир." />
+    <string id="sotor_gq_tournament" text="Вы участвуете в турнире Могильного веча. Чтобы начать каждый раунд, поговорите с распорядителем турнира." />
+    <string id="sotor_gq_round_won" text="{ROUND} {MARK}" />
+    <string id="sotor_gq_round_lost" text="{ROUND} {MARK}" />
+    <string id="sotor_gq_round_1" text="Первый раунд, падение Кровавой Твердыни" />
+    <string id="sotor_gq_round_2" text="Второй раунд, состязание лучников" />
+    <string id="sotor_gq_round_3" text="Третий раунд: битва на Красном поле" />
+    <string id="sotor_gq_round_4" text="Четвёртый раунд, дуэль магов" />
+    <string id="sotor_gq_round_5" text="Пятый раунд, пир" />
+    <string id="sotor_gq_go_home" text="Найдите Древнего лича на рынке, когда будете готовы вернуться домой" />
+    <string id="sotor_gq_left_early" text="Вы покинули Великое могильное вече раньше времени. Поговорите с Древним личем в вашем Тайном святилище, чтобы вернуться." />
+    <string id="sotor_gq_end_won" text="Вы выиграли главный приз Великого могильного веча." />
+    <string id="sotor_gq_end_vash" text="Лич под вуалью выиграла главный приз Великого могильного веча." />
+    <string id="sotor_gq_end_neb" text="Кутящий лич выиграл главный приз Великого могильного веча." />
+    <string id="sotor_gq_timed_out" text="Вы так и не отправились на Великое могильное вече. Древний лич с вами не разговаривает." />
+
+    <string id="sotor_gm_arrive" text="А, вот мы и на месте: Великое могильное вече! Узри, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}: политика." />
+    <string id="sotor_gm_p_carnival" text="Похоже на карнавал." />
+    <string id="sotor_gm_carnival" text="Как узколобо! Это карнавал идей, а заодно, пожалуй, и сока. Политика вершится между раундами, и в основном за рюмочкой сока." />
+    <string id="sotor_gm_tourney" text="Разумеется, всё это празднество вертится вокруг великого турнира! Сам я, как и прочие старейшины, уже не участвую в нём напрямую, но ты-то {?PLAYER.GENDER}восстала{?}восстал{\?} совсем недавно! Из тебя {?PLAYER.GENDER}вышла бы достойная соперница{?}вышел бы достойный соперник{\?}, не так ли? Только подумай, какое впечатление ты произведёшь!" />
+    <string id="sotor_gm_p_political" text="Ты говорил, что это дело политическое." />
+    <string id="sotor_gm_political" text="А оно и есть политическое. Просто политику здесь вершат, устраивая на арене грандиозное представление. Влияние копится не сразу, и все мы с чего-то начинаем." />
+    <string id="sotor_gm_p_his_gain" text="А тебе какая с этого выгода?" />
+    <string id="sotor_gm_his_gain" text="Мне? Ну что ты, ничего такого, о чём тебе стоило бы беспокоиться. Я всего лишь твой заботливый наставник. Кехехе!" />
+    <string id="sotor_gm_p_enter" text="Я участвую." />
+    <string id="sotor_gm_overheard_1" text="...Семьдесят три скелета в одной только этой очереди!" />
+    <string id="sotor_gm_overheard_2" text="На семьдесят три больше, нежели подобает." />
+    <string id="sotor_gm_overheard_3" text="Семьдесят четыре!" />
+    <string id="sotor_gm_overheard_4" text="Хм. Некроманты привели ещё одного." />
+    <string id="sotor_gm_juice_ask" text="Сок?" />
+    <string id="sotor_gm_p_juice_what" text="А что в нём?" />
+    <string id="sotor_gm_juice" text="Сок." />
+    <string id="sotor_gm_juice_none" text="Сока нет." />
+    <string id="sotor_gm_p_juice_buy" text="Беру один." />
+    <string id="sotor_gm_p_juice_no" text="Нет, спасибо." />
+    <string id="sotor_gm_neb_1" text="Ну надо же, кого летучие мыши притащили! Кто бы мог подумать, что мы так скоро встретимся снова! {?PLAYER.GENDER}Пришла{?}Пришёл{\?} посмотреть, как победит мой чемпион?" />
+    <string id="sotor_gm_p_neb_three" text="У тебя три чемпиона?" />
+    <string id="sotor_gm_neb_three" text="Ну, нет, не совсем. При жизни они были сиамскими тройняшками и вместе пережили печь... почти целыми. Теперь они хоть и разделены, но связь их вечна." />
+    <string id="sotor_gm_p_neb_reigning" text="А кто действующий чемпион?" />
+    <string id="sotor_gm_neb_reigning" text="Это Вэш, та, что под вуалью. Её чемпионы побеждали на трёх последних Могильных вечах. Советую тебе не засматриваться на неё слишком долго. Как говорится, порой и бездна смотрит на тебя в ответ." />
+    <string id="sotor_gm_vash_1" text="Ты, кто ты {?PLAYER.GENDER}такая{?}такой{\?}? {?PLAYER.GENDER}Пришла{?}Пришёл{\?} поднести мне дань? Твой череп мне незнаком. А я никогда не забываю... и никогда не прощаю, не так ли?" />
+    <string id="sotor_gm_servants_1" text="Да, госпожа!" />
+    <string id="sotor_gm_vash_2" text="Постой, я узнаю эту вонь. Ты одно из творений этого недотёпы. Какого жалкого хозяина ты себе {?PLAYER.GENDER}выбрала{?}выбрал{\?}, зверушка." />
+    <string id="sotor_gm_p_vash_champ" text="Это твой чемпион?" />
+    <string id="sotor_gm_vash_champ" text="Да, это сливки моего урожая этого года. Он весьма неплох, хотя его отец был лучше. Какая досада." />
+    <string id="sotor_gm_p_vash_servants" text="У тебя много слуг." />
+    <string id="sotor_gm_vash_servants" text="Столько, сколько мне угодно. Я держу их в загонах, и они плодятся сами собой. Их собственное маленькое общество берёт на себя и муштру, и школу. Очень действенная система, и они любят свою госпожу. Не так ли?" />
+    <string id="sotor_gm_servants_2" text="Да, госпожа, мы любим вас!" />
+    <string id="sotor_gm_p_vash_want" text="Чего ты от меня хочешь?" />
+    <string id="sotor_gm_vash_want" text="От тебя? Не смеши меня. Почему бы тебе не сбегать и не привести мне своего хозяина? Нам с ним нужно обсудить кое-какие дела." />
+    <string id="sotor_gm_champ_1" text="Госпожа говорит, что мне нельзя разговаривать с соперниками." />
+    <string id="sotor_gm_kid_1" text="А папа победит?" />
+    <string id="sotor_gm_vash_silence" text="Молчать!" />
+    <string id="sotor_gm_elder_1" text="Некроманты. Сколь омерзительно. Влачить кости свои на собрание цивилизованных мертвецов." />
+    <string id="sotor_gm_elder_scent" text="Стой. Запах твой Нам знаком. Знаем ли Мы тебя? ...Нет. Мы никогда не забываем лиц." />
+    <string id="sotor_gm_elder_2" text="Ты ли новый лич? Мы не снисходим до бесед с тебе подобными." />
+    <string id="sotor_gm_elder_3" text="...Обрати же взор на первый раунд. Нам донесли, что инсценировка сия будет весьма любопытна." />
+    <string id="sotor_gm_wraith" text="Оооооххххх..." />
+    <string id="sotor_gm_count_1" text="Ещё один лич? Сколько уже выходит, четыре? Я? Я так давно граф, что и забыл, кем был до этого." />
+    <string id="sotor_gm_count_2" text="Постарайся не умереть в первом раунде. Попробуй во втором, а то и в третьем!" />
+    <string id="sotor_gm_master_1" text="Добро пожаловать, {?PLAYER.GENDER}участница{?}участник{\?}! Меня известили о вашем прибытии. Вас ждут пять раундов, а в самом конце главный приз!" />
+    <string id="sotor_gm_master_2" text="Правила просты: не воскрешать противника посреди поединка. Подкупать судей положено, но без лишнего шума. И не больше одного чемпиона от каждого покровителя." />
+    <string id="sotor_gm_p_master_enter" text="Запишите меня." />
+    <string id="sotor_gm_p_master_wait" text="Мне нужна минутка." />
+    <string id="sotor_gm_ret_mort" text="Ну? Ступай, пообщайся с гостями. И улыбайся почаще, раз уж тебе всё равно привыкать жить без губ." />
+    <string id="sotor_gm_p_ret_mort_bye" text="Я осмотрюсь." />
+    <string id="sotor_gm_ret_mort_bye" text="Вот и славно. И, прошу тебя, постарайся не развязать войну до первого раунда." />
+    <string id="sotor_gm_ret_neb" text="Снова ты? Ну же, выпей со мной, ваше высочество!" />
+    <string id="sotor_gm_p_ret_neb_bye" text="Мне пора." />
+    <string id="sotor_gm_ret_neb_bye" text="С богом! И постарайся выглядеть грозно. О-хо-хо!" />
+    <string id="sotor_gm_ret_vash" text="Опять ты? Я велела тебе сбегать и привести своего хозяина. Ступай!" />
+    <string id="sotor_gm_ret_vash_done" text="Ступай, зверушка. Мы с твоим хозяином уже перекинулись парой слов." />
+    <string id="sotor_gm_ret_champ" text="Прошу, госпожа смотрит." />
+    <string id="sotor_gm_ret_elder" text="Мы изрекли всё, что желали изречь. Ступай прочь!" />
+    <string id="sotor_gm_ret_master" text="Снова вы, {?PLAYER.GENDER}участница{?}участник{\?}? Публика уже теряет терпение, так что, прошу, не мешкайте." />
+    <string id="sotor_gm_master_after" text="Всё закончилось? О, хвала Неумирающему Королю. Пять раундов, ложа, полная капризных бессмертных, и никто никому не объявил войну. Мне нужно выпить. ...Кхм. Поздравляю, {?PLAYER.GENDER}участница{?}участник{\?}!" />
+    <string id="sotor_gm_p_about" text="Расскажи мне о Могильном вече." />
+    <string id="sotor_gm_mort_about" text="Что ты хочешь узнать? Только поживее, пока сок не кончился." />
+    <string id="sotor_gm_p_mort_who" text="Кто бывает на этих сборищах?" />
+    <string id="sotor_gm_mort_who" text="Все, кто что-то значит, или, вернее, все, кто считает, будто что-то значит. Личи, вампиры, призраки, а порой и какая-нибудь банши. Весьма пёстрая компания." />
+    <string id="sotor_gm_p_mort_humans" text="Здесь же живые люди." />
+    <string id="sotor_gm_mort_humans" text="Да, живые здесь есть, но на деле они служат лишь угощением. Я... понимаю, что ты {?PLAYER.GENDER}умерла{?}умер{\?} совсем недавно, а потому умоляю тебя: никакого геройства. Это было бы весьма неловко для нас обоих." />
+    <string id="sotor_gm_p_mort_why" text="А почему турнир?" />
+    <string id="sotor_gm_mort_why" text="Потому что мы бессмертны, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}, а бессмертным бывает ужасно скучно. И ничто так не бодрит, как капелька крови и драмы." />
+    <string id="sotor_gm_p_mort_watch" text="Кого мне стоит остерегаться?" />
+    <string id="sotor_gm_mort_watch" text="Той, что под вуалью. Остерегайся её и всей той скотины, что она притащила в этом году. Небби по большей части безобиден, как ты наверняка уже знаешь. А ещё тут целый набор вампиров. Одни любят играть в рыцарей, а другие принимают чудачество за характер." />
+    <string id="sotor_gm_mort_watch_2" text="Ах да, ещё привидения, на них не трать время. Я не вполне уверен, то ли их как-то приглашают на эти сборища, то ли они просто здесь водятся." />
+    <string id="sotor_gm_neb_about" text="О-о, вопрос! Спрашивай." />
+    <string id="sotor_gm_p_neb_what" text="А что здесь происходит?" />
+    <string id="sotor_gm_neb_what" text="Сплетни! Пари! Уйма сока! А потом турнир, а за ним целый век споров о турнире, пока не настанет следующий." />
+    <string id="sotor_gm_p_neb_won" text="А ты когда-нибудь побеждал?" />
+    <string id="sotor_gm_neb_won" text="Ни разу! Но на этот раз у меня целых три чемпиона. Шансы просто на моей стороне, не находишь?" />
+    <string id="sotor_gm_p_neb_prize" text="А что за главный приз?" />
+    <string id="sotor_gm_neb_prize" text="Легендарный посох! Копия, разумеется. Настоящий много веков назад разнёс в щепки какой-то набожный король. Ужасно невоспитанный был тип." />
+    <string id="sotor_gm_p_neb_juice" text="А что в соке?" />
+    <string id="sotor_gm_neb_juice" text="А ты спроси у торговца. Он тебе всё про него расскажет. О-хо-хо!" />
+    <string id="sotor_gm_neb_shamshir" text="А не мой ли это Шамшир я вижу? Ха! Что за красавец клинок. Возьми его с собой на песок арены. Он не видал настоящего турнира уже четыреста лет." />
+    <string id="sotor_gm_neb_shamshir_2" text="Только не дай громиле, которого притащила Вэш, отнять его у тебя. Не хотелось бы мне развязывать войну, чтобы его вернуть." />
+    <string id="sotor_gm_p_vash_who" text="Кто ты?" />
+    <string id="sotor_gm_vash_who" text="Ты стоишь передо мной и спрашиваешь такое? Неужто вот этим глупец вздумал бросить мне вызов?" />
+    <string id="sotor_gm_vash_who_2" text="При жизни я была царицей, когда твои предки ещё мазались навозом. А в смерти я правлю скотом как богиня. Молись, чтобы ваши империи живых никогда не ступили в мои владения." />
+    <string id="sotor_gm_servants_queen" text="Да здравствует царица!" />
+    <string id="sotor_gm_p_vash_veil" text="Зачем вуаль?" />
+    <string id="sotor_gm_vash_veil" text="Тебе не дозволено лицезреть мой лик, зверушка." />
+    <string id="sotor_gm_vash_back" text="Ну? Выкладывай, зверушка." />
+    <string id="sotor_gm_p_vash_business" text="Какие у тебя с ним дела?" />
+    <string id="sotor_gm_vash_business" text="Давние дела." />
+    <string id="sotor_gm_p_vash_free" text="Отпусти своих слуг." />
+    <string id="sotor_gm_vash_free" text="Куда? Туда? Они умрут с голоду. На много миль вокруг нет ни единой живой твари, которую они могли бы съесть. Здесь их кормят, учат и обожают. Не так ли?" />
+    <string id="sotor_gm_p_vash_tribute" text="Я {?PLAYER.GENDER}принесла{?}принёс{\?} тебе дань." />
+    <string id="sotor_gm_vash_tribute" text="...Сок. Как трогательно. Ты и палачам своим сладости носишь?" />
+    <string id="sotor_gm_vash_tribute_2" text="Ты. Выпей. Посмотрим, не отравлен ли он." />
+    <string id="sotor_gm_p_mort_vash" text="Дама под вуалью хочет тебя видеть." />
+    <string id="sotor_gm_mort_vash" text="Вот как? Ну конечно, хочет. Жди здесь и ничего не трогай." />
+    <string id="sotor_gm_mv_1" text="Мордекай. Ты постарел." />
+    <string id="sotor_gm_mv_2" text="Неужели? Что ж, а ты выглядишь на целый век моложе, моя дорогая. Немного подкрасила глазницы?" />
+    <string id="sotor_gm_mv_3" text="И это {?PLAYER.GENDER}твоя участница{?}твой участник{\?}? От {?PLAYER.GENDER}неё{?}него{\?} разит живыми." />
+    <string id="sotor_gm_mv_4" text="Да, {?PLAYER.GENDER}недавно восставшая и полная{?}недавно восставший и полный{\?} сюрпризов." />
+    <string id="sotor_gm_mv_5" text="Тогда наш уговор в силе. Твой претендент против моего. И когда я выиграю, я потребую из твоих скудных владений всё, что пожелаю." />
+    <string id="sotor_gm_mv_6" text="А когда выиграю я... ты вернёшь это в целости и сохранности." />
+    <string id="sotor_gm_mv_7" text="О, у меня всё в полной сохранности. Я ведь твоя вечная хранительница." />
+    <string id="sotor_gm_mv_8" text="Как же это трогательно." />
+    <string id="sotor_gm_mv_9" text="А теперь ступай. И не забудь наказать свою зверушку за подслушивание." />
+    <string id="sotor_gm_p_mort_after" text="И что это было?" />
+    <string id="sotor_gm_mort_after" text="Небольшое пари между старыми друзьями." />
+    <string id="sotor_gm_p_mort_wager" text="И что ты поставил на кон?" />
+    <string id="sotor_gm_mort_wager" text="Выиграй турнир, и, быть может, узнаешь. Кехехе!" />
+    <string id="sotor_gm_count_visit_2" text="Дважды! Ты {?PLAYER.GENDER}заговорила{?}заговорил{\?} со мной дважды! А-ха-ха!" />
+    <string id="sotor_gm_count_visit_3" text="Трижды! А-ха-ха!" />
+    <string id="sotor_gm_count_visit_4" text="Четыре! Четыре визита! Я могу так хоть всю ночь." />
+    <string id="sotor_gm_count_visit_5" text="Пять! ...Чтобы не сбиться со счёта, мне понадобится больше пальцев." />
+    <string id="sotor_gm_count_tr_1" text="Он говорит, что сок в этом году превосходный." />
+    <string id="sotor_gm_count_tr_2" text="Он говорит, что ему нравятся твои кости." />
+    <string id="sotor_gm_count_tr_3" text="Он говорит, что поставил на меня. Очень мудро. Один мудрый призрак." />
+    <string id="sotor_gm_p_wraith_juice" text="Угощайся соком." />
+    <string id="sotor_gm_wraith_glad" text="Оооооххххх!" />
+    <string id="sotor_gm_count_tr_juice" text="Он говорит спасибо. Пить он его не может, но внимание засчитано." />
+    <string id="sotor_gm_p_kid_juice" text="Хочешь сока?" />
+    <string id="sotor_gm_kid_juice" text="Госпожа говорит, нам нельзя сладкое." />
+    <string id="sotor_gm_kid_grow" text="Я вырасту, папа, и стану сильнее тебя! Ради мамы и ради госпожи!" />
+    <string id="sotor_gm_kid_where" text="А где папа?" />
+    <string id="sotor_gm_vash_stock" text="Скот не кормить." />
+    <string id="sotor_gm_count_visit_6" text="Шесть! Придётся взяться за вторую руку." />
+    <string id="sotor_gm_count_visit_7" text="Семь!" />
+    <string id="sotor_gm_count_visit_8" text="Восемь!" />
+    <string id="sotor_gm_count_visit_9" text="Девять!" />
+    <string id="sotor_gm_count_visit_10" text="Десять!" />
+    <string id="sotor_gm_count_visit_11" text="Одиннадцать! ...Пальцы на руках кончились. Переходим к ногам!" />
+    <string id="sotor_gm_count_visit_12" text="Двенадцать!" />
+    <string id="sotor_gm_count_visit_13" text="Тринадцать!" />
+    <string id="sotor_gm_count_visit_14" text="Четырнадцать!" />
+    <string id="sotor_gm_count_visit_15" text="Пятнадцать!" />
+    <string id="sotor_gm_count_visit_16" text="Шестнадцать!" />
+    <string id="sotor_gm_count_visit_17" text="Семнадцать!" />
+    <string id="sotor_gm_count_visit_18" text="Восемнадцать!" />
+    <string id="sotor_gm_count_visit_19" text="Девятнадцать!" />
+    <string id="sotor_gm_count_visit_20" text="Двадцать! ...И ни одного свободного пальца на ногах. Признаю поражение. Вот, держи сок за труды." />
+    <string id="sotor_gm_count_zero" text="У меня был один сок. Теперь у меня ноль соков. Ноль! А-ха-ха!" />
+    <string id="sotor_gm_juice_price" text="{SOTOR_JUICE_PRICE}{GOLD_ICON}" />
+    <string id="sotor_gm_juice_hint" text="Полностью исцеляет вас." />
+    <string id="sotor_gm_juice_drunk" text="Вы выпиваете сок. Ваши раны затягиваются." />
+    <string id="sotor_gm_juice_unhurt" text="Вы не ранены." />
+    <string id="sotor_gm_juice_bought" text="Вы купили бутылку сока." />
+    <string id="sotor_gm_juice_received" text="{NAME} даёт вам бутылку сока." />
+    <string id="sotor_gm_juice_given" text="{NAME} получает от вас бутылку сока." />
+    <string id="sotor_gm_elder_four" text="Четыре? На четыре больше, нежели подобает!" />
+    <string id="sotor_gm_count_half" text="Четыре с половиной! ...Малыш у прилавка с соком считается за половину. А-ха-ха!" />
+    <string id="sotor_gm_elder_half" text="Ноль целых пять десятых? Ужели ты лишился рассудка?" />
+    <string id="sotor_gm_srv_hello" text="Он смотрит? Не показывай пальцем, меня здесь быть не должно." />
+    <string id="sotor_gm_srv_p_why" text="Что ты здесь делаешь?" />
+    <string id="sotor_gm_srv_why" text="Смотрю, как и все, с дешёвых мест за колонной." />
+    <string id="sotor_gm_srv_p_sweep" text="А кто подметает?" />
+    <string id="sotor_gm_srv_sweep" text="Никто, и если он заметит, я буду очень удивлён." />
+    <string id="sotor_gm_srv_again" text="Меня здесь по-прежнему нет, {?PLAYER.GENDER}студентка{?}студент{\?}." />
+    <string id="sotor_gt_arrive_1" text="Минуточку. Один чемпион на покровителя. Кто выставил троих?" />
+    <string id="sotor_gt_arrive_2" text="Они тройняшки! У них одна душа на троих!" />
+    <string id="sotor_gt_arrive_3" text="...Ладно." />
+    <string id="sotor_gt_arrive_3b" text="Только помните: первый раунд — только сталь." />
+    <string id="sotor_gt_arrive_3c" text="Отлично! Мои ребята не смогли бы колдовать, даже если бы захотели. После той печи у них в головах мало что осталось." />
+    <string id="sotor_gt_arrive_4" text="Никаких заклинаний? Скучный выйдет раунд." />
+    <string id="sotor_gt_arrive_5" text="Терпение! В четвёртом раунде дуэль магов. Постой, разве я не выиграл в прошлом году в кости мешок волшебных камней?" />
+    <string id="sotor_gt_b0_neb" text="Не могу поверить, что это сработало! Выпью за каждого чемпиона, павшего в первом раунде. Хотя так я могу и снова умереть! О-хо-хо!" />
+    <string id="sotor_gt_b0_mort" text="Занавес раздвигается, все взоры обращаются к сцене, и наш отважный герой выходит навстречу толпе." />
+    <string id="sotor_gt_b0_vash" text="Кто тебя сюда пустил? Ступай вниз, к остальному сброду." />
+    <string id="sotor_gt_b0_elder" text="Мы будем пристально следить, чтобы наша история предстала во всей своей истинной, жестокой славе." />
+    <string id="sotor_gt_b0_count" text="В этой ложе семь кресел. Счастливое число!" />
+    <string id="sotor_gt_ann1_1" text="Лорды и леди, призраки и упыри, добро пожаловать на Великое Могильное вече!" />
+    <string id="sotor_gt_ann1_2" text="А теперь объявляем первый раунд! Воссоздание величайшего промаха этого века! Падение Кровавой Твердыни! Заклинания запрещены. Участники, на песок!" />
+    <string id="sotor_gt_ann1_3" text="Участники делятся на две команды! Атакующие штурмуют ворота, а защитники их отбивают! Кто убьёт владыку вражеской команды, тот и выиграл битву!" />
+    <string id="sotor_gt_ann2_1" text="Ну и битва была! Похоже, прошлый раунд изрядно проредил стадо! Благодарим гильдию некромантов за стены — и за то, что их убрали!" />
+    <string id="sotor_gt_ann2_2" text="Следующий раунд... стрельба из лука! Нет, не освистывайте, послушайте! Наши мишени, любезно предоставленные дамой под вуалью, будут двигаться, будут кричать и будут умирать в страшных муках! Кто подстрелит больше всех из-за барьера, тот и выиграл раунд!" />
+    <string id="sotor_gt_ann3_1" text="А теперь — неожиданная интерлюдия! Первый раунд вызвал немало споров, поэтому этот раунд будет рыцарским турниром!" />
+    <string id="sotor_gt_ann3_2" text="Мы воссоздадим битву на Красном поле, где благородный Орден Кровавых Драконов разбил союз Четырёх Орденов в открытом поле. Все по коням — и готовьтесь к новой реке крови!" />
+    <string id="sotor_gt_ann4_1" text="А теперь — момент, которого вы все ждали, долгожданный полуфинал! Магическая дуэль между нашими лучшими волшебниками! Разрешены любые заклинания! Если магические барьеры выдержат, стадион не пострадает, а каждое заклинание останется на безопасной, спортивной силе! Да начнётся колдовство!" />
+    <string id="sotor_gt_ann5_1" text="А теперь, чтобы завершить наш великий турнир, — финальный раунд! Великан прямиком из старых сказаний, что сорок дней бросал вызов войскам, и никто не осмеливался выйти против него на поле боя!" />
+    <string id="sotor_gt_ann5_2" text="Верные старому сказанию, все участники получат лишь оружие той эпохи! И раз уж счёт так ужасно близок, сделаем финал поинтереснее! Кто выиграет последний раунд, тот и заберёт главный приз!" />
+    <string id="sotor_gt_ann5_count" text="Он совсем не близок. Я считал." />
+    <string id="sotor_gt_ann5_mort" text="Кхе-хе-хе." />
+    <string id="sotor_gt_ann5_3" text="Правила просты: последний, кого убьёт великан, выигрывает турнир!" />
+    <string id="sotor_gt_ready" text="{?PLAYER.GENDER}Готова{?}Готов{\?}?" />
+    <string id="sotor_gt_p_yes" text="Да." />
+    <string id="sotor_gt_p_not_yet" text="Ещё нет." />
+    <string id="sotor_gt_quickly" text="Живее. Мы вот-вот начнём." />
+    <string id="sotor_gt_hurry" text="Теперь {?PLAYER.GENDER}готова{?}готов{\?}? Скорее, толпа теряет терпение." />
+    <string id="sotor_gt_ann3_guest" text="А сегодня у нас особый гость! Наш благороднейший старейшина сам выезжает на поединок!" />
+    <string id="sotor_gt_p_need_yes" text="Да." />
+    <string id="sotor_gt_p_need_no" text="Нет." />
+    <string id="sotor_gt_lance_rules" text="По правилам тебе выдадут подходящее оружие." />
+    <string id="sotor_gt_funeral" text="Как знаешь. Это твои похороны." />
+    <string id="sotor_gt_horse_q" text="А конь тебе нужен?" />
+    <string id="sotor_gt_horse_take" text="Конюшни одолжат тебе коня. Вперёд." />
+    <string id="sotor_gt_joust_go" text="Тогда в седло." />
+    <string id="sotor_gt_result_win" text="У Великого Могильного веча новый чемпион!" />
+    <string id="sotor_gt_result_vash" text="...И главный приз, как всегда, остаётся у дамы под вуалью!" />
+    <string id="sotor_gt_result_neb" text="...И главный приз достаётся троице покровителя!" />
+    <string id="sotor_gt_result_mort_win" text="Ступай, наслаждайся победой. Найди меня, когда будешь {?PLAYER.GENDER}готова{?}готов{\?} отправиться домой." />
+    <string id="sotor_gt_result_mort_vash" text="Следовало бы бросить тебя здесь и заставить идти домой пешком. Полагаю, вина на мне — я никудышный учитель. На следующем вече попробуем снова, и на этот раз подготовимся лучше. Найди меня, когда будешь {?PLAYER.GENDER}готова{?}готов{\?} отправиться домой." />
+    <string id="sotor_gt_result_mort_neb" text="Ты {?PLAYER.GENDER}проиграла{?}проиграл{\?}... но хотя бы она не выиграла. Полагаю, вина на мне — я никудышный учитель. На следующем вече попробуем снова, и на этот раз подготовимся лучше. Найди меня, когда будешь {?PLAYER.GENDER}готова{?}готов{\?} отправиться домой." />
+    <string id="sotor_gt_b1_neb_1" text="Видели моих трёх чемпионов? Они бились как истинные Бессмертные!" />
+    <string id="sotor_gt_b1_vash_1" text="Твоя троица полраунда просидела за баррикадой." />
+    <string id="sotor_gt_b1_neb_2" text="Стратегически!" />
+    <string id="sotor_gt_b1_vash_2" text="А ты. Твой «питомец» дерётся как крестьянин!" />
+    <string id="sotor_gt_b1_mort_won" text="Возможно, но {?PLAYER.GENDER}внебрачная дочь{?}внебрачный сын{\?} знатного рода. Как и все великие герои древности!" />
+    <string id="sotor_gt_b1_vash_won" text="Не смотри так самодовольно, впереди ещё четыре раунда." />
+    <string id="sotor_gt_b1_mort_won_2" text="Ещё четыре унижения для тебя." />
+    <string id="sotor_gt_b1_mort_lost" text="Крестьянин с задатками. Посмотрим." />
+    <string id="sotor_gt_b1_vash_lost" text="Не смотри так встревоженно, дорогой, впереди ещё четыре раунда." />
+    <string id="sotor_gt_b1_mort_lost_2" text="Ещё четыре шанса унизить тебя." />
+    <string id="sotor_gt_b1_vash_3" text="Ты смеешь? Хочешь, чтобы я раздавила твоё сердце голыми руками?" />
+    <string id="sotor_gt_b1_mort_won_ind" text="Отлично сработано! Так держать — и приз твой! И немало благосклонности, разумеется." />
+    <string id="sotor_gt_b1_mort_lost_ind" text="Мелкая неудача. Выиграй следующий, иначе я очень рассержусь." />
+    <string id="sotor_gt_b1_neb_ind" text="Молись, чтобы не встретить мою троицу на песке, ваше высочество!" />
+    <string id="sotor_gt_b1_vash_ind" text="Ступай прочь, питомец. Вони твоего хозяина вполне достаточно." />
+    <string id="sotor_gt_b1_wraith" text="Ууууууххх..." />
+    <string id="sotor_gt_b1_count_tr" text="Он говорит, это был очень трогательный раунд." />
+    <string id="sotor_gt_b1_count_tr_won" text="Он говорит, что хотел бы поблагодарить своего чемпиона, где бы тот ни был." />
+    <string id="sotor_gt_b1_count" text="В том раунде пал тридцать один. Я сосчитал каждого... два... три... тридцать один!" />
+    <string id="sotor_gt_b1_elder_1" text="Всё было совсем не так!" />
+    <string id="sotor_gt_b1_elder_2" text="Ворота открыл изнутри предатель, глупцы! Где пьянчуга, что должен был играть предателя?" />
+    <string id="sotor_gt_b1_elder_3" text="И кто напялил шлем нашего прародителя на этого хнычущего негодяя? Он никогда не бежал с воплями ни от одного врага!" />
+    <string id="sotor_gt_b1_elder_4" text="Мы никогда не были столь беспорядочны." />
+    <string id="sotor_gt_b1_elder_after" text="Мы не удостоим этот фарс больше ни единым словом." />
+    <string id="sotor_gt_b2_neb_1" text="Ну и ну! Вот это было живо." />
+    <string id="sotor_gt_b2_mort_1" text="Предательство? Как предсказуемо." />
+    <string id="sotor_gt_b2_vash_1" text="О чём ты? Те лучники просто следовали указаниям." />
+    <string id="sotor_gt_b2_mort_won" text="И всё же {?PLAYER.GENDER}моя ученица{?}мой ученик{\?} всё ещё на ногах, и весь твой подкуп был впустую." />
+    <string id="sotor_gt_b2_vash_won" text="О, время ещё есть, поверь мне." />
+    <string id="sotor_gt_b2_mort_lost" text="Твой грязный трюк, может, и стоил мне этого раунда, но я ещё даже не раскрыл карты." />
+    <string id="sotor_gt_b2_vash_lost" text="Вот как? Проигрыш — часть твоего великого плана?" />
+    <string id="sotor_gt_b2_neb_2" text="Так сколько ты поставил?" />
+    <string id="sotor_gt_b2_mort_2" text="Поставил? С чего бы? Я бы никогда!" />
+    <string id="sotor_gt_b2_vash_2" text="Какой же ты ужасный лжец." />
+    <string id="sotor_gt_b2_mort_ind" text="Будь {?PLAYER.GENDER}любезна{?}любезен{\?}, воздержись от смерти. На твою репутацию здесь поставлено очень многое." />
+    <string id="sotor_gt_b2_neb_ind" text="Похоже, в прошлом раунде ты {?PLAYER.GENDER}была королевой{?}был королём{\?} бала!" />
+    <string id="sotor_gt_b2_vash_ind" text="Не принимай на свой счёт. Если тебе не хватает стойкости для предательства, значит, ты {?PLAYER.GENDER}выбрала{?}выбрал{\?} не ту профессию." />
+    <string id="sotor_gt_b2_elder" text="Луки. Жалчайшее из оружий." />
+    <string id="sotor_gt_b2_count" text="Было столько стрел, что я сбился со счёта! Как я мог?" />
+    <string id="sotor_gt_b3_neb_1" text="Знаете, сколько нынче стоит нанять трёх коней? Они меня по миру пустят!" />
+    <string id="sotor_gt_b3_mort_1" text="Так выставь одного чемпиона, как все." />
+    <string id="sotor_gt_b3_neb_2" text="И разлучить семью? Никогда!" />
+    <string id="sotor_gt_b3_vash_lost" text="Так-то лучше..." />
+    <string id="sotor_gt_b3_mort_lost" text="Ты, кажется, напряжена, моя дорогая." />
+    <string id="sotor_gt_b3_vash_lost_2" text="Ничего мне не кажется!" />
+    <string id="sotor_gt_b3_vash_won" text="Ха! Столько денег на лошадей — и ничего в итоге!" />
+    <string id="sotor_gt_b3_mort_won" text="Ну-ну, моя дорогая, скромность в победе, помнишь?" />
+    <string id="sotor_gt_b3_vash_won_2" text="С чего бы? Твой жалкий питомец продолжает разочаровывать." />
+    <string id="sotor_gt_b3_mort_ind" text="Следующий раунд — магия. Искренне надеюсь, что магия — твоя сильная сторона." />
+    <string id="sotor_gt_b3_neb_ind" text="Интересно, в здешних конюшнях бывают оптовые скидки?" />
+    <string id="sotor_gt_b3_vash_ind" text="Что ещё? Ты испытываешь моё терпение?" />
+    <string id="sotor_gt_b3_count" text="Я, кстати, поставил на даму под вуалью, ничего личного. Сколько я поставил? Четыреста двенадцать крон. Это четыреста, плюс десять, плюс два!" />
+    <string id="sotor_gt_b3_elder" text="Вот это был истинно рыцарский турнир! Ты {?PLAYER.GENDER}показала{?}показал{\?} себя лучше, чем мы предвидели. Хоть ты и мерзость, но, быть может, с толикой рыцарской выучки..." />
+    <string id="sotor_gt_b3_elder_won" text="Ты {?PLAYER.GENDER}видела{?}видел{\?}? Так скакали Кровавые Драконы на Красном поле. Восемьсот лет — и никто ещё не удержался в седле перед нашим копьём." />
+    <string id="sotor_gt_b3_elder_lost" text="Наш скакун оступился в последней сшибке. Никому ни слова, иначе мы разорвём твои жалкие кости в клочья." />
+    <string id="sotor_gt_b4_wait_1" text="Тебе весело на турнире?" />
+    <string id="sotor_gt_b4_p_yes" text="Да." />
+    <string id="sotor_gt_b4_wait_yes" text="Хорошо. А теперь слушай внимательно, что я скажу." />
+    <string id="sotor_gt_b4_p_no" text="Нет." />
+    <string id="sotor_gt_b4_wait_no" text="Не будь ребёнком. Почти всё позади. А теперь слушай внимательно." />
+    <string id="sotor_gt_b4_wait_2" text="Следующий раунд — последний. И, что ж, только он по-настоящему важен... так что держись позади, пока остальные олухи бросаются вперёд и гибнут. Тебе нужно лишь остаться последним на ногах. Уж это-то ты не провалишь?" />
+    <string id="sotor_gt_b4_wait_juice" text="Вот, выпей это перед битвой." />
+    <string id="sotor_gt_b4_vash_lost" text="Когда всё закончится, мне придётся проредить своё стадо и начать заново со свежим материалом." />
+    <string id="sotor_gt_b4_vash_1" text="Остался один раунд. Нервничаешь, дорогой?" />
+    <string id="sotor_gt_b4_mort_1" text="Понятия не имею, о чём ты, моя дорогая." />
+    <string id="sotor_gt_b4_neb_1" text="Она имеет в виду..." />
+    <string id="sotor_gt_b4_mort_2" text="Небби." />
+    <string id="sotor_gt_b4_neb_2" text="...приз. Она имеет в виду приз." />
+    <string id="sotor_gt_b4_vash_2" text="Что ж, будем надеяться, что зверь сегодня голоден." />
+    <string id="sotor_gt_b4_mort_ind" text="Помни, что я тебе сказал." />
+    <string id="sotor_gt_b4_neb_ind" text="Последний раунд — всегда великий пир! О-хо-хо!" />
+    <string id="sotor_gt_b4_vash_ind" text="Наслаждайся последним раундом, пока можешь, питомец. Моих чемпионов поколениями выводили, чтобы убивать таких чудовищ." />
+    <string id="sotor_gt_b3_vash_useless" text="Никчёмный!" />
+    <string id="sotor_gt_b3_vash_words" text="Мне придётся перекинуться парой слов с распорядителем турнира." />
+    <string id="sotor_gmr_duel_vash_guest" text="У-у нас... ещё один особый гость! Дама под вуалью займёт место своего чемпиона в магической дуэли! Слава милосердной и мудрой даме под вуалью!" />
+    <string id="sotor_gmr_duel_vash_horn" text="Преклоните колени сейчас, и, быть может, я позволю вам уползти с арены." />
+    <string id="sotor_gmr_duel_win_lady_vash" text="Дуэль окончена! К удивлению ровно никого, раунд достаётся... даме под вуалью!" />
+    <string id="sotor_gmr_duel_vash_down" text="Дама под вуалью повержена! Носилки! Кто-нибудь, носилки сюда! Есть ли в зале лич-лекарь?" />
+    <string id="sotor_gt_b4v_vash_gloat" text="Слышали, как они трещали? Каждая кость, каждая жила, одна за другой. Я и забыла, как люблю этот звук!" />
+    <string id="sotor_gt_b4v_neb_sporting" text="Это было не очень-то честно, Вашти." />
+    <string id="sotor_gt_b4v_vash_sporting" text="Честно? И это говоришь ты, со своими тремя чемпионами? Что ж, в следующий раз приведи сотню! Тысячу! Я перебью их всех!" />
+    <string id="sotor_gt_b4v_mort_lost" text="Ты {?PLAYER.GENDER}цела{?}цел{\?}? Хорошо. Против неё ты точно {?PLAYER.GENDER}продержалась{?}продержался{\?} дольше, чем я поставил бы. Но это всё уже в прошлом." />
+    <string id="sotor_gt_b4v_mort_outlast" text="Впечатляет. Тебе удалось продержаться дольше неё. О таком большинство не смеет и мечтать." />
+    <string id="sotor_gt_b4v_mort_won" text="Невероятно! Ты её {?PLAYER.GENDER}победила{?}победил{\?}! Ты и правда её {?PLAYER.GENDER}победила{?}победил{\?}! ...Я всегда подозревал, что не ошибся с выбором, но теперь в этом просто нет сомнений." />
+    <string id="sotor_gt_b4v_neb_1" text="Думаешь, она это хорошо воспримет?" />
+    <string id="sotor_gt_b4v_mort_1" text="Она никогда ничего не воспринимала хорошо." />
+    <string id="sotor_gt_b4v_neb_2" text="А ты не боишься, что она выкинет что-нибудь опрометчивое? С чем-нибудь твоим, например?" />
+    <string id="sotor_gt_b4v_neb_3" text="...с твоими чувствами, разумеется. Я имел в виду твои чувства." />
+    <string id="sotor_gt_b4v_neb_ind_won" text="Что ж, Ваше Высочество, это было просто великолепно! О вашей блистательной победе будут судачить весь следующий век! Ваше здоровье! О-хо-хо!" />
+    <string id="sotor_gt_b4v_neb_ind_stretcher" text="Вашти на носилках! За это я выпью! Ваше здоровье! О-хо-хо!" />
+    <string id="sotor_gt_b4v_neb_ind_elders" text="Люблю {?PLAYER.GENDER}славную девушку{?}славного парня{\?}, что уважает старших. Вы ведь нарочно дали ей победить, верно? Ваше здоровье! О-хо-хо!" />
+    <string id="sotor_gt_b4v_vash_ind_taunt" text="Было больно, питомец? Хорошо." />
+    <string id="sotor_gt_b4v_neb_rocks_1" text="Между нами, говорят, в финале будет какое-то чудище, и оно сожрёт моих ребят! Но, по-моему, его голова чудесно смотрелась бы у меня на стене." />
+    <string id="sotor_gt_b4v_neb_rocks_2" text="Мой мешок волшебных камней не принёс мне никакой пользы, но они подходят для пращи и проходят сквозь плоть, как горячий нож сквозь масло. Они твои, если хочешь." />
+    <string id="sotor_gt_b4v_p_rocks_yes" text="Я их возьму." />
+    <string id="sotor_gt_b4v_p_rocks_no" text="Оставь свои камни себе." />
+    <string id="sotor_gt_b4v_neb_rocks_yes" text="Ха! Постарайся не попасть в зрителей случайно. Попади нарочно! О-хо-хо!" />
+    <string id="sotor_gt_b4v_neb_rocks_no" text="Пурист, а? Как знаешь. Надеюсь, ребята опять себя не подожгут." />
+    <string id="sotor_gt_b4v_neb_rocks_after" text="Может, повешу голову этого чудища рядом с последним парнем, который обыграл меня в кости! О-хо-хо!" />
+    <string id="sotor_gt_b4_elder" text="Хмпф. Магия." />
+    <string id="sotor_gt_b4_count" text="Сорок одно заклинание, прежде чем барьер треснул! Вот это качественная работа!" />
+    <string id="sotor_gmr_out_title" text="Без сознания" />
+    <string id="sotor_gmr_out_text" text="Для тебя этот раунд окончен." />
+    <string id="sotor_gmr_out_watch" text="Смотреть" />
+    <string id="sotor_gmr_out_skip" text="Пропустить до конца" />
+    <string id="sotor_gmr_ready" text="Участники, по местам!" />
+    <string id="sotor_gmr_walk_out" text="Участники, покиньте арену и отдохните!" />
+    <string id="sotor_gmr_door" text="Дверь" />
+    <string id="sotor_gmr_door_leave" text="{KEY} Покинуть арену" />
+    <string id="sotor_gmr_arch_bloodbath" text="Довольно. Все, стреляйте в {?PLAYER.GENDER}недавно восставшую{?}недавно восставшего{\?}!" />
+    <string id="sotor_gmr_arch_fight" text="Что это? Среди участников вспыхнула перестрелка! Смелое прочтение правил! Каждое убийство идёт в общий счёт!" />
+    <string id="sotor_gmr_arch_focus" text="Поразительная сосредоточенность у троицы покровителя!" />
+    <string id="sotor_gmr_arch_win_you" text="...И раунд достаётся нашему недавно восставшему личу! Каким-то чудом всё ещё живому!" />
+    <string id="sotor_gmr_arch_win_neb" text="...И раунд достаётся троице покровителя, всем троим!" />
+    <string id="sotor_gmr_arch_win_vash" text="...И раунд достаётся даме под вуалью! Как всегда, прекрасное зрелище!" />
+    <string id="sotor_gmr_joust_win_you" text="Поединок окончен! Раунд достаётся нашему недавно восставшему личу!" />
+    <string id="sotor_gmr_joust_win_neb" text="Поединок окончен! Раунд достаётся чудесной троице! Слава нашему покровителю!" />
+    <string id="sotor_gmr_joust_win_vash" text="Поединок окончен! Раунд достаётся чемпиону дамы под вуалью!" />
+    <string id="sotor_gmr_joust_win_elder" text="Поединок окончен! Раунд достаётся нашему особому гостю, нашему благороднейшему старейшине собственной персоной!" />
+    <string id="sotor_gmr_joust_elder_charge" text="За Красное поле!" />
+    <string id="sotor_gmr_joust_elder_down" text="Нет! На Красном поле всё было не так!" />
+    <string id="sotor_gmr_joust_elder_hunt" text="Лишь ты и Мы. Беги, мерзость!" />
+    <string id="sotor_gmr_joust_win_wraith" text="Поединок окончен! Раунд достаётся покровителю нашего последнего всадника, нашему другу призраку!" />
+    <string id="sotor_gmr_joust_win_count" text="Поединок окончен! Раунд достаётся покровителю нашего последнего всадника, графу!" />
+    <string id="sotor_gmr_down_vash_1" text="Чемпион дамы под вуалью повержен! Дама, похоже, недовольна." />
+    <string id="sotor_gmr_down_vash_2" text="Чемпион дамы под вуалью падает! В её ложе стало очень тихо." />
+    <string id="sotor_gmr_down_vash_3" text="Чемпион дамы под вуалью в песке! Не хотел бы я оказаться на его месте за ужином." />
+    <string id="sotor_gmr_down_vash_4" text="Чемпион дамы под вуалью пал! Кто-нибудь, заберите его, пока она не сделала это сама." />
+    <string id="sotor_gmr_down_vash_5" text="Её чемпион повержен! Дама под вуалью уже присматривает нового." />
+    <string id="sotor_gmr_down_neb_one_1" text="Один из троицы покровителя повержен! Двое других держатся так, будто ничего не случилось." />
+    <string id="sotor_gmr_down_neb_one_2" text="Троица стала парой! Покровитель всё равно поднимает чашу." />
+    <string id="sotor_gmr_down_neb_one_3" text="Один из троих пал! Покровитель пересчитывает на пальцах, на всякий случай." />
+    <string id="sotor_gmr_down_neb_one_4" text="Троица покровителя теперь вдвоём! Он держится молодцом." />
+    <string id="sotor_gmr_down_neb_one_5" text="Минус один из троицы! Покровитель уверяет, что это тактический отдых." />
+    <string id="sotor_gmr_down_neb_all_1" text="Вот и вся троица покровителя! Он заказал ещё сока." />
+    <string id="sotor_gmr_down_neb_all_2" text="Троица покровителя выбыла, вся до единого! Покровитель всё равно аплодирует." />
+    <string id="sotor_gmr_down_neb_all_3" text="На песке больше никого из троицы покровителя! Минута молчания, а потом ещё сока." />
+    <string id="sotor_gmr_down_neb_all_4" text="Все трое повержены! Покровитель уже болеет за кого-то другого." />
+    <string id="sotor_gmr_siege_elder_ram" text="Таран? Не было никакого тарана!" />
+    <string id="sotor_gmr_siege_elder_flee" text="Стой и сражайся, ничтожество! Кровавый Дракон не бежит!" />
+    <string id="sotor_gmr_siege_elder_gate" text="Мы удерживали эти ворота три дня, а не три минуты!" />
+    <string id="sotor_gmr_final_release" text="Выпустить зверя!" />
+    <string id="sotor_gmr_duel_win_you" text="Дуэль окончена! Раунд достаётся нашему недавно восставшему личу!" />
+    <string id="sotor_gmr_duel_win_neb" text="Дуэль окончена! Раунд достаётся чудесной троице! Понятия не имею, как!" />
+    <string id="sotor_gmr_duel_win_vash" text="Дуэль окончена! Раунд достаётся чемпиону дамы под вуалью!" />
+    <string id="sotor_gmr_duel_win_other" text="Дуэль окончена! Раунд достаётся покровителю нашего последнего устоявшего волшебника, графу!" />
+    <string id="sotor_gmr_final_neb_down" text="И троица покровителя повержена! Все трое разом! Вот что бывает, когда делишь одну душу на троих, друзья!" />
+    <string id="sotor_gmr_final_last_you" text="У великана кончились противники! Раунд достаётся {?PLAYER.GENDER}новой любимице публики, недавно восставшей{?}новому любимцу публики, недавно восставшему{\?} {PLAYER_NAME}!" />
+    <string id="sotor_gmr_final_last_neb" text="У великана кончились противники! Раунд достаётся троице покровителя!" />
+    <string id="sotor_gmr_final_last_vash" text="У великана кончились противники! Раунд достаётся чемпиону дамы под вуалью!" />
+    <string id="sotor_gmr_final_last_other" text="У великана кончились противники! Раунд достаётся... покровителю тройняшек? Похоже, он заявил и четвёртого!" />
+    <string id="sotor_gmr_final_slain_you" text="{?PLAYER.GENDER}Недавно восставшая сразила{?}Недавно восставший сразил{\?} великана! Невиданное зрелище! Слава {?PLAYER.GENDER}нашей новой чемпионке{?}нашему новому чемпиону{\?}, {PLAYER_NAME}!" />
+    <string id="sotor_gmr_final_slain_neb" text="Великан сражён! Троицей покровителя, всеми разом! Понятия не имею, как!" />
+    <string id="sotor_gmr_final_slain_vash" text="Великан сражён! Чемпион дамы под вуалью наносит последний удар! Как всегда, прекрасное зрелище от дамы!" />
+    <string id="sotor_gmr_final_slain_other" text="Великан сражён! Его сразил... покровитель тройняшек? Похоже, он заявил и четвёртого!" />
+    <string id="sotor_gmr_siege_win_you" text="Владыка замка мёртв! Раунд достаётся нашему недавно восставшему личу! Вот это поворот!" />
+    <string id="sotor_gmr_siege_win_neb" text="Владыка замка мёртв! Раунд достаётся чудесной троице! Слава нашему покровителю!" />
+    <string id="sotor_gmr_siege_win_vash" text="Владыка замка мёртв! Раунд достаётся чемпиону дамы под вуалью! Как всегда, прекрасное зрелище от дамы!" />
+    <string id="sotor_gmr_siege_win_defenders" text="Владыка атакующих мёртв! Раунд достаётся покровителю защитников... нашему другу призраку!" />
+    <string id="sotor_gmr_siege_win_other" text="Владыка замка мёртв! Раунд достаётся покровителю везучего участника, нашему другу призраку!" />
+    <string id="sotor_gmr_siege_time_up" text="Время вышло! Раунд достаётся покровителю защитников, нашему другу призраку!" />
+    <string id="sotor_gr_w_prize" text="Властью Могильного веча вручаю главный приз: легендарный посох из преданий! Копию, разумеется. Владей им достойно, {?PLAYER.GENDER}чемпионка{?}чемпион{\?}." />
+    <string id="sotor_gr_w_giant" text="А за то, что ты сразил великана, вручаю тебе его оружие. Ему оно больше не понадобится!" />
+    <string id="sotor_gr_w_vash_lost" text="Ты проиграл." />
+    <string id="sotor_gr_w_champ_please" text="Госпожа, прошу вас. Я сделал всё, что-" />
+    <string id="sotor_gr_w_vash_silent" text="..." />
+    <string id="sotor_gr_kid_daddy" text="Нет, папа!" />
+    <string id="sotor_gr_w_vash_hush" text="Тише. Ты — на следующий сезон." />
+    <string id="sotor_gr_w_mort_waste" text="Какая растрата превосходной души." />
+    <string id="sotor_gr_w_neb_forgot" text="Она очень давно не проигрывала. Полагаю, она забыла, каково это." />
+    <string id="sotor_gr_w_mort_splendid" text="Великолепно! Ты хоть понимаешь, что ты {?PLAYER.GENDER}сделала{?}сделал{\?}?" />
+    <string id="sotor_gr_w_p_won" text="{?PLAYER.GENDER}Выиграла{?}Выиграл{\?} турнир." />
+    <string id="sotor_gr_w_p_back" text="{?PLAYER.GENDER}Помогла{?}Помог{\?} тебе кое-что вернуть?" />
+    <string id="sotor_gr_w_mort_fool" text="О, ты {?PLAYER.GENDER}выиграла{?}выиграл{\?} куда больше, {?PLAYER.GENDER}великолепная глупышка{?}великолепный глупец{\?}!" />
+    <string id="sotor_gr_w_mort_sentimental" text="Да. Нечто весьма дорогое сердцу. Я... по глупости поставил это на другого чемпиона несколько веков назад, и его съел дракон. Не спрашивай. На этот раз я поставил на тебя, и твоё выступление было исключительным." />
+    <string id="sotor_gr_w_vash_take" text="Забирай. И забирай свою жалкую зверушку и уходи, пока я не передумала." />
+    <string id="sotor_gr_w_mort_dassie" text="Благодарю, моя дорогая. Ах да, Дасси передаёт сожаления, что не смогла участвовать." />
+    <string id="sotor_gr_w_vash_missed" text="По ней никто не скучал." />
+    <string id="sotor_gr_v_vash_course" text="Ну разумеется." />
+    <string id="sotor_gr_v_champ_won" text="Я победил, госпожа. Можно мне увидеть малыша сегодня вечером?" />
+    <string id="sotor_gr_v_vash_luck" text="Не испытывай судьбу." />
+    <string id="sotor_gr_v_mort_lost" text="Ты {?PLAYER.GENDER}проиграла{?}проиграл{\?}. Ты хоть понимаешь, чего ты меня только что {?PLAYER.GENDER}лишила{?}лишил{\?}?" />
+    <string id="sotor_gr_v_vash_century" text="Не волнуйся, всегда есть следующий век! Муа-ха-ха-ха!" />
+    <string id="sotor_gr_v_neb_chin" text="Выше нос, Морти! Что для нас ещё один век, а? О-хо-хо!" />
+    <string id="sotor_gr_n_neb_claim" text="Ха! Наконец-то! А теперь я забираю свой выигрыш." />
+    <string id="sotor_gr_n_vash_what" text="Какой выигрыш?" />
+    <string id="sotor_gr_n_neb_wager" text="Твоего чемпиона, разумеется. Или ты забыла наш маленький спор? Эй, ты, ты ведь был свидетелем, не так ли?" />
+    <string id="sotor_gr_n_master_correct" text="Покровитель прав, госпожа." />
+    <string id="sotor_gr_n_vash_silence" text="Молчать! Ему можно иметь лишь одного раба." />
+    <string id="sotor_gr_n_neb_skin" text="О, у меня на тебя такие планы! Для начала вытащим тебя из этой кожи!" />
+    <string id="sotor_gr_n_champ_what" text="Из моей чего?" />
+    <string id="sotor_gr_n_vash_wager" text="А то, что ты поставил, остаётся у меня." />
+    <string id="sotor_gr_m_neb_lost" text="Приходи в следующем веке! И приводи друзей. Я всегда рад новым лицам, хоть у нас и нет лиц! О-хо-хо!" />
+    <string id="sotor_gr_m_neb_won" text="{?PLAYER.GENDER}Видела{?}Видел{\?} мою могучую троицу? Чемпионы, все трое! Чем же их наградить, интересно?" />
+    <string id="sotor_gr_m_neb_rocks" text="Ах да, и оставь камни себе. Турнир окончен, а мои ребята с ними и в сарай не попали бы." />
+    <string id="sotor_gr_m_vash_you" text="Наслаждайся призом, зверушка... и дай знать, если когда-нибудь захочешь оставить службу у этого глупца. Я награждаю тех, кто меня впечатляет." />
+    <string id="sotor_gr_m_vash_lost" text="Удачи в следующем веке, зверушка." />
+    <string id="sotor_gr_m_champ_vash" text="Быстрее, пока госпожа не видит. Твой папа победил! Мы едем домой!" />
+    <string id="sotor_gr_m_champ_neb" text="Он всё время меня измеряет. Зачем он всё время меня измеряет?" />
+    <string id="sotor_gr_m_elder" text="{?PLAYER.GENDER}Ты билась{?}Ты бился{\?} с честью — для некроманта." />
+    <string id="sotor_gr_m_count_lost" text="Я проиграл четыреста двенадцать крон. И должен призраку вдвое больше, значит, четыреста двенадцать, умножить на два, плюс четыреста двенадцать... Одна тысяча двести тридцать шесть!" />
+    <string id="sotor_gr_m_count_won" text="Ставка три к одному на четыреста двенадцать крон! Это четыреста двенадцать, умножить на три, плюс мои четыреста двенадцать обратно... Одна тысяча шестьсот сорок восемь!" />
+    <string id="sotor_gr_m_count_tr_won" text="Он поздравляет тебя, чемпион. Он знал, что ты на это способен." />
+    <string id="sotor_gr_m_count_tr_lost" text="Он говорит, что ты бился достойно, и просит не принимать это близко к сердцу. Могильное вече никогда не решается на песке." />
+    <string id="sotor_gr_m_mort_home" text="{?PLAYER.GENDER}Готова{?}Готов{\?} отправиться домой?" />
+    <string id="sotor_gr_m_p_home" text="Отправь меня домой." />
+    <string id="sotor_gm_srv_after" text="Ты {?PLAYER.GENDER}видела{?}видел{\?}, как я махал? Нет, ты же {?PLAYER.GENDER}сидела{?}сидел{\?} наверху, в ложе, с целыми личами." />
+    <string id="sotor_gr_prize_given" text="Распорядитель арены вручает тебе: {ITEM}." />
+
+    <string id="sotor_myth_lich_p_gm_urgent" text="Насчёт того срочного дела." />
+    <string id="sotor_myth_lich_gm_urgent" text="О, так теперь тебе любопытно? Это уже старые новости. Было и прошло. Со мной всё прекрасно. Не волнуйся обо мне." />
+    <string id="sotor_myth_lich_p_gm_urgent_what" text="Что это было?" />
+    <string id="sotor_myth_lich_gm_urgent_what" text="Очень важное событие. Жаль, что ты его {?PLAYER.GENDER}пропустила{?}пропустил{\?}." />
+    <string id="sotor_myth_lich_p_gm_urgent_sorry" text="Мне жаль." />
+    <string id="sotor_myth_lich_gm_urgent_sorry" text="Не надо, а то я снова начну петь." />
+    <string id="sotor_myth_lich_p_barrow" text="Есть курганы, которые стоит разграбить?" />
+    <string id="sotor_myth_lich_barrow_new" text="Как ни странно, да. Один глупый некромант раскопал курган близ {SETTLEMENT} и теперь сидит на груде магических артефактов. На живых такое добро только пропадает, не так ли?" />
+    <string id="sotor_myth_lich_barrow_standing" text="Тот, что близ {SETTLEMENT}, всё ещё на месте, как и его сокровища. Грабить его за тебя я не стану." />
+    <string id="sotor_myth_lich_barrow_none" text="На этой неделе нет ничего, ради чего стоило бы прогуляться. Спроси снова через несколько дней." />
+    <string id="sotor_myth_lich_p_gm_about" text="Насчёт Могильного веча." />
+    <string id="sotor_myth_lich_gm_about_won" text="Слава тебе, {?PLAYER.GENDER}чемпионка{?}чемпион{\?}. {?PLAYER.GENDER}Пришла{?}Пришёл{\?} снова за похвалой? Знаешь, тяга к вниманию совсем не красит." />
+    <string id="sotor_myth_lich_gm_about_vash" text="Обязательно? Я только-только перестал об этом думать." />
+    <string id="sotor_myth_lich_gm_about_neb" text="Этот старый козёл прислал мне уже четыре письма, хвастаясь своей победой. Мне ещё и от тебя это выслушивать?" />
+    <string id="sotor_myth_lich_p_gm_win_back" text="Что ты вернул себе?" />
+    <string id="sotor_myth_lich_gm_win_back" text="Мне правда нужно всё разжёвывать? Не умеешь читать между строк?" />
+    <string id="sotor_myth_lich_p_gm_see" text="Можно на это взглянуть?" />
+    <string id="sotor_myth_lich_gm_see" text="Разумеется, нет." />
+    <string id="sotor_myth_lich_p_gm_is_phyl" text="Это твоя филактерия?" />
+    <string id="sotor_myth_lich_gm_is_phyl_1" text="Как я уже говорил, наш брат очень скрытен в таких вопросах." />
+    <string id="sotor_myth_lich_gm_is_phyl_2" text="...Ну, я-то знаю, где ты хранишь свою, но это неудачный пример. Кехехе!" />
+    <string id="sotor_myth_lich_p_gm_where" text="Где это сейчас?" />
+    <string id="sotor_myth_lich_gm_where" text="В надёжном месте. Во всяком случае, надёжнее, чем в прошлый раз." />
+    <string id="sotor_myth_lich_p_gm_lose" text="Что ты потерял?" />
+    <string id="sotor_myth_lich_gm_lose" text="Потерял? Я ничего не потерял. Оно просто ещё немного погостит у старого друга." />
+    <string id="sotor_myth_lich_p_gm_look_after" text="Она будет о нём заботиться?" />
+    <string id="sotor_myth_lich_gm_look_after" text="О, она прекрасно о нём позаботится. Она очень щепетильна во всём, что касается её вещей." />
+    <string id="sotor_myth_lich_p_gm_get_back" text="Мы можем его вернуть?" />
+    <string id="sotor_myth_lich_gm_get_back" text="В следующем веке. А до тех пор будешь упражняться с пращой." />
+    <string id="sotor_myth_lich_p_gm_tourney" text="Насчёт турнира." />
+    <string id="sotor_myth_lich_gm_tourney" text="Да? У меня до сих пор череп гудит от всей этой музыки." />
+    <string id="sotor_myth_lich_p_gm_rules" text="Правила последнего раунда были довольно странными." />
+    <string id="sotor_myth_lich_gm_rules_won" text="Что за мысли! Ты намекаешь, что не {?PLAYER.GENDER}заслужила{?}заслужил{\?} свою победу?" />
+    <string id="sotor_myth_lich_gm_rules_lost" text="Странными? Они подходили тебе идеально. Какая упущенная возможность." />
+    <string id="sotor_myth_lich_p_gm_did_i" text="А я {?PLAYER.GENDER}заслужила{?}заслужил{\?}?" />
+    <string id="sotor_myth_lich_gm_did_i" text="Кехехе!" />
+    <string id="sotor_myth_lich_p_gm_changed" text="Их поменяли прямо перед началом." />
+    <string id="sotor_myth_lich_gm_changed" text="Правда? Я всегда затыкаю уши, когда говорит распорядитель. Его голос так громок, что поднимет и мёртвых." />
+    <string id="sotor_myth_lich_p_gm_friend" text="Твой друг, похоже, очень мной интересовался." />
+    <string id="sotor_myth_lich_gm_friend" text="Он? О, не забивай себе голову. Секреты он хранит примерно так же, как напитки в своей грудной клетке." />
+    <string id="sotor_myth_lich_p_gm_gifts" text="Он предлагал мне очень полезные подарки." />
+    <string id="sotor_myth_lich_gm_gifts" text="Это просто его безрассудная щедрость. Хотя, заметь, он до сих пор должен мне город." />
+    <string id="sotor_myth_lich_p_gm_archers" text="Его трое лучников ни разу в меня не выстрелили." />
+    <string id="sotor_myth_lich_gm_archers" text="Неподкупные, эти трое. Свидетельство их безупречного характера." />
+    <string id="sotor_myth_lich_p_gm_go_back" text="Мы туда вернёмся?" />
+    <string id="sotor_myth_lich_gm_go_back_won_1" text="Ещё не {?PLAYER.GENDER}насытилась{?}насытился{\?}? Неужто очи мои зрят возродившегося Спартака?" />
+    <string id="sotor_myth_lich_gm_go_back_won_2" text="Можешь ехать без меня. Со временем все эти турниры сливаются в одно, правда." />
+    <string id="sotor_myth_lich_gm_go_back_lost" text="Да. Я уже составил список того, что ты сделаешь иначе, и в нём один пункт." />
+    <string id="sotor_myth_lich_p_gm_lady" text="Насчёт дамы под вуалью." />
+    <string id="sotor_myth_lich_gm_lady" text="А, она." />
+    <string id="sotor_myth_lich_p_gm_who" text="Кто она?" />
+    <string id="sotor_myth_lich_gm_who_1" text="Очень старая, очень озлобленная и очень мстительная королева." />
+    <string id="sotor_myth_lich_gm_who_2" text="Бывшая королева, точнее. И она держит на это обиду дольше, чем существует большинство смертных империй." />
+    <string id="sotor_myth_lich_gm_who_3" text="Хорошо, что ты {?PLAYER.GENDER}поставила{?}поставил{\?} её на место на арене. Хотя подозреваю, она отыграется на самых близких." />
+    <string id="sotor_myth_lich_p_gm_place" text="Она предложила мне место." />
+    <string id="sotor_myth_lich_gm_place" text="Она всем предлагает место. Только не говори, что всерьёз об этом думаешь?" />
+    <string id="sotor_myth_lich_p_gm_rewards" text="Она сказала, что награждает тех, кто её впечатлит." />
+    <string id="sotor_myth_lich_gm_rewards" text="Награждает. Полагаю, её последний чемпион тоже был щедро награждён. Сходи, поговори с ним об этом." />
+    <string id="sotor_myth_lich_p_gm_leave" text="Я {?PLAYER.GENDER}могла{?}мог{\?} бы уйти?" />
+    <string id="sotor_myth_lich_gm_leave" text="Ты можешь идти куда пожелаешь, {?PLAYER.GENDER}моя ученица{?}мой ученик{\?}." />
+    <string id="sotor_myth_lich_p_gm_guardian" text="Она назвала себя твоей вечной хранительницей." />
+    <string id="sotor_myth_lich_gm_guardian" text="Да, у неё весьма своеобразная одержимость обладанием, как ты, несомненно, {?PLAYER.GENDER}заметила{?}заметил{\?}." />
+    <string id="sotor_myth_lich_p_gm_said" text="Ты говорил мне то же самое." />
+    <string id="sotor_myth_lich_gm_said" text="Видимо, это одно из тех старых выражений." />
+    <string id="sotor_myth_lich_p_gm_dassie" text="Кто такая Дасси?" />
+    <string id="sotor_myth_lich_gm_dassie" text="Старая подруга. Она обожает всем выражать свои сожаления. Довольно странное увлечение." />
+    <string id="sotor_myth_lich_p_gm_know" text="Откуда ты её знаешь?" />
+    <string id="sotor_myth_lich_gm_know_1" text="Я её вырастил." />
+    <string id="sotor_myth_lich_gm_know_2" text="...С детства. Я растил её, когда она была ребёнком. Помилуй, чего только ты не надумаешь." />
+    <string id="sotor_myth_lich_p_gm_dislike" text="Почему она её недолюбливает?" />
+    <string id="sotor_myth_lich_gm_dislike" text="Дасси когда-то взяла у неё одну вещь. Кажется, это был стул? Это было так давно." />
+    <string id="sotor_myth_lich_p_gm_lied" text="Ты мне солгал." />
+    <string id="sotor_myth_lich_gm_lied" text="О чём? Придётся уточнить." />
+    <string id="sotor_myth_lich_p_gm_lied_spouse" text="Насчёт {?SPOUSE.GENDER}моей жены{?}моего мужа{\?}." />
+    <string id="sotor_myth_lich_gm_lied_spouse_wed" text="А что с {?SPOUSE.GENDER}ней{?}ним{\?}? Мы устроили такую вдохновенную церемонию. У {?SPOUSE.GENDER}твоей жены{?}твоего мужа{\?} была ночь всей жизни, как я и обещал." />
+    <string id="sotor_myth_lich_gm_lied_spouse_kill" text="На меня не смотри, это всё ты. Мне даже не довелось провести церемонию." />
+    <string id="sotor_myth_lich_p_gm_die" text="{?SPOUSE.GENDER}Ей{?}Ему{\?} обязательно было умирать?" />
+    <string id="sotor_myth_lich_gm_die" text="Кто-то всегда должен умереть." />
+    <string id="sotor_myth_lich_p_gm_lied_phyl" text="Насчёт твоей филактерии." />
+    <string id="sotor_myth_lich_gm_lied_phyl_won" text="Где тут ложь? Я сказал, что куда-то её задевал, а теперь она на месте." />
+    <string id="sotor_myth_lich_gm_lied_phyl_lost" text="Где тут ложь? Я сказал, что куда-то её задевал, и она по-прежнему не на месте." />
+    <string id="sotor_myth_lich_p_gm_lied_gm" text="Насчёт Могильного веча." />
+    <string id="sotor_myth_lich_gm_lied_gm_1" text="Это было политическое собрание, как я и говорил. И ты, безусловно, {?PLAYER.GENDER}произвела{?}произвёл{\?} впечатление." />
+    <string id="sotor_myth_lich_gm_lied_gm_2" text="И я действительно был твоим заботливым наставником, я даже угостил тебя соком! Какая ещё поддержка тебе нужна?" />
+    <string id="sotor_myth_lich_p_gm_lied_all" text="Насчёт всего." />
+    <string id="sotor_myth_lich_gm_lied_all" text="Всё, что я тебе говорил, было правдой, особенно ложь." />
+    <string id="sotor_myth_lich_p_gm_why_me" text="Почему я?" />
+    <string id="sotor_myth_lich_gm_why_me_1" text="Почему ты? То есть почему я даровал тебе силу и бессмертие? Почему я превратил неуклюжего некроманта-недоучку в грозного повелителя мёртвых?" />
+    <string id="sotor_myth_lich_gm_why_me_2" text="Видишь ли, {?PLAYER.GENDER}моя дорогая{?}мой дорогой{\?}, я почти ничего и не сделал. Для танго нужны двое, и это ты {?PLAYER.GENDER}вела{?}вёл{\?} наш маленький танец на каждом шагу." />
+    <string id="sotor_myth_lich_a_remarry_1" text="Это шутка? Предоставлю тебе выяснить это {?PLAYER.GENDER}самой{?}самому{\?}." />
+    <string id="sotor_myth_lich_p_feed_phyl" text="У меня есть магические предметы для филактерии." />
+    <string id="sotor_myth_lich_q8_5" text="Или, может, тебе понравится читать? У меня есть отличные рекомендации, если интересно. Нет? Что ж, время от времени я собираю книжный клуб. Заходи, если хочешь." />
+
+    <string id="sotor_myth_opt_enter_graveyard" text="Войти на кладбище" />
+    <string id="sotor_myth_opt_sanctum_walk" text="Войти в Тайное святилище" />
+    <string id="sotor_myth_opt_sanctum_wait" text="Подождать здесь некоторое время" />
+    <string id="sotor_myth_sanctum_waiting" text="Вы ждёте в своём Тайном святилище." />
+    <string id="sotor_myth_opt_sanctum_stop_wait" text="Прекратить ожидание" />
+    <string id="sotor_myth_sanctum_claimed" text="Вы забираете себе {NAME}. Отныне это ваше Тайное святилище." />
+    <string id="sotor_myth_phyl_items_title" text="Накормить филактерию" />
+    <string id="sotor_myth_phyl_items_text" text="Выберите до {COUNT} магических предметов." />
+    <string id="sotor_myth_reward_barrows" text="Древний лич отмечает на вашей карте, где находится курган." />
+    <string id="sotor_myth_reward_hideouts" text="Древний лич показывает вам, где прячутся разбойники. Их убежища теперь на вашей карте." />
+    <string id="sotor_myth_reward_formula" text="Древний лич учит вас зачарованию «{NAME}»." />
+    <string id="sotor_myth_reward_formula_none" text="У Древнего лича нет формулы, которой вы бы ещё не знали." />
+    <string id="sotor_myth_ctr_phyl_amber" text="Янтарные кристаллы" />
+    <string id="sotor_myth_ctr_phyl_water" text="Святая вода" />
+    <string id="sotor_myth_morale_fear" text="Живые страшатся вашей не-смерти" />
+    <string id="sotor_myth_heal_phylactery" text="Близость филактерии" />
+    <string id="sotor_myth_sanctum_text" text="Оплот вашей силы. В кургане тихо, и мертвецы внутри клянутся вам в верности." />
+    <string id="sotor_myth_sanctum_name" text="Тайное святилище" />
+    <string id="sotor_sanctum_dead_opt" text="Призвать своих мертвецов" />
+    <string id="sotor_sanctum_dead_left" text="Мертвецы вашего святилища" />
+    <string id="sotor_sanctum_dead_full" text="Ваше святилище вмещает не больше {COUNT} мертвецов." />
+    <string id="sotor_myth_page_lich" text="В {YEAR} году {CHARACTER.NAME} принимает смерть на алтаре от руки Древнего лича и восстаёт личем." />
+    <string id="sotor_power_req_ascension" text="Нужен путь лича" />
+
+    <string id="malechild" text="Ребёнок" />
+    <string id="sotor_item_sotor_ancient_lich_staff" text="Посох Древнего лича" />
+    <string id="sotor_item_sotor_caliban_loincloth" text="Набедренная повязка Калибана" />
+    <string id="sotor_item_sotor_stephano_phylactery" text="Филактерия Стефано" />
+    <string id="sotor_item_sotor_sycorax_robe" text="Одеяния Сикораксы" />
+    <string id="sotor_item_sotor_sycorax_neckguard" text="Нашейник Сикораксы" />
+    <string id="sotor_item_sotor_sycorax_vambraces" text="Наручи Сикораксы" />
+    <string id="sotor_item_sotor_sycorax_boots" text="Сапоги Сикораксы" />
+    <string id="sotor_item_sotor_champion_armor" text="Доспех чемпиона" />
+    <string id="sotor_item_sotor_champion_boots" text="Сапоги чемпиона" />
+    <string id="sotor_item_sotor_champion_gauntlets" text="Латные рукавицы чемпиона" />
+    <string id="sotor_item_sotor_champion_greatsword" text="Двуручный меч чемпиона" />
+    <string id="sotor_item_sotor_champion_helmet" text="Шлем чемпиона" />
+    <string id="sotor_item_sotor_champion_pauldrons" text="Наплечники чемпиона" />
+    <string id="sotor_item_sotor_count_coat" text="Чёрно-багровый камзол" />
+    <string id="sotor_item_sotor_elamite_boots" text="Эламские сапоги" />
+    <string id="sotor_item_sotor_empire_arm_gauntlet_smith_001" text="Перчатки кузнеца" />
+    <string id="sotor_item_sotor_empire_body_cloth_smith_001" text="Одежда кузнеца" />
+    <string id="sotor_item_sotor_empire_head_hat_marius_leitdorf" text="Шляпа аверландского генерала" />
+    <string id="sotor_item_sotor_empire_head_hat_witch_hunter_001" text="Шляпа охотника на ведьм" />
+    <string id="sotor_item_sotor_empire_head_hat_woodsman_001" text="Кожаная шляпа с полями" />
+    <string id="sotor_item_sotor_empire_leg_boots_smith_001" text="Сапоги кузнеца" />
+    <string id="sotor_item_sotor_gravemoot_juice" text="Сок" />
+    <string id="sotor_item_sotor_gravemoot_nehushtan" text="Нехуштан" />
+    <string id="sotor_item_sotor_greenskin_body_armour_troll_001" text="Вонючие тряпки тролля" />
+    <string id="sotor_item_sotor_greenskin_bracers_troll_001" text="Вонючие ручищи тролля" />
+    <string id="sotor_item_sotor_greenskin_leg_boots_troll_001" text="Вонючие обмотки тролля" />
+    <string id="sotor_item_sotor_greenskin_weapon_club_troll_001" text="Костяная дубина тролля" />
+    <string id="sotor_item_sotor_lich_mantle" text="Мантия лича" />
+    <string id="sotor_item_sotor_lich_mantle_ancient" text="Мантия Древнего лича" />
+    <string id="sotor_item_sotor_lich_robe" text="Одеяния лича" />
+    <string id="sotor_item_sotor_lich_robe_ancient" text="Одеяния Древнего лича" />
+    <string id="sotor_item_sotor_neb_camel_barding" text="Царская верблюжья попона" />
+    <string id="sotor_item_sotor_neb_crown" text="Корона лича" />
+    <string id="sotor_item_sotor_neb_dancer_silks" text="Шелка танцовщицы" />
+    <string id="sotor_item_sotor_neb_namtar" text="Намтар" />
+    <string id="sotor_item_sotor_neb_pelt" text="Шкура Кутящего лича" />
+    <string id="sotor_item_sotor_neb_robes" text="Одеяния Кутящего лича" />
+    <string id="sotor_item_sotor_vash_lace_veil" text="Вуаль госпожи" />
+    <string id="sotor_item_sotor_mistress_cape" text="Плащ госпожи" />
+    <string id="sotor_item_sotor_mistress_gauntlets" text="Латные рукавицы госпожи" />
+    <string id="sotor_item_sotor_mistress_boots" text="Сапоги госпожи" />
+    <string id="sotor_item_sotor_vc_body_armor_vampire_lord_001_vash_bones" text="Доспех госпожи" />
+    <string id="sotor_troop_sotor_ancient_lich" text="Древний лич" />
+    <string id="sotor_troop_sotor_gravemoot_count" text="Граф" />
+    <string id="sotor_troop_sotor_gravemoot_neb_abednego" text="Авденаго" />
+    <string id="sotor_troop_sotor_gravemoot_neb_meshach" text="Мисах" />
+    <string id="sotor_troop_sotor_gravemoot_neb_shadrach" text="Седрах" />
+    <string id="sotor_troop_sotor_gravemoot_skeleton_beggar" text="Скелет" />
+    <string id="sotor_troop_sotor_gravemoot_skeleton_merchant" text="Скелет-торговец" />
+    <string id="sotor_troop_sotor_gravemoot_skeleton_townsman" text="Скелет" />
+    <string id="sotor_troop_sotor_gravemoot_skeleton_townswoman" text="Скелет" />
+    <string id="sotor_troop_sotor_gravemoot_vampire_lady" text="Вампир" />
+    <string id="sotor_troop_sotor_gravemoot_vampire_noble" text="Вампир" />
+    <string id="sotor_troop_sotor_gravemoot_vendor" text="Скелет-лоточник" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_beasts" text="Вампир-шаман" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_fire" text="Скелет-пиромант" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_heavens" text="Скелет-астромант" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_life" text="Вампир-друид" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_light" text="Скелет-иерофант" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_metal" text="Скелет-алхимик" />
+    <string id="sotor_troop_sotor_gravemoot_wizard_necromancy" text="Вампир-некромант" />
+    <string id="sotor_troop_sotor_gravemoot_wraith" text="Призрак" />
+    <string id="sotor_troop_sotor_tournament_master" text="Распорядитель турнира" />
+    <string id="sotor_troop_sotor_troll" text="Тролль" />
+    <string id="sotor_troop_sotor_vampire_bloodsworn" text="Присягнувший крови" />
+    <string id="sotor_troop_sotor_vashti_champion" text="Чемпион Вашти" />
+    <string id="sotor_troop_sotor_vashti_servant" text="Слуга" />
+    <string id="sotor_troop_sotor_vashti_slave" text="Раб" />
+    <string id="sotor_troop_sotor_vashti_slave_woman" text="Рабыня" />
+    <string id="sotor_troop_sotor_veiled_lich" text="Лич под вуалью" />
+    <string id="sotor_troop_sotor_visiting_lich" text="Кутящий лич" />
+    <string id="str_troll_club_handle_001" text="Рукоять костяной дубины тролля" />
+    <string id="str_troll_club_head_001" text="Навершие костяной дубины тролля" />
+    <string id="sotor_servant_court_explain" text="Свидетель сначала даст показания полностью! Затем защита может провести перекрёстный допрос, по одному заявлению." />
+    <string id="sotor_servant_court_ready_q" text="Готова ли защита к перекрёстному допросу свидетеля, или суд выслушает показания ещё раз?" />
+    <string id="sotor_servant_court_p_ready" text="Я готов." />
+    <string id="sotor_servant_court_p_again" text="Ещё раз, пожалуйста." />
+    <string id="sotor_servant_court_repeat" text="Свидетель повторит показания!" />
+    <string id="sotor_servant_court_cross_explain" text="Перекрёстный допрос может начаться! Защита может уточнить любое заявление или возразить, если протокол суда ему противоречит." />
+    <string id="sotor_servant_court_cross_go" text="Перекрёстный допрос может начаться!" />
+    <string id="sotor_servant_choice_text" text="Его душа в твоей власти. Что с ним станет?" />
+    <string id="sotor_servant_choice_hint" text="Выбери, что с ним станет." />
+    <string id="sotor_servant_opt_raise_note" text="Он умрёт и восстанет скелетом, лордом твоего клана. Метла и лавка остаются при нём." />
+    <string id="sotor_servant_opt_altar_note" text="Его душа уйдёт алтарю. То, что от него останется, восстанет призраком и будет вечно мести Святилище." />
+    <string id="sotor_servant_opt_bind_note" text="Его душа уйдёт в самоцвет, и он восстанет младшим личом, лордом твоего клана, что сражается рядом с тобой." />
+    <string id="sotor_servant_court_stairs_s" text="Прекрасно, она бежит по лестнице, а я её только что подмёл! За ней!" />
+    <string id="sotor_caliban_court_stairs" text="Вверх по лестнице, вверх, вверх, вверх! Беги, беги, беги! ...И принеси нам капельку её на пробу, совсем капельку!" />
+    <string id="sotor_servant_chase_lost" text="О, с добрым утром. Чудесно! Она уже на полпути вниз по реке в моей лодке! А ты тут дремлешь в моём бассейне!" />
+    <string id="sotor_servant_execution_title" text="Вы обрываете его жизнь" />
+  </strings>
+</base>

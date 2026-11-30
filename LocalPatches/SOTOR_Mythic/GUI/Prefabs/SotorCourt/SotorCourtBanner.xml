@@ -1,0 +1,14 @@
+
+<Prefab>
+  <Window>
+    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" DoNotAcceptEvents="true" DoNotPassEventsToChildren="true">
+      <Children>
+        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="170" HorizontalAlignment="Center" VerticalAlignment="Center" MarginBottom="120" Sprite="BlankWhiteSquare_9" Color="#000000ff" AlphaFactor="0.6" DoNotAcceptEvents="true" IsVisible="@IsShown">
+          <Children>
+            <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" HorizontalAlignment="Center" VerticalAlignment="Center" DoNotAcceptEvents="true" Text="@BannerText" Brush.FontSize="88" Brush.FontColor="#E8C55AFF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Brush.TextOutlineAmount="0.2" Brush.TextOutlineColor="#1A0A00FF" />
+          </Children>
+        </Widget>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

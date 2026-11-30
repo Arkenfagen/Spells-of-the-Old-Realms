@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <CraftedItem id="sotor_shamshir" name="{=sotor_item_sotor_shamshir}Shamshir" crafting_template="TwoHandedSword" is_merchandise="false" culture="Culture.aserai" modifier_group="sword" value="60000">
+    <Pieces>
+      <Piece id="battania_blade_6" Type="Blade" scale_factor="107" />
+      <Piece id="aserai_guard_2" Type="Guard" />
+      <Piece id="aserai_grip_19" Type="Handle" />
+      <Piece id="aserai_pommel_8" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+</Items>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+
+  <Item id="sotor_empire_flagellant_armor_002" name="{=sotor_item_sotor_empire_flagellant_armor_002}Flagellant Cloth" mesh="flagellant_body_002" weight="2" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4200">
+    <ItemComponent>
+      <Armor body_armor="8" leg_armor="4" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_flagellant_armor_003" name="{=sotor_item_sotor_empire_flagellant_armor_003}Flagellant Cloth" mesh="flagellant_body_003" weight="2" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4200">
+    <ItemComponent>
+      <Armor body_armor="8" leg_armor="4" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_flagellant_armor_004" name="{=sotor_item_sotor_empire_flagellant_armor_004}Flagellant Cloth" mesh="flagellant_body_004" weight="2" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4200">
+    <ItemComponent>
+      <Armor body_armor="8" leg_armor="4" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_bracers_flagellant_001" name="{=sotor_item_sotor_empire_arm_bracers_flagellant_001}Flagellant Bracers" mesh="flagellant_bracers_003" weight="1.5" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="8400">
+    <ItemComponent>
+      <Armor arm_armor="24" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_helm_flagellant_001" name="{=sotor_item_sotor_empire_head_helm_flagellant_001}Flagellant Helmet" mesh="flagellant_helmet_001" weight="2.7" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="900">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="18" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_head_helm_flagellant_002" name="{=sotor_item_sotor_empire_head_helm_flagellant_002}Flagellant Helmet" mesh="flagellant_helmet_002" weight="2.7" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="900">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="18" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_head_helm_flagellant_003" name="{=sotor_item_sotor_empire_head_helm_flagellant_003}Flagellant Blindfold" mesh="flagellant_helmet_003" weight="2.7" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="6300">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="18" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_body_yoke_worn_001" name="{=sotor_item_sotor_empire_body_yoke_worn_001}Flagellant Yoke" mesh="flagellant_shoulderpads_002" weight="9.0" appearance="1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="11200">
+    <ItemComponent>
+      <Armor body_armor="16" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_yoke_worn_002" name="{=sotor_item_sotor_empire_body_yoke_worn_002}Flagellant Yoke" mesh="flagellant_shoulderpads_003" weight="9.0" appearance="1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="11200">
+    <ItemComponent>
+      <Armor body_armor="16" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <CraftedItem id="sotor_empire_weapon_mace_flagellant_flail_001" name="{=sotor_item_sotor_empire_weapon_mace_flagellant_flail_001}Flagellant Flail" crafting_template="sotor_tor_flagellant_mace" is_merchandise="false" culture="Culture.neutral_culture" value="2600">
+    <Pieces>
+      <Piece id="sotor_flagellant_flail_head_001" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_flagellant_flail_handle_001" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_flagellant_flail_002" name="{=sotor_item_sotor_empire_weapon_mace_flagellant_flail_002}Flagellant Flail" crafting_template="sotor_tor_flagellant_mace" is_merchandise="false" culture="Culture.neutral_culture" value="2600">
+    <Pieces>
+      <Piece id="sotor_flagellant_flail_head_002" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_flagellant_flail_handle_001" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_flagellant_flail_003" name="{=sotor_item_sotor_empire_weapon_mace_flagellant_flail_003}Flagellant Flail" crafting_template="sotor_tor_flagellant_mace" is_merchandise="false" culture="Culture.neutral_culture" value="2600">
+    <Pieces>
+      <Piece id="sotor_flagellant_flail_head_003" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_flagellant_flail_handle_001" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_flagellant_001" name="{=sotor_item_sotor_empire_weapon_mace_flagellant_001}Flagellant Mace" crafting_template="sotor_tor_flagellant_mace" is_merchandise="false" culture="Culture.neutral_culture" value="2600">
+    <Pieces>
+      <Piece id="sotor_flagellant_mace_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_flagellant_mace_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_mace_flagellant_002" name="{=sotor_item_sotor_empire_weapon_mace_flagellant_002}Flagellant Great Mace" crafting_template="sotor_tor_flagellant_twohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="6000">
+    <Pieces>
+      <Piece id="sotor_flagellant_mace_002_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_flagellant_mace_002_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+</Items>

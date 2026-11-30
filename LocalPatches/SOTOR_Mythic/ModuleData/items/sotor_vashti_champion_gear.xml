@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+
+  <Item id="sotor_champion_helmet" name="{=sotor_item_sotor_champion_helmet}Champion's Helmet" mesh="empire_lion_black_helmet" weight="3.5" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="34000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="34" hair_cover_type="all" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_champion_armor" name="{=sotor_item_sotor_champion_armor}Champion's Armor" mesh="hero_armor_black_body_001" weight="12.7" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="95000">
+    <ItemComponent>
+      <Armor body_armor="50" leg_armor="20" arm_armor="25" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_champion_pauldrons" name="{=sotor_item_sotor_champion_pauldrons}Champion's Pauldrons" mesh="hero_armor_black_shoulders_001" weight="7.9" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="37000">
+    <ItemComponent>
+      <Armor body_armor="25" arm_armor="12" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_champion_gauntlets" name="{=sotor_item_sotor_champion_gauntlets}Champion's Gauntlets" mesh="hero_armor_black_gauntlets_001" weight="1.5" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="36000">
+    <ItemComponent>
+      <Armor arm_armor="36" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_champion_boots" name="{=sotor_item_sotor_champion_boots}Champion's Boots" mesh="hero_armor_black_boots_001" weight="3.5" appearance="3" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="35000">
+    <ItemComponent>
+      <Armor leg_armor="35" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+
+  <CraftedItem id="sotor_champion_greatsword" name="{=sotor_item_sotor_champion_greatsword}Champion's Greatsword" crafting_template="sotor_tor_twohandedswords_template" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_empire_greatsword_002_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_002_hilt" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_empire_greatsword_002_guard" Type="Guard" />
+      <Piece id="sotor_empire_greatsword_002_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+</Items>

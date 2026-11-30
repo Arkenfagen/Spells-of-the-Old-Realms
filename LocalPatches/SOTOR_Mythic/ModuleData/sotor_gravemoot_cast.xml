@@ -1,0 +1,2368 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+
+  <NPCCharacter id="sotor_gravemoot_count" is_hidden_encyclopedia="true" default_group="Infantry" level="36" name="{=sotor_troop_sotor_gravemoot_count}The Count"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.sotor_vampires">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="240" />
+      <skill id="OneHanded" value="240" />
+      <skill id="TwoHanded" value="200" />
+      <skill id="Polearm" value="180" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.sotor_count_coat" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vampire_lord_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.sotor_count_coat" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vampire_lord_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_tournament_master" is_hidden_encyclopedia="true" default_group="Infantry" level="30" name="{=sotor_troop_sotor_tournament_master}Tournament Master"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.sotor_vampires">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="200" />
+      <skill id="OneHanded" value="200" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_marius_leitdorf" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_marius_leitdorf" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_vashti_servant" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_vashti_servant}Servant"
+                occupation="Townsfolk" culture="Culture.empire">
+    <face>
+      <face_key_template value="BodyProperty.villager_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wraith" is_hidden_encyclopedia="true" default_group="Infantry" level="36" name="{=sotor_troop_sotor_gravemoot_wraith}The Wraith"
+                occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="210" />
+      <skill id="OneHanded" value="210" />
+      <skill id="TwoHanded" value="210" />
+      <skill id="Polearm" value="210" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_002" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_002" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_gravemoot_vendor" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_gravemoot_vendor}Skeleton Vendor"
+                occupation="Townsfolk" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_witch_hunter_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_cloth_smith_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_gauntlet_smith_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_smith_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_witch_hunter_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_cloth_smith_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_gauntlet_smith_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_smith_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_skeleton_townsman" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_gravemoot_skeleton_townsman}Skeleton"
+                occupation="Townsfolk" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.folded_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.folded_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_e" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.heavy_nordic_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.heavy_nordic_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_padded_gambeson" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.northern_leather_vest" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_c" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.light_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.decorated_short_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.decorated_short_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.nordic_padded_cloth" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.sturgia_light_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.fur_trimmed_short_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_short_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.battania_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.long_fur_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_civil_c" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_woodland_outfit" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.long_fur_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_archer_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.layered_robe" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_c_head" />
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.aserai_civil_b" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.empire_cape_a" />
+        <equipment slot="Body" id="Item.padded_leather_shirt" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.layered_leather_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.long_woolen_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.white_coat_over_mail" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.a_battania_cloak_a" />
+        <equipment slot="Body" id="Item.battania_civil_a" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.a_battania_cloak_a" />
+        <equipment slot="Body" id="Item.battania_civil_c" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_civil_a" />
+        <equipment slot="Gloves" id="Item.battania_noble_bracers" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.battania_light_armor_e" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_light_armor_d" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.armored_bearskin" />
+        <equipment slot="Body" id="Item.battania_civil_b" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leather_lamellar_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Cape" id="Item.eastern_studded_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.khuzait_belt_leather" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Cape" id="Item.eastern_studded_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.plumed_fur_lined_helmet" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.tassled_southern_robes" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.desert_padded_cloth" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.pauldron_cape_a" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Gloves" id="Item.strapped_leather_bracers" />
+        <equipment slot="Leg" id="Item.eastern_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Gloves" id="Item.battania_noble_bracers" />
+        <equipment slot="Leg" id="Item.wrapped_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.rough_bearskin" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.battania_cloak_furr" />
+        <equipment slot="Body" id="Item.northern_leather_tabard" />
+        <equipment slot="Gloves" id="Item.northern_brass_bracers" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.pauldron_with_cape" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_skeleton_townswoman" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_gravemoot_skeleton_townswoman}Skeleton"
+                is_female="true" occupation="Townsfolk" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_d" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_wrapped" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_a" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf_b" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_wrapped" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.laced_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.laced_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_a" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf_b" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_tunic_waistcoat" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.southern_shawl" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.tassled_southern_robes" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.tuareg" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.vlandian_corset_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.womens_headwrap_b" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.womens_headwrap_c" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.battania_cloak" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wolf_shoulder" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.bearhead" />
+        <equipment slot="Cape" id="Item.battania_civil_cape" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Body" id="Item.khuzait_dress_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.aserai_tunic_waistcoat" />
+        <equipment slot="Leg" id="Item.eastern_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Leg" id="Item.wrapped_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wolf_shoulder" />
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.southern_shawl" />
+        <equipment slot="Body" id="Item.vlandian_corset_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_skeleton_merchant" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_gravemoot_skeleton_merchant}Skeleton Merchant"
+                occupation="Townsfolk" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.leather_cap" />
+        <equipment slot="Body" id="Item.cloth_apron" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.cloth_apron" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.half_apron" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Leg" id="Item.strapped_leather_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.leather_cap" />
+        <equipment slot="Body" id="Item.leather_apron" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.cloth_apron" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_skeleton_beggar" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_gravemoot_skeleton_beggar}Skeleton"
+                occupation="Townsfolk" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tattered_rags" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.ragged_robes" />
+        <equipment slot="Cape" id="Item.hood" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.tattered_rags" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_vampire_noble" is_hidden_encyclopedia="true" default_group="Infantry" level="21" name="{=sotor_troop_sotor_gravemoot_vampire_noble}Vampire"
+                occupation="Townsfolk" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.folded_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.folded_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_e" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.fine_town_tunic" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.heavy_nordic_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.heavy_nordic_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_padded_gambeson" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.northern_leather_vest" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.empire_horseman_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.empire_warrior_padded_armor_c" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.light_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.decorated_short_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.decorated_short_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.nordic_padded_cloth" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.sturgia_light_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.fur_trimmed_short_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_short_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fur_trimmed_tunic" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.battania_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.long_fur_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_civil_c" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_woodland_outfit" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.long_fur_coat" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_archer_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.layered_robe" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_c_head" />
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.aserai_civil_b" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.empire_cape_a" />
+        <equipment slot="Body" id="Item.padded_leather_shirt" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.layered_leather_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.long_woolen_tunic" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.white_coat_over_mail" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.leather_cavalier_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.a_battania_cloak_a" />
+        <equipment slot="Body" id="Item.battania_civil_a" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.a_battania_cloak_a" />
+        <equipment slot="Body" id="Item.battania_civil_c" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_civil_a" />
+        <equipment slot="Gloves" id="Item.battania_noble_bracers" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.battania_light_armor_e" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.battania_light_armor_d" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.armored_bearskin" />
+        <equipment slot="Body" id="Item.battania_civil_b" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leather_lamellar_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Cape" id="Item.eastern_studded_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.khuzait_belt_leather" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Cape" id="Item.eastern_studded_shoulders" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.fur_hat" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.plumed_fur_lined_helmet" />
+        <equipment slot="Body" id="Item.khuzait_fortified_armor" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.tassled_southern_robes" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.desert_padded_cloth" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.pauldron_cape_a" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Gloves" id="Item.strapped_leather_bracers" />
+        <equipment slot="Leg" id="Item.eastern_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Gloves" id="Item.battania_noble_bracers" />
+        <equipment slot="Leg" id="Item.wrapped_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.rough_bearskin" />
+        <equipment slot="Body" id="Item.khuzait_civil_coat" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.battania_cloak_furr" />
+        <equipment slot="Body" id="Item.northern_leather_tabard" />
+        <equipment slot="Gloves" id="Item.northern_brass_bracers" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.pauldron_with_cape" />
+        <equipment slot="Body" id="Item.merchants_fur_coat" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_vampire_lady" is_hidden_encyclopedia="true" default_group="Infantry" level="21" name="{=sotor_troop_sotor_gravemoot_vampire_lady}Vampire"
+                is_female="true" occupation="Townsfolk" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_d" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_wrapped" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.imperial_robes" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.empire_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_a" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf_b" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_wrapped" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wrapped_scarf" />
+        <equipment slot="Body" id="Item.laced_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.laced_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.highland_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.northern_dress" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.highland_leg_wrappings" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.nordic_fur_cap" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.northern_fur_cap" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_a" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf_b" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_tunic_waistcoat" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_female_civil_hscarf" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.southern_shawl" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Body" id="Item.aserai_female_civil_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.tassled_southern_robes" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.tuareg" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Body" id="Item.fine_southern_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.vlandian_corset_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.womens_headwrap_b" />
+        <equipment slot="Body" id="Item.vlandian_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.womens_headwrap_c" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.head_scarf" />
+        <equipment slot="Body" id="Item.vlandian_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf_c" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.headscarf" />
+        <equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.battania_cloak" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wolf_shoulder" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.bearskin" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.bearhead" />
+        <equipment slot="Cape" id="Item.battania_civil_cape" />
+        <equipment slot="Body" id="Item.battania_female_civil_b" />
+        <equipment slot="Gloves" id="Item.leather_gloves" />
+        <equipment slot="Leg" id="Item.battania_fur_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_dress_b" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Body" id="Item.khuzait_dress" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.decorated_nomad_cap" />
+        <equipment slot="Body" id="Item.khuzait_dress_b" />
+        <equipment slot="Leg" id="Item.southern_moccasins" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.aserai_tunic_waistcoat" />
+        <equipment slot="Leg" id="Item.eastern_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.leopard_pelt" />
+        <equipment slot="Body" id="Item.battania_dress_a" />
+        <equipment slot="Leg" id="Item.wrapped_leather_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.wolf_shoulder" />
+        <equipment slot="Body" id="Item.steppe_dress" />
+        <equipment slot="Leg" id="Item.khuzait_curved_boots" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Cape" id="Item.southern_shawl" />
+        <equipment slot="Body" id="Item.vlandian_corset_dress" />
+        <equipment slot="Gloves" id="Item.highland_gloves" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.fine_town_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_vashti_champion" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_vashti_champion}Vashti's Champion"
+                occupation="Soldier" culture="Culture.empire">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+
+    <skills>
+      <skill id="OneHanded" value="300" />
+      <skill id="TwoHanded" value="300" />
+      <skill id="Polearm" value="300" />
+      <skill id="Bow" value="300" />
+      <skill id="Crossbow" value="300" />
+      <skill id="Throwing" value="50" />
+      <skill id="Riding" value="300" />
+      <skill id="Athletics" value="300" />
+    </skills>
+    <upgrade_targets />
+
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.sotor_champion_helmet" />
+        <equipment slot="Body" id="Item.sotor_champion_armor" />
+        <equipment slot="Cape" id="Item.sotor_champion_pauldrons" />
+        <equipment slot="Gloves" id="Item.sotor_champion_gauntlets" />
+        <equipment slot="Leg" id="Item.sotor_champion_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_champion_greatsword" />
+        <equipment slot="Head" id="Item.sotor_champion_helmet" />
+        <equipment slot="Body" id="Item.sotor_champion_armor" />
+        <equipment slot="Cape" id="Item.sotor_champion_pauldrons" />
+        <equipment slot="Gloves" id="Item.sotor_champion_gauntlets" />
+        <equipment slot="Leg" id="Item.sotor_champion_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_gravemoot_guard" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_vampire_bloodsworn}Bloodsworn"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="160" />
+      <skill id="Polearm" value="160" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_halberd_002" />
+        <equipment slot="Head" id="Item.sotor_vc_head_helm_dh_templar_001" />
+        <equipment slot="Body" id="Item.sotor_vc_body_breastplate_dh_templar_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_dh_templar_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_dh_templar_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vc_dh_templar_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_halberd_001" />
+        <equipment slot="Head" id="Item.sotor_vc_head_helm_dh_templar_001" />
+        <equipment slot="Body" id="Item.sotor_vc_body_breastplate_dh_templar_001" />
+        <equipment slot="Cape" id="Item.sotor_vc_shoulder_pauldron_dh_templar_001" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arm_gauntlet_dh_templar_001" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_boots_vc_dh_templar_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_gravemoot_neb_guard" is_hidden_encyclopedia="true" default_group="Infantry" level="31" name="{=sotor_troop_sotor_hell_knight}Hell Knight"
+                occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Polearm" value="210" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_lance_black_knight_001" />
+        <equipment slot="Head" id="Item.sotor_hell_knight_helm_001" />
+        <equipment slot="Body" id="Item.sotor_hell_knight_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_hell_knight_gauntlet_001" />
+        <equipment slot="Leg" id="Item.sotor_hell_knight_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_hell_knight_pauldron_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_vashti_slave" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_vashti_slave}Slave"
+                occupation="Townsfolk" culture="Culture.empire">
+    <face>
+      <face_key_template value="BodyProperty.townsman_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.cloth_tunic" />
+        <equipment slot="Cape" id="Item.scarf" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tied_cloth_tunic" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.tundra_tunic" />
+        <equipment slot="Leg" id="Item.strapped_leather_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.hemp_tunic" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.burlap_waistcoat" />
+        <equipment slot="Gloves" id="Item.armwraps" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.sackcloth_tunic" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.ragged_robes" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.tunic_with_rolled_cloth" />
+        <equipment slot="Leg" id="Item.rough_tied_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_vashti_slave_woman" is_hidden_encyclopedia="true" default_group="Infantry" level="1" name="{=sotor_troop_sotor_vashti_slave_woman}Slave"
+                is_female="true" occupation="Townsfolk" culture="Culture.empire">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="10" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.plain_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.plain_dress" />
+        <equipment slot="Cape" id="Item.female_scarf" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.dress_with_overall" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.laced_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.empire_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.plain_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_gravemoot_wizard_fire" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_fire}Skeleton Pyromancer"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_staff_bw_001_combined" />
+        <equipment slot="Head" id="Item.sotor_empire_head_helm_bright_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_bright_wizard_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_cape_bright_wizard_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_bright_wizard_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_bright_wizard_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_heavens" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_heavens}Skeleton Astromancer"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_staff_cw_002_combined" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_celestial_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_celestial_wizard_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_celestial_wizard_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_celestial_wizard_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_celestial_wizard_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_light" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_light}Skeleton Hierophant"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_staff_lw_001_combined" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_light_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_light_wizard_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_pauldron_light_wizard_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_light_wizard_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_light_wizard_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_metal" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_metal}Skeleton Alchemist"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_staff_metal_001" />
+        <equipment slot="Head" id="Item.sotor_empire_head_mask_gold_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_gold_wizard_001" />
+        <equipment slot="Cape" id="Item.sotor_empire_shoulder_cape_gold_wizard_001" />
+        <equipment slot="Gloves" id="Item.sotor_empire_arm_bracers_gold_wizard_001" />
+        <equipment slot="Leg" id="Item.sotor_empire_leg_boots_gold_wizard_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_life" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_life}Vampire Druid"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_prophetess_staff_combined" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_life_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_life_wizard_001" />
+        <equipment slot="Cape" id="Item.sotor_druid_cape" />
+        <equipment slot="Gloves" id="Item.sotor_druid_bracers" />
+        <equipment slot="Leg" id="Item.sotor_druid_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_beasts" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_beasts}Vampire Shaman"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_empire_staff_lw_003_combined" />
+        <equipment slot="Head" id="Item.sotor_empire_head_hat_beast_wizard_001" />
+        <equipment slot="Body" id="Item.sotor_empire_body_robe_beast_wizard_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_wizard_necromancy" is_hidden_encyclopedia="true" default_group="Infantry" level="26" name="{=sotor_troop_sotor_gravemoot_wizard_necromancy}Vampire Necromancer"
+                occupation="Soldier" race="sotor_vampire" culture="Culture.neutral_culture">
+    <face>
+      <face_key_template value="BodyProperty.sotor_vampire" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="80" />
+      <skill id="Polearm" value="80" />
+      <skill id="OneHanded" value="60" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_necromancer_staff" />
+        <equipment slot="Head" id="Item.sotor_necromancer_hood" />
+        <equipment slot="Body" id="Item.sotor_necromancer_robe" />
+        <equipment slot="Cape" id="Item.sotor_necromancer_shoulders" />
+        <equipment slot="Leg" id="Item.sotor_necromancer_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_gravemoot_neb_shadrach" is_hidden_encyclopedia="true" default_group="Infantry" level="31" name="{=sotor_troop_sotor_gravemoot_neb_shadrach}Shadrach"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Item1" id="Item.desert_round_shield" />
+        <equipment slot="Head" id="Item.brass_aserai_helmet_b_open" />
+        <equipment slot="Body" id="Item.aserai_brass_plate_a" />
+        <equipment slot="Cape" id="Item.aserai_scale_shoulder_b" />
+        <equipment slot="Gloves" id="Item.mail_mitten_e" />
+        <equipment slot="Leg" id="Item.mail_chausses" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_neb_meshach" is_hidden_encyclopedia="true" default_group="Infantry" level="31" name="{=sotor_troop_sotor_gravemoot_neb_meshach}Meshach"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Item1" id="Item.desert_round_shield" />
+        <equipment slot="Head" id="Item.brass_aserai_helmet_b_open" />
+        <equipment slot="Body" id="Item.aserai_brass_plate_a" />
+        <equipment slot="Cape" id="Item.aserai_scale_shoulder_b" />
+        <equipment slot="Gloves" id="Item.mail_mitten_e" />
+        <equipment slot="Leg" id="Item.mail_chausses" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_gravemoot_neb_abednego" is_hidden_encyclopedia="true" default_group="Infantry" level="31" name="{=sotor_troop_sotor_gravemoot_neb_abednego}Abednego"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Item1" id="Item.desert_round_shield" />
+        <equipment slot="Head" id="Item.brass_aserai_helmet_b_open" />
+        <equipment slot="Body" id="Item.aserai_brass_plate_a" />
+        <equipment slot="Cape" id="Item.aserai_scale_shoulder_b" />
+        <equipment slot="Gloves" id="Item.mail_mitten_e" />
+        <equipment slot="Leg" id="Item.mail_chausses" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_neb_musician_archer" is_hidden_encyclopedia="true" default_group="Ranged" level="16" name="{=sotor_troop_sotor_skeleton_musician}Skeleton Musician"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Bow" value="140" />
+      <skill id="Throwing" value="140" />
+      <skill id="OneHanded" value="110" />
+      <skill id="Athletics" value="110" />
+      <skill id="Crossbow" value="60" />
+      <skill id="Polearm" value="50" />
+      <skill id="TwoHanded" value="50" />
+      <skill id="Riding" value="40" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Item1" id="Item.longbow_recurve_desert_bow" />
+        <equipment slot="Item2" id="Item.barbed_arrows" />
+        <equipment slot="Item3" id="Item.barbed_arrows" />
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_neb_musician_slinger" is_hidden_encyclopedia="true" default_group="Ranged" level="16" name="{=sotor_troop_sotor_skeleton_musician}Skeleton Musician"
+                occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.villager_vlandia" />
+    </face>
+    <skills>
+      <skill id="Bow" value="140" />
+      <skill id="Throwing" value="140" />
+      <skill id="OneHanded" value="110" />
+      <skill id="Athletics" value="110" />
+      <skill id="Crossbow" value="60" />
+      <skill id="Polearm" value="50" />
+      <skill id="TwoHanded" value="50" />
+      <skill id="Riding" value="40" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Item1" id="Item.sling_wool" />
+        <equipment slot="Item2" id="Item.sotor_fire_balls_sling" />
+        <equipment slot="Item3" id="Item.sotor_fire_balls_sling" />
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_neb_dancer" is_hidden_encyclopedia="true" default_group="Infantry" level="16" name="{=sotor_troop_sotor_skeleton_dancer}Skeleton Dancer"
+                is_female="true" occupation="Soldier" race="sotor_undead" culture="Culture.sotor_skeleton">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_aserai" />
+    </face>
+    <skills>
+      <skill id="OneHanded" value="140" />
+      <skill id="Athletics" value="140" />
+      <skill id="Throwing" value="110" />
+      <skill id="Bow" value="60" />
+      <skill id="Crossbow" value="50" />
+      <skill id="Polearm" value="50" />
+      <skill id="TwoHanded" value="50" />
+      <skill id="Riding" value="40" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+        <equipment slot="Body" id="Item.sotor_neb_dancer_silks" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter
+  		id="sotor_gravemoot_kid"
+  		is_hidden_encyclopedia="true"
+  		name="{=malechild}Child"
+  		age="6"
+  		is_female="false"
+  		default_group="Infantry"
+  		is_hero="false"
+  		occupation="Townsfolk"
+  		culture="Culture.empire"
+  		skill_template="SkillSet.infantry_heavyinfantry_level1_template_skills">
+  		<face>
+  			<face_key_template
+  				value="BodyProperty.villager_empire" />
+  		</face>
+  		<Equipments>
+  			<EquipmentRoster
+  				civilian="true">
+  				<equipment
+  					slot="Body"
+  					id="Item.fine_town_tunic" />
+  				<equipment
+  					slot="Leg"
+  					id="Item.ladys_shoe" />
+  			</EquipmentRoster>
+  			<EquipmentRoster
+  				civilian="true">
+  				<equipment
+  					slot="Body"
+  					id="Item.footmans_tunic" />
+  				<equipment
+  					slot="Leg"
+  					id="Item.ladys_shoe" />
+  			</EquipmentRoster>
+  			<EquipmentRoster>
+  				<equipment
+  					slot="Item0"
+  					id="Item.peasant_sickle_1_t1" />
+  				<equipment
+  					slot="Body"
+  					id="Item.tunic_with_rolled_cloth" />
+  				<equipment
+  					slot="Leg"
+  					id="Item.ladys_shoe" />
+  			</EquipmentRoster>
+  			<EquipmentRoster>
+  				<equipment
+  					slot="Item0"
+  					id="Item.peasant_sickle_1_t1" />
+  				<equipment
+  					slot="Body"
+  					id="Item.bandit_leather_water_flask" />
+  				<equipment
+  					slot="Leg"
+  					id="Item.ladys_shoe" />
+  			</EquipmentRoster>
+  			<EquipmentSet
+  				id="emp_bat_template_medium" />
+  		</Equipments>
+  	</NPCCharacter>
+</NPCCharacters>

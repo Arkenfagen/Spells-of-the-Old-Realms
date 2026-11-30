@@ -1,0 +1,105 @@
+
+<Prefab>
+  <Window>
+
+    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#000000FF" AlphaFactor="0.5">
+      <Children>
+
+        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1050" SuggestedHeight="600" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Children>
+
+            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="540" VerticalAlignment="Top" Brush="Map.Incident.Panel.Canvas">
+              <Children>
+
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="685" HorizontalAlignment="Left" MarginLeft="30" MarginTop="30" MarginBottom="30">
+                  <Children>
+                    <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="40" VerticalAlignment="Top" Brush="Map.Incident.Title.Text" Text="@Title" />
+                    <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="150" VerticalAlignment="Top" MarginTop="50" Brush="Map.Incident.Description.Text" Text="@Description" />
+
+                    <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="270" VerticalAlignment="Bottom" Brush="Map.Incident.Option.Panel">
+                      <Children>
+                        <ButtonWidget DataSource="{Option0}" DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="48" VerticalAlignment="Top" MarginTop="5" MarginLeft="4" MarginRight="4" IsVisible="@IsShown" IsSelected="@IsSelected" Command.Click="ExecuteSelect" Command.HoverBegin="ExecuteFocus" Command.HoverEnd="ExecuteUnfocus">
+                          <Children>
+                            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Map.Incident.Option.Tuple" UpdateChildrenStates="true" ClipContents="true">
+                              <Children>
+                                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="20" SuggestedHeight="20" VerticalAlignment="Center" Brush="Map.Incident.Option.Arrow" />
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="15" MarginRight="15" VerticalAlignment="Center" Brush="Map.Incident.Option.Text" Text="@Name" />
+                              </Children>
+                            </BrushWidget>
+                          </Children>
+                        </ButtonWidget>
+                        <ButtonWidget DataSource="{Option1}" DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="48" VerticalAlignment="Top" MarginTop="57" MarginLeft="4" MarginRight="4" IsVisible="@IsShown" IsSelected="@IsSelected" Command.Click="ExecuteSelect" Command.HoverBegin="ExecuteFocus" Command.HoverEnd="ExecuteUnfocus">
+                          <Children>
+                            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Map.Incident.Option.Tuple" UpdateChildrenStates="true" ClipContents="true">
+                              <Children>
+                                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="20" SuggestedHeight="20" VerticalAlignment="Center" Brush="Map.Incident.Option.Arrow" />
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="15" MarginRight="15" VerticalAlignment="Center" Brush="Map.Incident.Option.Text" Text="@Name" />
+                              </Children>
+                            </BrushWidget>
+                          </Children>
+                        </ButtonWidget>
+                        <ButtonWidget DataSource="{Option2}" DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="48" VerticalAlignment="Top" MarginTop="109" MarginLeft="4" MarginRight="4" IsVisible="@IsShown" IsSelected="@IsSelected" Command.Click="ExecuteSelect" Command.HoverBegin="ExecuteFocus" Command.HoverEnd="ExecuteUnfocus">
+                          <Children>
+                            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Map.Incident.Option.Tuple" UpdateChildrenStates="true" ClipContents="true">
+                              <Children>
+                                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="20" SuggestedHeight="20" VerticalAlignment="Center" Brush="Map.Incident.Option.Arrow" />
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="15" MarginRight="15" VerticalAlignment="Center" Brush="Map.Incident.Option.Text" Text="@Name" />
+                              </Children>
+                            </BrushWidget>
+                          </Children>
+                        </ButtonWidget>
+                        <ButtonWidget DataSource="{Option3}" DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="48" VerticalAlignment="Top" MarginTop="161" MarginLeft="4" MarginRight="4" IsVisible="@IsShown" IsSelected="@IsSelected" Command.Click="ExecuteSelect" Command.HoverBegin="ExecuteFocus" Command.HoverEnd="ExecuteUnfocus">
+                          <Children>
+                            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Map.Incident.Option.Tuple" UpdateChildrenStates="true" ClipContents="true">
+                              <Children>
+                                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="20" SuggestedHeight="20" VerticalAlignment="Center" Brush="Map.Incident.Option.Arrow" />
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="15" MarginRight="15" VerticalAlignment="Center" Brush="Map.Incident.Option.Text" Text="@Name" />
+                              </Children>
+                            </BrushWidget>
+                          </Children>
+                        </ButtonWidget>
+                        <ButtonWidget DataSource="{Option4}" DoNotPassEventsToChildren="true" UpdateChildrenStates="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="48" VerticalAlignment="Top" MarginTop="213" MarginLeft="4" MarginRight="4" IsVisible="@IsShown" IsSelected="@IsSelected" Command.Click="ExecuteSelect" Command.HoverBegin="ExecuteFocus" Command.HoverEnd="ExecuteUnfocus">
+                          <Children>
+                            <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Map.Incident.Option.Tuple" UpdateChildrenStates="true" ClipContents="true">
+                              <Children>
+                                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="20" SuggestedHeight="20" VerticalAlignment="Center" Brush="Map.Incident.Option.Arrow" />
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="15" MarginRight="15" VerticalAlignment="Center" Brush="Map.Incident.Option.Text" Text="@Name" />
+                              </Children>
+                            </BrushWidget>
+                          </Children>
+                        </ButtonWidget>
+                      </Children>
+                    </BrushWidget>
+                  </Children>
+                </Widget>
+
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="275" HorizontalAlignment="Right" MarginRight="30" MarginTop="30" MarginBottom="30">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="200" HorizontalAlignment="Center" VerticalAlignment="Top" Sprite="building_courthouse" />
+                    <BrushWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="250" VerticalAlignment="Bottom" Brush="Map.Incident.Option.Panel">
+                      <Children>
+                        <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="14" MarginRight="14" MarginTop="12" MarginBottom="12" Brush="Map.Incident.Hint.Text" Text="@Note" />
+                      </Children>
+                    </BrushWidget>
+                  </Children>
+                </Widget>
+
+              </Children>
+            </BrushWidget>
+
+            <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="540" VerticalAlignment="Top" Sprite="frame_9" ExtendLeft="15" ExtendTop="15" ExtendRight="15" ExtendBottom="15" IsEnabled="false" />
+
+            <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="64" HorizontalAlignment="Center" VerticalAlignment="Bottom" MarginBottom="10" Brush="Popup.Done.Button.NineGrid" IsEnabled="@CanConfirm" Command.Click="ExecuteConfirm">
+              <Children>
+                <TextWidget WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="40" MarginLeft="50" MarginRight="50" MaxWidth="380" VerticalAlignment="Center" Brush="Popup.Button.Text" Text="@ConfirmText" />
+              </Children>
+            </ButtonWidget>
+
+          </Children>
+        </Widget>
+
+      </Children>
+    </Widget>
+
+  </Window>
+</Prefab>

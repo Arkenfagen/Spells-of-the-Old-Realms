@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_greenskin_body_armour_troll_001" name="{=sotor_item_sotor_greenskin_body_armour_troll_001}Troll Smelly Bits" mesh="greenskin_troll_armour_001" weight="12.1" appearance="6" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="100">
+    <ItemComponent>
+      <Armor body_armor="80" leg_armor="15" arm_armor="15" modifier_group="leather" material_type="Leather" head_armor="60" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_greenskin_bracers_troll_001" name="{=sotor_item_sotor_greenskin_bracers_troll_001}Troll Smelly 'Andz" mesh="greenskin_troll_bracers_001" weight="2.1" appearance="5" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="100">
+    <ItemComponent>
+      <Armor arm_armor="50" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_greenskin_leg_boots_troll_001" name="{=sotor_item_sotor_greenskin_leg_boots_troll_001}Troll Smelly Ropes" mesh="greenskin_troll_boots_001" weight="3.0" appearance="5" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="100">
+    <ItemComponent>
+      <Armor leg_armor="60" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <CraftedItem id="sotor_greenskin_weapon_club_troll_001" name="{=sotor_item_sotor_greenskin_weapon_club_troll_001}Troll Bone Club" crafting_template="sotor_tor_trolltwohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="500">
+    <Pieces>
+      <Piece id="sotor_troll_club_head_001" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_troll_club_handle_001" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+
+  <CraftedItem id="sotor_greenskin_weapon_club_troll_001_human" name="{=sotor_item_sotor_greenskin_weapon_club_troll_001}Troll Bone Club" crafting_template="sotor_tor_trolltwohandedmace_human" is_merchandise="false" culture="Culture.neutral_culture" value="500">
+    <Pieces>
+      <Piece id="sotor_troll_club_head_001" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_troll_club_handle_001" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+</Items>

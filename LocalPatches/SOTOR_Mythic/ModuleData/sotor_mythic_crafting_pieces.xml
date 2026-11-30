@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<CraftingPieces>
+
+  <CraftingPiece id="sotor_troll_club_head_001" name="{=str_troll_club_head_001}Troll Bone Club Head" tier="5" piece_type="Blade" culture="Culture.aserai" length="46.05" weight="0.3" is_hidden="true" mesh="troll_club_head_001">
+    <BuildData piece_offset="-12.05" />
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_troll_club_head_001">
+      <Swing damage_type="Blunt" damage_factor="5.0" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron3" count="3" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_troll_club_handle_001" name="{=str_troll_club_handle_001}Troll Bone Club Handle" tier="5" piece_type="Handle" culture="Culture.aserai" length="199.17" weight="0.6" is_hidden="true" mesh="troll_club_handle_001">
+    <BuildData piece_offset="30" />
+    <Materials>
+      <Material id="Iron3" count="3" />
+    </Materials>
+  </CraftingPiece>
+
+  <CraftingPiece id="sotor_flagellant_flail_head_001" name="{=str_flagellant_flail_head_001}Flagellant Flail Head" tier="2" piece_type="Blade" culture="Culture.empire" length="59.69" weight="0.8" is_hidden="true" mesh="flagellant_flail_head_001">
+    <BuildData previous_piece_offset="11.5" />
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_flagellant_flail_head_001">
+      <Swing damage_type="Blunt" damage_factor="2.8" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron2" count="2" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_flail_head_002" name="{=str_flagellant_flail_head_002}Flagellant Flail Head" tier="2" piece_type="Blade" culture="Culture.empire" length="58.72" weight="0.8" is_hidden="true" mesh="flagellant_flail_head_002">
+    <BuildData previous_piece_offset="11.5" />
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_flagellant_flail_head_002">
+      <Swing damage_type="Blunt" damage_factor="2.8" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron2" count="2" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_flail_head_003" name="{=str_flagellant_flail_head_003}Flagellant Flail Head" tier="2" piece_type="Blade" culture="Culture.empire" length="58.04" weight="0.8" is_hidden="true" mesh="flagellant_flail_head_003">
+    <BuildData previous_piece_offset="11.5" />
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_flagellant_flail_head_003">
+      <Swing damage_type="Blunt" damage_factor="2.8" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron2" count="2" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_flail_handle_001" name="{=str_flagellant_flail_handle_001}Flagellant Flail Handle" tier="2" piece_type="Handle" culture="Culture.empire" length="65.06" weight="1.100" is_hidden="true" CraftingCost="80" mesh="flagellant_flail_handle_001">
+    <BuildData piece_offset="17" next_piece_offset="0.1" />
+    <Materials>
+      <Material id="Iron4" count="3" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_mace_001_head" name="{=str_flagellant_mace_001_head}Flagellant Mace Head" tier="2" piece_type="Blade" culture="Culture.empire" length="17.49" weight="0.8" is_hidden="true" mesh="empire_flagellant_mace_001_blade">
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_empire_flagellant_mace_001_blade">
+      <Swing damage_type="Blunt" damage_factor="2.8" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron2" count="2" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_mace_001_handle" name="{=str_flagellant_mace_001_handle}Flagellant Mace Handle" tier="2" piece_type="Handle" culture="Culture.empire" length="71.88" weight="1.100" is_hidden="true" CraftingCost="80" mesh="empire_flagellant_mace_001_handle">
+    <BuildData piece_offset="0" next_piece_offset="0.2" />
+    <Materials>
+      <Material id="Iron4" count="3" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_mace_002_head" name="{=str_flagellant_mace_002_head}Flagellant Mace Head" tier="2" piece_type="Blade" culture="Culture.empire" length="30.57" weight="0.8" is_hidden="true" mesh="empire_flagellant_mace_002_blade">
+    <BladeData stack_amount="1" physics_material="metal_weapon" body_name="bo_empire_flagellant_mace_002_blade">
+      <Swing damage_type="Blunt" damage_factor="2.5" />
+    </BladeData>
+    <Materials>
+      <Material id="Iron2" count="2" />
+    </Materials>
+  </CraftingPiece>
+  <CraftingPiece id="sotor_flagellant_mace_002_handle" name="{=str_flagellant_mace_002_handle}Flagellant Mace Handle" tier="2" piece_type="Handle" culture="Culture.empire" length="110.87" weight="1.100" is_hidden="true" CraftingCost="80" mesh="empire_flagellant_mace_002_handle">
+    <BuildData piece_offset="0" next_piece_offset="0.2" />
+    <Materials>
+      <Material id="Iron4" count="3" />
+    </Materials>
+  </CraftingPiece>
+</CraftingPieces>

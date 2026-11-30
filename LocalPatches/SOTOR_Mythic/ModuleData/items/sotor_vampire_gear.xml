@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_bretonnian_leg_boots_manatarms_001" name="{=sotor_item_sotor_bretonnian_leg_boots_manatarms_001}Old Leather Boots" mesh="br_manatarms_boots_001" weight="3.5" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="12600">
+    <ItemComponent>
+      <Armor leg_armor="18" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_vc_arm_gauntlet_blood_knight_001" name="{=sotor_item_sotor_vc_arm_gauntlet_blood_knight_001}Blood Knight Gauntlets" mesh="vc_blood_knight_gauntlets_001" weight="1.5" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="30000">
+    <ItemComponent>
+      <Armor arm_armor="30" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_arm_gauntlet_dh_templar_001" name="{=sotor_item_sotor_vc_arm_gauntlet_dh_templar_001}Vampire Gauntlets" mesh="drakenhof_templar_gauntlets_001" weight="1.8" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="24000">
+    <ItemComponent>
+      <Armor arm_armor="24" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_arm_gauntlet_vampire_lord_001" name="{=sotor_item_sotor_vc_arm_gauntlet_vampire_lord_001}Vampire Noble Gauntlets" mesh="vampire_lord_gauntlets" weight="1.5" appearance="4" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="35000">
+    <ItemComponent>
+      <Armor arm_armor="35" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_body_armor_blood_knight_001" name="{=sotor_item_sotor_vc_body_armor_blood_knight_001}Blood Knight Armor" mesh="vc_blood_knight_body_001" weight="17.3" appearance="3" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="92000">
+    <ItemComponent>
+      <Armor body_armor="50" leg_armor="22" arm_armor="20" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_body_armor_vampire_lord_001" name="{=sotor_item_sotor_vc_body_armor_vampire_lord_001}Vampire Noble Armor" mesh="vampire_lord_body" weight="18.8" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="100000">
+    <ItemComponent>
+      <Armor body_armor="55" leg_armor="23" arm_armor="22" has_gender_variations="true" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+
+  <Item id="sotor_vc_body_armor_vampire_lord_001_vash_bones" name="{=sotor_item_sotor_vc_body_armor_vampire_lord_001_vash_bones}Mistress&#x27;s Armor" mesh="sotor_vash_lord_bones" weight="18.8" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="100000">
+    <ItemComponent>
+      <Armor body_armor="55" leg_armor="23" arm_armor="22" has_gender_variations="true" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_body_breastplate_dh_templar_001" name="{=sotor_item_sotor_vc_body_breastplate_dh_templar_001}Vampire Armor" mesh="drakenhof_templar_armor_001" weight="21" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="75000">
+    <ItemComponent>
+      <Armor body_armor="45" leg_armor="14" arm_armor="16" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_head_helm_blood_knight_001" name="{=sotor_item_sotor_vc_head_helm_blood_knight_001}Blood Knight Sallet" mesh="vc_blood_knight_helmet_001" weight="4.7" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="48000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="48" hair_cover_type="all" beard_cover_type="type3" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_head_helm_blood_knight_002" name="{=sotor_item_sotor_vc_head_helm_blood_knight_002}Blood Knight Barbute" mesh="blood_knight_helmet_02" weight="4.7" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="48000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="48" hair_cover_type="all" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_head_helm_dh_templar_001" name="{=sotor_item_sotor_vc_head_helm_dh_templar_001}Vampire Helm" mesh="drakenhof_templar_helmet_001" weight="2.5" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="42000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="42" hair_cover_type="type2" />
+    </ItemComponent>
+  </Item>
+
+  <Item id="sotor_vash_lace_veil" name="{=sotor_item_sotor_vash_lace_veil}Mistress&#x27;s Veil" mesh="vampire_hair_002" weight="0.5" appearance="4" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="44000">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="44" hair_cover_type="all" />
+    </ItemComponent>
+    <Flags />
+  </Item>
+
+  <Item id="sotor_countess_hair_helm" name="{=sotor_item_sotor_countess_hair_helm}Countess's Rose" mesh="sotor_countess_hair_black" weight="0.5" appearance="4" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="44000">
+    <ItemComponent>
+      <Armor modifier_group="cloth" material_type="Cloth" head_armor="44" hair_cover_type="none" />
+    </ItemComponent>
+    <Flags />
+  </Item>
+  <Item id="sotor_vc_head_helm_vampire_lord_001" name="{=sotor_item_sotor_vc_head_helm_vampire_lord_001}Vampire Noble Barbute" mesh="vampire_lord_helmet" weight="3.7" appearance="4" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="44000">
+    <ItemComponent>
+      <Armor has_gender_variations="true" modifier_group="plate" material_type="Plate" head_armor="44" hair_cover_type="all" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_leg_boots_blood_dragon_knight_001" name="{=sotor_item_sotor_vc_leg_boots_blood_dragon_knight_001}Grandmaster Boots" mesh="blood_knight_lord_boots_001" weight="3.9" appearance="4" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="40000">
+    <ItemComponent>
+      <Armor leg_armor="40" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+
+  <Item id="sotor_vc_head_helm_blood_dragon_knight_001" name="{=sotor_item_sotor_vc_head_helm_blood_dragon_knight_001}Grandmaster Helm" mesh="blood_knight_lord_helmet_001" weight="5.3" appearance="4" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="50000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="52" hair_cover_type="all" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_shoulder_pauldron_blood_dragon_knight_001" name="{=sotor_item_sotor_vc_shoulder_pauldron_blood_dragon_knight_001}Grandmaster Pauldrons" mesh="blood_knight_lord_cape_001" weight="8.0" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="36000">
+    <ItemComponent>
+      <Armor body_armor="30" arm_armor="10" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_body_armor_blood_dragon_knight_001" name="{=sotor_item_sotor_vc_body_armor_blood_dragon_knight_001}Grandmaster Armor" mesh="blood_knight_lord_body_001" weight="18.9" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="100000">
+    <ItemComponent>
+      <Armor body_armor="60" leg_armor="22" arm_armor="20" has_gender_variations="true" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_arm_gauntlet_blood_dragon_knight_001" name="{=sotor_item_sotor_vc_arm_gauntlet_blood_dragon_knight_001}Grandmaster Gauntlets" mesh="blood_knight_lord_bracers_001" weight="1.6" appearance="4" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="35000">
+    <ItemComponent>
+      <Armor arm_armor="40" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+
+  <Item id="sotor_vc_leg_boots_red_duke" name="{=sotor_item_sotor_vc_leg_boots_red_duke}Exemplar Boots" mesh="vc_red_duke_boots" weight="4.0" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="55000">
+    <ItemComponent>
+      <Armor leg_armor="40" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_leg_boots_vampire_lord_001" name="{=sotor_item_sotor_vc_leg_boots_vampire_lord_001}Vampire Noble Boots" mesh="vampire_lord_boots" weight="3.8" appearance="4" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="40000">
+    <ItemComponent>
+      <Armor leg_armor="40" has_gender_variations="true" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_leg_boots_vc_dh_templar_001" name="{=sotor_item_sotor_vc_leg_boots_vc_dh_templar_001}Vampire Boots" mesh="drakenhof_templar_boots_001" weight="4.0" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="34000">
+    <ItemComponent>
+      <Armor leg_armor="34" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_mount_horse_zombie_horse_001" name="{=sotor_item_sotor_vc_mount_horse_zombie_horse_001}Rotting Steed" mesh="zombie_horse_001" subtype="horse" item_category="horse" weight="400" difficulty="30" appearance="0.7" Type="Horse" is_merchandise="false" value="3000" culture="Culture.neutral_culture">
+		<ItemComponent>
+			<Horse monster="Monster.horse" maneuver="38" speed="40" charge_damage="20" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+				<AdditionalMeshes>
+					<Mesh name="horse_mane_2" affected_by_cover="true" />
+				</AdditionalMeshes>
+				<Materials>
+					<Material name="zombie_horse_001">
+						<MeshMultipliers>
+							<MeshMultiplier mesh_multiplier="FF010101" percentage="1.0" />
+						</MeshMultipliers>
+					</Material>
+				</Materials>
+			</Horse>
+		</ItemComponent>
+		<Flags Civilian="true" />
+	</Item>
+  <Item id="sotor_vc_mount_horse_zombie_horse_002" name="{=sotor_item_sotor_vc_mount_horse_zombie_horse_002}Rotting Steed" mesh="zombie_horse_002" subtype="horse" item_category="horse" weight="400" difficulty="30" appearance="0.7" Type="Horse" is_merchandise="false" value="3000" culture="Culture.neutral_culture">
+		<ItemComponent>
+			<Horse monster="Monster.horse" maneuver="38" speed="40" charge_damage="20" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+				<AdditionalMeshes>
+					<Mesh name="horse_mane_2" affected_by_cover="true" />
+				</AdditionalMeshes>
+				<Materials>
+					<Material name="zombie_horse_002">
+						<MeshMultipliers>
+							<MeshMultiplier mesh_multiplier="FF010101" percentage="1.0" />
+						</MeshMultipliers>
+					</Material>
+				</Materials>
+			</Horse>
+		</ItemComponent>
+		<Flags Civilian="true" />
+	</Item>
+  <Item id="sotor_vc_mount_nightmare_001" name="{=sotor_item_sotor_vc_mount_nightmare_001}Nightmare" mesh="zombie_horse_002" subtype="horse" item_category="horse" weight="550" difficulty="100" appearance="0.7" Type="Horse" is_merchandise="false" value="25000" culture="Culture.neutral_culture">
+		<ItemComponent>
+			<Horse monster="Monster.horse" maneuver="75" speed="60" charge_damage="50" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+				<AdditionalMeshes>
+					<Mesh name="horse_mane_2" affected_by_cover="true" />
+				</AdditionalMeshes>
+				<Materials>
+					<Material name="zombie_horse_002">
+						<MeshMultipliers>
+							<MeshMultiplier mesh_multiplier="FF010101" percentage="1.0" />
+						</MeshMultipliers>
+					</Material>
+				</Materials>
+			</Horse>
+		</ItemComponent>
+		<Flags Civilian="true" />
+	</Item>
+  <Item id="sotor_vc_shoulder_pauldron_blood_knight_001" name="{=sotor_item_sotor_vc_shoulder_pauldron_blood_knight_001}Blood Knight Pauldrons" mesh="vc_blood_knight_shoulders_001" weight="8.0" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="31000">
+    <ItemComponent>
+      <Armor body_armor="25" arm_armor="6" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_shoulder_pauldron_blood_knight_002" name="{=sotor_item_sotor_vc_shoulder_pauldron_blood_knight_002}Blood Knight Pauldrons" mesh="vc_blood_knight_shoulders_002" weight="8.0" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="31000">
+    <ItemComponent>
+      <Armor body_armor="25" arm_armor="6" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_shoulder_pauldron_dh_templar_001" name="{=sotor_item_sotor_vc_shoulder_pauldron_dh_templar_001}Vampire Pauldrons" mesh="drakenhof_templar_pauldrons_001" weight="4" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="26000">
+    <ItemComponent>
+      <Armor body_armor="20" arm_armor="6" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_shoulder_pauldron_vampire_lord_001" name="{=sotor_item_sotor_vc_shoulder_pauldron_vampire_lord_001}Vampire Noble Cape" mesh="vampire_lord_shoulders" weight="3.7" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="31000">
+    <ItemComponent>
+      <Armor body_armor="25" arm_armor="6" has_gender_variations="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_weapon_shield_vampire_006" name="{=sotor_item_sotor_vc_weapon_shield_vampire_006}Vampire Shield" body_name="bo_cap_vampire_shield_006" shield_body_name="bo_vampire_shield_006" recalculate_body="false" mesh="vampire_shield_006" using_tableau="false" weight="6.8" appearance="1.2" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="-0.1,0.0,-0.025">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="5" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="0.1,-0.19,-0.01" rotation="0.05,0.0,45.0" physics_material="metal_shield" weapon_length="110" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="350">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_vc_weapon_shield_vampire_008" name="{=sotor_item_sotor_vc_weapon_shield_vampire_008}Vampire Shield" body_name="bo_cap_vampire_shield_008" shield_body_name="bo_vampire_shield_008" recalculate_body="false" mesh="vampire_shield_008" using_tableau="false" weight="7.9" appearance="1.2" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="-0.1,0.0,-0.025">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="5" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="-0.09,0.0,0.02" rotation="0.0,10.0,45.0" physics_material="metal_shield" weapon_length="110" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="350">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_vc_weapon_shield_vampire_009" name="{=sotor_item_sotor_vc_weapon_shield_vampire_009}Vampire Shield" body_name="bo_cap_vampire_shield_009" shield_body_name="bo_vampire_shield_009" recalculate_body="false" mesh="vampire_shield_009" using_tableau="false" weight="7.6" appearance="1.2" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="-0.1,0.0,-0.025">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="5" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="-0.08,0.0,0.04" rotation="0.0,10.0,45.0" physics_material="metal_shield" weapon_length="110" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="350">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <Item id="sotor_vc_weapon_shield_vampire_010" name="{=sotor_item_sotor_vc_weapon_shield_vampire_010}Vampire Shield" body_name="bo_cap_vampire_shield_010" shield_body_name="bo_vampire_shield_010" recalculate_body="false" mesh="vampire_shield_010" using_tableau="false" weight="7.5" appearance="1.2" value="1500" Type="Shield" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="shield_kite:shield_2:shield_3:shield_4" has_lower_holster_priority="true" holster_position_shift="-0.1,0.0,-0.025">
+    <ItemComponent>
+      <Weapon weapon_class="LargeShield" body_armor="5" thrust_damage="2" thrust_speed="82" thrust_damage_type="Blunt" speed_rating="82" item_usage="shield" position="-0.05,-0.12,0.03" rotation="0.0,10.0,45.0" physics_material="metal_shield" weapon_length="110" center_of_mass="0.0,0.0,0.0" modifier_group="shield" hit_points="350">
+        <WeaponFlags CanBlockRanged="true" HasHitPoints="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags WoodenParry="true" HeldInOffHand="true" ForceAttachOffHandSecondaryItemBone="true" />
+  </Item>
+  <CraftedItem id="sotor_empire_weapon_lance_knight_005" name="{=str_tor_empire_weapon_lance_knight_005}Knight Lance" crafting_template="sotor_tor_lance_template" is_merchandise="false" culture="Culture.neutral_culture" value="14000">
+    <Pieces>
+      <Piece id="sotor_lance_blade_9" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_jousting_lance_handle_small_x" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_jousting_lance_guard_long_colored_blackred" Type="Guard" scale_factor="100" />
+      <Piece id="sotor_jousting_lance_pommel_x" Type="Pommel" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_001" name="{=str_tor_vc_weapon_sword_vampire_001}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="34000">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_001_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_001_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_001_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_001_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_002" name="{=str_tor_vc_weapon_sword_vampire_002}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="23200">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_002_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_002_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_002_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_002_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_003" name="{=str_tor_vc_weapon_sword_vampire_003}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="23200">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_003_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_003_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_003_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_003_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_004" name="{=str_tor_vc_weapon_sword_vampire_004}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="23200">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_004_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_004_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_004_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_004_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_006" name="{=str_tor_vc_weapon_sword_vampire_006}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="23200">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_006_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_006_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_006_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_006_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_sword_vampire_009" name="{=str_tor_vc_weapon_sword_vampire_009}Vampire Sword" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="23200">
+    <Pieces>
+      <Piece id="sotor_vampire_sword_009_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_009_handle" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_sword_009_guard" Type="Guard" />
+      <Piece id="sotor_vampire_sword_009_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_thaxe_vampire_001" name="{=str_tor_vc_weapon_thaxe_vampire_001}Vampire Greataxe" crafting_template="sotor_tor_twohandedaxe" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_vampire_greataxe_001_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_greataxe_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_thaxe_vampire_002" name="{=str_tor_vc_weapon_thaxe_vampire_002}Vampire Greataxe" crafting_template="sotor_tor_twohandedaxe" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_vampire_greataxe_002_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_greataxe_002_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_thmace_vampire_001" name="{=str_tor_vc_weapon_thmace_vampire_001}Vampire Two Handed Mace" crafting_template="sotor_tor_twohandedmace" is_merchandise="false" culture="Culture.neutral_culture" value="34000">
+    <Pieces>
+      <Piece id="sotor_vampire_greatmace_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_greatmace_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vc_weapon_thsword_vampire_001" name="{=str_tor_vc_weapon_thsword_vampire_001}Vampire Greatsword" crafting_template="sotor_tor_twohandedswords_template" is_merchandise="false" culture="Culture.neutral_culture" value="29000">
+    <Pieces>
+      <Piece id="sotor_vampire_greatsword_001_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampire_greatsword_001_hilt" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_vampire_greatsword_001_guard" Type="Guard" />
+      <Piece id="sotor_vampire_greatsword_001_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+
+  <Item id="sotor_vc_blood_keep_grandmaster_helm" name="{=sotor_item_sotor_vc_blood_keep_grandmaster_helm}Exemplar Helm" mesh="vc_red_duke_helm" weight="4.7" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="48000">
+    <ItemComponent>
+      <Armor modifier_group="plate" material_type="Plate" head_armor="50" hair_cover_type="all" beard_cover_type="type3" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_shoulder_pauldron_red_duke" name="{=sotor_item_sotor_vc_shoulder_pauldron_red_duke}Exemplar Pauldrons" mesh="vc_red_duke_shoulders" weight="4.3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="40000">
+    <ItemComponent>
+      <Armor body_armor="27" arm_armor="9" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_body_armor_red_duke" name="{=sotor_item_sotor_vc_body_armor_red_duke}Exemplar Armor" mesh="vc_red_duke_body" weight="15.9" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="102000">
+    <ItemComponent>
+      <Armor body_armor="56" leg_armor="23" arm_armor="21" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_vc_arm_gauntlet_red_duke" name="{=sotor_item_sotor_vc_arm_gauntlet_red_duke}Exemplar Gauntlets" mesh="vc_red_duke_gauntlets" weight="1.5" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="40000">
+    <ItemComponent>
+      <Armor arm_armor="35" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+
+  <Item id="sotor_mistress_cape" name="{=sotor_item_sotor_mistress_cape}Mistress&#x27;s Cape" mesh="vampire_lord_shoulders" weight="3.7" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="31000">
+    <ItemComponent>
+      <Armor body_armor="25" arm_armor="6" has_gender_variations="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_mistress_gauntlets" name="{=sotor_item_sotor_mistress_gauntlets}Mistress&#x27;s Gauntlets" mesh="vampire_lord_gauntlets" weight="1.5" appearance="4" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="35000">
+    <ItemComponent>
+      <Armor arm_armor="35" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+  </Item>
+  <Item id="sotor_mistress_boots" name="{=sotor_item_sotor_mistress_boots}Mistress&#x27;s Boots" mesh="vampire_lord_boots" weight="3.8" appearance="4" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="40000">
+    <ItemComponent>
+      <Armor leg_armor="40" has_gender_variations="true" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+  </Item>
+</Items>

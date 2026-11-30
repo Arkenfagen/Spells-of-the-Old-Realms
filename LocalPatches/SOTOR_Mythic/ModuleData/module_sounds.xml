@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	type="module_sound">
+
+	<module_sounds>
+
+		<module_sound name="sotor_troll_death" sound_category="mission_voice_shout" is_2d="false" min_pitch_multiplier="0.90" max_pitch_multiplier="1.10">
+			<variation path="../ModuleSounds/troll_die1.ogg" weight="1.00" />
+			<variation path="../ModuleSounds/troll_die2.ogg" weight="1.00" />
+			<variation path="../ModuleSounds/troll_die3.ogg" weight="1.00" />
+		</module_sound>
+		<module_sound name="sotor_troll_grunt" sound_category="mission_voice_shout" is_2d="false" min_pitch_multiplier="0.90" max_pitch_multiplier="1.10">
+			<variation path="../ModuleSounds/troll_attack1.ogg" weight="1.00" />
+			<variation path="../ModuleSounds/troll_attack2.ogg" weight="1.00" />
+			<variation path="../ModuleSounds/troll_attack3.ogg" weight="1.00" />
+			<variation path="../ModuleSounds/troll_attack4.ogg" weight="1.00" />
+		</module_sound>
+
+		<module_sound name="sotor_troll_smash" sound_category="mission_siege_loud" is_2d="false" path="../ModuleSounds/sotor_troll_smash.ogg" />
+
+		<module_sound name="sotor_wedding_pyre" sound_category="mission_ambient_3d_big" path="../ModuleSounds/sotor_wedding_pyre.ogg" />
+		<module_sound name="sotor_wedding_feast" sound_category="mission_ambient_3d_big" path="../ModuleSounds/sotor_wedding_feast.ogg" />
+
+		<module_sound name="sotor_prison_battle_fight" sound_category="mission_ambient_3d_big" path="../ModuleSounds/sotor_prison_battle_fight.ogg" />
+		<module_sound name="sotor_prison_battle_yell" sound_category="mission_ambient_3d_big" path="../ModuleSounds/sotor_prison_battle_yell.ogg" />
+
+		<module_sound name="sotor_bats_loop" sound_category="mission_foley" path="../ModuleSounds/bats_loop.ogg" />
+		<module_sound name="sotor_phylactery_feed" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_phylactery_feed.ogg" />
+		<module_sound name="sotor_phylactery_hum" sound_category="mission_ambient_3d_small" path="../ModuleSounds/sotor_phylactery_hum.ogg" />
+		<module_sound name="sotor_tavern_party" sound_category="mission_ambient_3d_big" path="../ModuleSounds/sotor_tavern_party.ogg" />
+		<module_sound name="sotor_vampire_feed" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_vampire_feed.ogg" />
+
+		<module_sound name="sotor_wedding_door" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_wedding_door.ogg" />
+
+		<module_sound name="sotor_scream_male" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_scream_male.ogg" />
+		<module_sound name="sotor_scream_female" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_scream_female.ogg" />
+
+		<module_sound name="sotor_gavel" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_gavel.ogg" />
+
+		<module_sound name="sotor_caliban_learn" is_2d="true" sound_category="ui" path="../ModuleSounds/sotor_caliban_learn.ogg" />
+	</module_sounds>
+</base>

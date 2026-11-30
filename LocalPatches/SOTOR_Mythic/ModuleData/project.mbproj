@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="solution">
+
+	<file id="soln_skins" name="ModuleData/sotor_undead_skins.xml" type="skin" />
+
+	<file id="soln_action_types" name="ModuleData/sotor_mythic_action_types.xml" type="action_type" />
+	<file id="soln_action_sets" name="ModuleData/sotor_mythic_action_sets.xml" type="action_set" />
+	<file id="soln_module_sound" name="ModuleData/module_sounds.xml" type="module_sound" />
+	<file id="soln_voice_definitions" name="ModuleData/sotor_mythic_voice_definitions.xml" type="voice_definitions" />
+	<file id="soln_skins" name="ModuleData/sotor_mythic_skins.xml" type="skin" />
+	<file id="soln_item_usage_sets" name="ModuleData/sotor_item_usages.xml" type="item_usage_set" />
+
+	<file id="soln_skins" name="ModuleData/sotor_necrarch_skins.xml" type="skin" />
+</base>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Monsters>
+
+  <Monster id="sotor_troll" action_set="as_sotor_troll_warrior" base_monster="human" weight="1500">
+		<Flags CanAttack="true" CanDefend="true" CanSprint="true" CanKick="true" CanBeCharged="true" CanBeInGroup="true" IsHumanoid="true" CanWieldWeapon="true" CanRetreat="true" />
+		<Capsules>
+		  <body_capsule
+			radius="0.7"
+			pos1="0.0, 0.0, 3.35"
+			pos2="0.0, 0, 2.0" />
+		  <crouched_body_capsule
+			radius="0.7"
+			pos1="0.0, 0.0, 3.35"
+			pos2="0.0, 0, 2.0" />
+		</Capsules>
+	</Monster>
+    <Monster id="sotor_troll_child" base_monster="human_child" />
+    <Monster id="sotor_troll_settlement" base_monster="sotor_troll" walking_speed_limit="1.4" />
+    <Monster id="sotor_troll_settlement_slow" base_monster="sotor_troll_settlement" walking_speed_limit="1.1" />
+    <Monster id="sotor_troll_settlement_fast" base_monster="sotor_troll_settlement" walking_speed_limit="1.6" />
+</Monsters>

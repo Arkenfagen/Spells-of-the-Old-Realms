@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<WeaponDescriptions>
+
+  <WeaponDescription id="sotor_TorTrollTwoHandedMace" weapon_class="TwoHandedMace" item_usage_features="sotor_trolltwohanded">
+        <WeaponFlags>
+            <WeaponFlag value="MeleeWeapon" />
+            <WeaponFlag value="NotUsableWithOneHand" />
+            <WeaponFlag value="TwoHandIdleOnMount" />
+            <WeaponFlag value="CanKnockDown" />
+            <WeaponFlag value="CanCrushThrough" />
+            <WeaponFlag value="BonusAgainstShield" />
+        </WeaponFlags>
+        <AvailablePieces>
+            <AvailablePiece id="sotor_troll_club_head_001" />
+            <AvailablePiece id="sotor_troll_club_handle_001" />
+        </AvailablePieces>
+    </WeaponDescription>
+
+  <WeaponDescription id="sotor_TorTrollTwoHandedMaceHuman" weapon_class="TwoHandedMace" item_usage_features="twohanded:axe">
+        <WeaponFlags>
+            <WeaponFlag value="MeleeWeapon" />
+            <WeaponFlag value="NotUsableWithOneHand" />
+            <WeaponFlag value="TwoHandIdleOnMount" />
+            <WeaponFlag value="CanKnockDown" />
+            <WeaponFlag value="CanCrushThrough" />
+            <WeaponFlag value="BonusAgainstShield" />
+        </WeaponFlags>
+        <AvailablePieces>
+            <AvailablePiece id="sotor_troll_club_head_001" />
+            <AvailablePiece id="sotor_troll_club_handle_001" />
+        </AvailablePieces>
+    </WeaponDescription>
+
+  <WeaponDescription id="sotor_TorFlagellantMace" weapon_class="Mace" item_usage_features="onehanded:block:shield:tipdraw:swing">
+        <WeaponFlags>
+            <WeaponFlag value="MeleeWeapon" />
+            <WeaponFlag value="CanKnockDown" />
+        </WeaponFlags>
+        <AvailablePieces>
+            <AvailablePiece id="sotor_flagellant_flail_head_001" />
+            <AvailablePiece id="sotor_flagellant_flail_head_002" />
+            <AvailablePiece id="sotor_flagellant_flail_head_003" />
+            <AvailablePiece id="sotor_flagellant_flail_handle_001" />
+            <AvailablePiece id="sotor_flagellant_mace_001_head" />
+            <AvailablePiece id="sotor_flagellant_mace_001_handle" />
+        </AvailablePieces>
+    </WeaponDescription>
+  <WeaponDescription id="sotor_TorFlagellantTwoHandedMace" weapon_class="TwoHandedMace" item_usage_features="twohanded:axe">
+        <WeaponFlags>
+            <WeaponFlag value="MeleeWeapon" />
+            <WeaponFlag value="NotUsableWithOneHand" />
+            <WeaponFlag value="TwoHandIdleOnMount" />
+            <WeaponFlag value="CanKnockDown" />
+            <WeaponFlag value="CanCrushThrough" />
+        </WeaponFlags>
+        <AvailablePieces>
+            <AvailablePiece id="sotor_flagellant_mace_002_head" />
+            <AvailablePiece id="sotor_flagellant_mace_002_handle" />
+        </AvailablePieces>
+    </WeaponDescription>
+</WeaponDescriptions>

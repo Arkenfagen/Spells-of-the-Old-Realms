@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<prefabs>
+
+	<game_entity name="sotor_blood_knight_armor_stand" old_prefab_name="">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<children>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.007, 0.024, 0.056" rotation_euler="0.000, 0.000, -3.140" scale="0.362, 0.362, 0.362"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.018, 0.034, 0.076" rotation_euler="0.000, 0.000, -1.580" scale="0.176, 0.564, 0.564"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.055, -0.023, 1.619" rotation_euler="0.032, -2.087, -3.089" scale="0.197, 0.197, 0.149"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.015, 0.038, 0.076" rotation_euler="0.000, 0.000, -3.140" scale="0.284, 0.504, 0.504"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="armor_body" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_blood_knight_body_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_pauldrons" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_blood_knight_shoulders_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_helmet" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_blood_knight_helmet_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+		</children>
+	</game_entity>
+
+	<game_entity name="sotor_blood_dragon_knight_armor_stand" old_prefab_name="">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<children>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.007, 0.024, 0.056" rotation_euler="0.000, 0.000, -3.140" scale="0.362, 0.362, 0.362"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.018, 0.034, 0.076" rotation_euler="0.000, 0.000, -1.580" scale="0.176, 0.564, 0.564"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.055, -0.023, 1.619" rotation_euler="0.032, -2.087, -3.089" scale="0.197, 0.197, 0.149"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.015, 0.038, 0.076" rotation_euler="0.000, 0.000, -3.140" scale="0.284, 0.504, 0.504"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="armor_body" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="blood_knight_lord_body_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_pauldrons" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="blood_knight_lord_cape_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_helmet" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="blood_knight_lord_helmet_001"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+		</children>
+	</game_entity>
+
+	<game_entity name="sotor_blood_keep_grandmaster_armor_stand" old_prefab_name="">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<children>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.007, 0.024, 0.056" rotation_euler="0.000, 0.000, -3.140" scale="0.362, 0.362, 0.362"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.018, 0.034, 0.076" rotation_euler="0.000, 0.000, -1.580" scale="0.176, 0.564, 0.564"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_f_column" old_prefab_name="">
+				<transform position="-0.055, -0.023, 1.619" rotation_euler="0.032, -2.087, -3.089" scale="0.197, 0.197, 0.149"/>
+				<physics shape="bo_wooden_platform_plank_f_column"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_f_column"/>
+				</components>
+			</game_entity>
+			<game_entity name="wooden_platform_plank_c" old_prefab_name="">
+				<transform position="-0.015, 0.038, 0.076" rotation_euler="0.000, 0.000, -3.140" scale="0.284, 0.504, 0.504"/>
+				<physics shape="bo_wooden_platform_plank_a"/>
+				<components>
+					<meta_mesh_component name="wooden_platform_plank_c"/>
+				</components>
+			</game_entity>
+			<game_entity name="armor_body" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_red_duke_body"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_pauldrons" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_red_duke_shoulders"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+			<game_entity name="armor_helmet" old_prefab_name="">
+				<transform position="0.000, -0.000, -0.047" rotation_euler="0.000, 0.000, 0.000" scale="1.087, 1.087, 1.087"/>
+				<components>
+					<cloth_simulator>
+						<meta_mesh_component name="vc_red_duke_helm"/>
+					</cloth_simulator>
+				</components>
+			</game_entity>
+		</children>
+	</game_entity>
+
+	<game_entity name="sotor_rowan_training_dummy" old_prefab_name="">
+		<transform position="0.000, 0.000, 0.000" rotation_euler="0.000, 0.000, 0.000"/>
+		<children>
+			<game_entity name="sotor_training_dummy" old_prefab_name="">
+					<transform position="0.000, 0.000, 1.089" rotation_euler="0.000, 0.000, 0.000" scale="0.427, 0.427, 0.427"/>
+					<physics shape="bo_dock_pillar_002" mass="50.000"/>
+					<components>
+						<meta_mesh_component name="dock_pillar_002"/>
+					</components>
+					<children>
+						<game_entity name="wood_dock_pillar_002" old_prefab_name="">
+							<transform position="-0.484, -0.022, 0.499" rotation_euler="0.731, 0.006, -1.491" scale="0.639, 0.639, 0.177"/>
+							<physics shape="bo_dock_pillar_002" mass="50.000"/>
+							<components>
+								<meta_mesh_component name="dock_pillar_002"/>
+							</components>
+						</game_entity>
+						<game_entity name="wood_dock_pillar_003" old_prefab_name="">
+							<transform position="0.008, -0.040, -2.501" rotation_euler="0.000, 0.000, -0.754" scale="0.894, 0.894, 0.894"/>
+							<physics shape="bo_dock_pillar_003" mass="50.000"/>
+							<components>
+								<meta_mesh_component name="dock_pillar_003"/>
+							</components>
+						</game_entity>
+						<game_entity name="wood_dock_pillar_002" old_prefab_name="">
+							<transform position="1.127, 0.170, 0.718" rotation_euler="1.546, 2.888, -1.183" scale="0.945, 0.945, 0.301"/>
+							<physics shape="bo_dock_pillar_002" mass="50.000"/>
+							<components>
+								<meta_mesh_component name="dock_pillar_002"/>
+							</components>
+						</game_entity>
+						<game_entity name="wood_dock_pillar_002" old_prefab_name="">
+							<transform position="-0.971, -0.059, 0.768" rotation_euler="1.546, -0.295, -1.183" scale="0.945, 0.945, 0.261"/>
+							<physics shape="bo_dock_pillar_002" mass="50.000"/>
+							<components>
+								<meta_mesh_component name="dock_pillar_002"/>
+							</components>
+						</game_entity>
+						<game_entity name="wood_dock_pillar_002" old_prefab_name="">
+							<transform position="0.501, 0.084, 0.510" rotation_euler="0.778, 0.009, 1.700" scale="0.682, 0.682, 0.217"/>
+							<physics shape="bo_dock_pillar_002" mass="50.000"/>
+							<components>
+								<meta_mesh_component name="dock_pillar_002"/>
+							</components>
+						</game_entity>
+						<game_entity name="training_dummy_armor" old_prefab_name="">
+							<transform position="-0.045, -0.035, -2.315" rotation_euler="0.000, 0.000, -3.102" scale="2.343, 2.343, 2.343"/>
+							<components>
+								<meta_mesh_component name="sea_raider_leather_armor"/>
+							</components>
+						</game_entity>
+					</children>
+				</game_entity>
+
+			<game_entity name="armor_merchant_helmet_d" old_prefab_name="">
+				<transform position="-0.011, -0.012, 1.592" rotation_euler="0.000, 0.000, 0.000"/>
+				<components>
+					<meta_mesh_component name="armor_merchant_helmet_d"/>
+				</components>
+			</game_entity>
+		</children>
+	</game_entity>
+</prefabs>

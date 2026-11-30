@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<SPCultures>
+
+  <Culture
+    id="sotor_vampires"
+    name="{=sotor_culture_sotor_vampires}Vampires"
+    color="0xFF5a0c16"
+    color2="0xFF1a0508"
+    is_bandit="false"
+    can_have_settlement="false"
+    elite_basic_troop="NPCCharacter.sotor_vc_von_carstein_noble"
+    basic_troop="NPCCharacter.sotor_vc_von_carstein_noble"
+    encounter_background_mesh="encounter_empire"
+    default_battle_equipment_roster="EquipmentRoster.default_battle_equipment_roster_neutral"
+    default_civilian_equipment_roster="EquipmentRoster.default_civilian_equipment_roster_neutral"
+    default_stealth_equipment_roster="EquipmentRoster.default_stealth_equipment_roster"
+    text="{=sotor_culture_sotor_vampires_text}The noble dead, who live on the blood of the living." />
+
+  <Culture
+    id="sotor_witch_hunters"
+    name="{=sotor_culture_sotor_witch_hunters}Witch Hunters"
+    color="0xFFB8B8B8"
+    color2="0xFF2B1414"
+    is_bandit="false"
+    can_have_settlement="false"
+    elite_basic_troop="NPCCharacter.sotor_wh_zealot"
+    basic_troop="NPCCharacter.sotor_wh_retinue"
+    encounter_background_mesh="encounter_empire"
+    default_battle_equipment_roster="EquipmentRoster.default_battle_equipment_roster_neutral"
+    default_civilian_equipment_roster="EquipmentRoster.default_civilian_equipment_roster_neutral"
+    default_stealth_equipment_roster="EquipmentRoster.default_stealth_equipment_roster"
+    text="{=sotor_culture_sotor_witch_hunters_text}The Silver Hammer's hunters, sworn to burn the dead that walk." />
+</SPCultures>

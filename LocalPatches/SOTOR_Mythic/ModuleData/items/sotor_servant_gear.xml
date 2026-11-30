@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_caliban_loincloth" name="{=sotor_item_sotor_caliban_loincloth}Caliban's Loincloth" mesh="underwear_male" weight="0.1" appearance="0.1" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="1">
+    <ItemComponent>
+      <Armor body_armor="0" leg_armor="0" arm_armor="0" covers_body="false" modifier_group="cloth_unarmoured" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_stephano_phylactery" name="{=sotor_item_sotor_stephano_phylactery}Stephano's Phylactery" mesh="sotor_stephano_phylactery" weight="0.5" item_category="jewelry" Type="Goods" is_merchandise="false" value="0">
+    <Flags Civilian="false" />
+  </Item>
+
+  <Item id="sotor_sycorax_robe" name="{=sotor_item_sotor_sycorax_robe}Sycorax's Robe" mesh="chs_cultist_robe_001" weight="2" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="5500">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_sycorax_neckguard" name="{=sotor_item_sotor_sycorax_neckguard}Sycorax's Neckguard" mesh="khuzait_leather_shoulder_b_b" weight="1.5" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="2800">
+    <ItemComponent>
+      <Armor body_armor="10" arm_armor="5" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_sycorax_vambraces" name="{=sotor_item_sotor_sycorax_vambraces}Sycorax's Vambraces" mesh="khuzait_leather_armor_hand" weight="0.5" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="4200">
+    <ItemComponent>
+      <Armor arm_armor="14" covers_hands="false" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_sycorax_boots" name="{=sotor_item_sotor_sycorax_boots}Sycorax's Boots" mesh="empire_greatsword_boots_001" weight="0.9" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5400">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_sycorax_moon_robe" name="{=sotor_item_sotor_sycorax_moon_robe}Sycorax's Moonlit Robe" mesh="chs_cultist_robe_001" weight="2" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="30000">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+</Items>
