@@ -6,6 +6,8 @@
                         base_effect_value="3"
                         type="HealthOverTime" />
 
+  <StatusEffectTemplate id="troll_regeneration" particle_id="none" base_effect_value="1" type="HealthOverTime" />
+
   <StatusEffectTemplate id="physical_bonus_20"
                         particle_id="berzerk_effect"
                         apply_particle_to_root_bone_only="true"
@@ -101,6 +103,14 @@
                         do_not_attach_to_agent_skeleton="true"
                         base_effect_value="0.05"
                         damage_type="All"
+                        applies_for_attack_type="All"
+                        type="Resistance" />
+
+  <StatusEffectTemplate id="sotor_champion_body_ward"
+                        particle_id="psys_energy_sphere"
+                        apply_particle_to_root_bone_only="true"
+                        base_effect_value="0.9"
+                        damage_type="Physical"
                         applies_for_attack_type="All"
                         type="Resistance" />
 
@@ -317,6 +327,14 @@
                         type="DamageOverTime"
                         damage_type="Magical" />
 
+  <StatusEffectTemplate id="netherball_dot"
+                        particle_id="breath_of_darkness"
+                        do_not_attach_to_agent_skeleton="true"
+                        particle_intensity="High"
+                        base_effect_value="5"
+                        type="DamageOverTime"
+                        damage_type="Magical" />
+
   <StatusEffectTemplate id="breath_of_darkness"
                         particle_id="breath_of_darkness"
                         particle_intensity="High"
@@ -458,6 +476,28 @@
                         type="DamageAmplification"
                         damage_type="Magical"
                         applies_for_attack_type="Spell" />
+
+  <StatusEffectTemplate id="mistwalk_base"
+                        particle_id="mistform_smoke"
+                        particle_intensity="High"
+                        do_not_attach_to_agent_skeleton="true"
+                        base_effect_value="1"
+                        type="TemporaryAttributeOnly" />
+  <StatusEffectTemplate id="sotor_mistform_heal"
+                        particle_id="mistform_heal"
+                        particle_intensity="High"
+                        do_not_attach_to_agent_skeleton="true"
+                        base_effect_value="4"
+                        type="HealthOverTime" />
+
+  <StatusEffectTemplate id="sotor_mistform_winds"
+                        particle_id="none"
+                        particle_intensity="High"
+                        do_not_attach_to_agent_skeleton="true"
+                        base_effect_value="2"
+                        type="WindsOverTime" />
+
+  <StatusEffectTemplate id="emissaries_mirai" particle_id="midnight_wind_debuff" do_not_attach_to_agent_skeleton="true" base_effect_value="3" damage_type="Magical" applies_for_attack_type="All" type="DamageOverTime" />
   <StatusEffectTemplate id="beast_crow_enchant_debuff" particle_id="flock_of_doom" do_not_attach_to_agent_skeleton="true" base_effect_value="2" applies_for_attack_type="All" type="DamageOverTime" damage_type="Frost" />
   <StatusEffectTemplate id="beast_echo_enchant_debuff" particle_id="curse_of_anraheir" do_not_attach_to_agent_skeleton="true" base_effect_value="-0.2" applies_for_attack_type="All" type="MovementManipulation" damage_type="Frost" />
   <StatusEffectTemplate id="beast_savagery_enchant_ats" particle_id="general_beast_buff" do_not_attach_to_agent_skeleton="true" base_effect_value="0.02" applies_for_attack_type="All" type="AttackSpeedManipulation" damage_type="Frost" />
@@ -492,4 +532,13 @@
   <StatusEffectTemplate id="shallya_pacifism" particle_id="healing_hand" do_not_attach_to_agent_skeleton="false" base_effect_value="2" applies_for_attack_type="All" type="HealthOverTime" damage_type="Holy" />
   <StatusEffectTemplate id="rune_spell_eating" particle_id="" do_not_attach_to_agent_skeleton="false" base_effect_value="1" applies_for_attack_type="All" type="Resistance" damage_type="Magical" />
   <StatusEffectTemplate id="rune_preservation" particle_id="" do_not_attach_to_agent_skeleton="false" base_effect_value="2" applies_for_attack_type="All" type="HealthOverTime" damage_type="Magical" />
+
+  <StatusEffectTemplate id="armour_of_the_righteous" particle_id="armour_of_the_righteous" do_not_attach_to_agent_skeleton="true" base_effect_value="0.4" type="Resistance" damage_type="Physical" />
+  <StatusEffectTemplate id="healing_hand_tick" particle_id="healing_hand" do_not_attach_to_agent_skeleton="true" base_effect_value="5" type="HealthOverTime" damage_type="Holy" />
+
+  <StatusEffectTemplate id="redfury_effect_dmg" particle_id="redfury_rage" do_not_attach_to_agent_skeleton="true" base_effect_value="0.45" type="DamageAmplification" damage_type="Physical" applies_for_attack_type="Melee" />
+  <StatusEffectTemplate id="redfury_effect_res" particle_id="" do_not_attach_to_agent_skeleton="true" base_effect_value="0.10" type="Resistance" damage_type="Physical" applies_for_attack_type="Melee" />
+
+  <StatusEffectTemplate id="sotor_vp2_swing_20" particle_id="" particle_intensity="High" do_not_attach_to_agent_skeleton="true" base_effect_value="0.2" type="AttackSpeedManipulation" />
+  <StatusEffectTemplate id="sotor_vp2_redfury_ward" particle_id="" do_not_attach_to_agent_skeleton="true" base_effect_value="0.10" damage_type="All" applies_for_attack_type="All" type="Resistance" />
 </StatusEffects>

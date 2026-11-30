@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+  <NPCCharacter id="sotor_skeleton_champion" default_group="Infantry" level="31" name="{=sotor_troop_sotor_skeleton_champion}Undead Sergeant" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="210" />
+      <skill id="Riding" value="210" />
+      <skill id="OneHanded" value="210" />
+      <skill id="TwoHanded" value="210" />
+      <skill id="Polearm" value="210" />
+      <skill id="Bow" value="210" />
+      <skill id="Crossbow" value="210" />
+      <skill id="Throwing" value="210" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.sotor_vc_weapon_shield_grave_guard_001" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_002" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_grave_champion" default_group="Infantry" level="36" name="{=sotor_troop_sotor_grave_champion}Undead Captain" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="270" />
+      <skill id="Riding" value="270" />
+      <skill id="OneHanded" value="270" />
+      <skill id="TwoHanded" value="270" />
+      <skill id="Polearm" value="270" />
+      <skill id="Bow" value="270" />
+      <skill id="Crossbow" value="270" />
+      <skill id="Throwing" value="270" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.sotor_vc_weapon_shield_grave_guard_001" />
+        <equipment slot="Head" id="Item.sotor_hell_knight_helm_001" />
+        <equipment slot="Body" id="Item.sotor_hell_knight_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_hell_knight_gauntlet_001" />
+        <equipment slot="Leg" id="Item.sotor_hell_knight_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_hell_knight_pauldron_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_dread_champion" default_group="Infantry" level="41" name="{=sotor_troop_sotor_dread_champion}Undead Marshal" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="300" />
+      <skill id="Riding" value="300" />
+      <skill id="OneHanded" value="300" />
+      <skill id="TwoHanded" value="300" />
+      <skill id="Polearm" value="300" />
+      <skill id="Bow" value="300" />
+      <skill id="Crossbow" value="300" />
+      <skill id="Throwing" value="300" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_thsword_grave_guard_001" />
+
+        <equipment slot="Head" id="Item.sotor_wight_king_helm" />
+        <equipment slot="Body" id="Item.sotor_wight_king_armour" />
+        <equipment slot="Gloves" id="Item.sotor_wight_king_bracers" />
+        <equipment slot="Leg" id="Item.sotor_wight_king_boots" />
+        <equipment slot="Cape" id="Item.sotor_wight_king_pauldrons" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_undead_champion" default_group="Infantry" level="46" name="{=sotor_troop_sotor_undead_champion}Undead Champion" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="330" />
+      <skill id="Riding" value="330" />
+      <skill id="OneHanded" value="330" />
+      <skill id="TwoHanded" value="330" />
+      <skill id="Polearm" value="330" />
+      <skill id="Bow" value="330" />
+      <skill id="Crossbow" value="330" />
+      <skill id="Throwing" value="330" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_thaxe_undead_champion" />
+        <equipment slot="Head" id="Item.sotor_vc_head_armor_undead_champion" />
+        <equipment slot="Body" id="Item.sotor_vc_body_armor_undead_champion" />
+        <equipment slot="Gloves" id="Item.sotor_vc_arms_armor_undead_champion" />
+        <equipment slot="Leg" id="Item.sotor_vc_leg_armor_undead_champion" />
+        <equipment slot="Cape" id="Item.sotor_vc_cape_armor_undead_champion" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

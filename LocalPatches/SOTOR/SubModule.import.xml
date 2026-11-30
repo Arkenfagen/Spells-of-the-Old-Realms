@@ -3,7 +3,7 @@
 <Module>
   <Name value="Spells of the Old Realms"/>
   <Id value="SOTOR"/>
-  <Version value="v3.4.0"/>
+  <Version value="v4.0.0"/>
   <SingleplayerModule value="true"/>
   <ModuleType value="Community"/>
   <DependedModules>

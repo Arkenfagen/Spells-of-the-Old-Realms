@@ -28,6 +28,10 @@ namespace SOTOR
         private MBBindingList<SotorStatItemVM> _statItems;
         private BasicTooltipViewModel _abilityHint;
 
+        private bool _masterGated;
+        private BasicTooltipViewModel _masterHint;
+        private bool _masterHintShown;
+
         public SotorSpellItemVM(SotorSpellBookVM book, Hero hero, AbilityTemplate template, string loreId)
         {
             _book = book;
@@ -49,8 +53,32 @@ namespace SOTOR
             };
 
             _abilityHint = new BasicTooltipViewModel(() => _description);
+            _masterHint = new BasicTooltipViewModel(MasterHintText);
 
             RefreshFromState();
+        }
+
+        private const string MasterNoteIcon = "<img src=\"General\\Icons\\icon_issue_available\" extend=\"4\"> ";
+
+        private string MasterHintText()
+        {
+            return MasterNoteIcon + SotorText.Rendered(_hero != null && _hero != Hero.MainHero
+                ? "sotor_spellbook_spell_master_note_companion"
+                : "sotor_spellbook_spell_master_note_you");
+        }
+
+        public void ExecuteBeginMasterHint()
+        {
+            if (!_masterGated) return;
+            _masterHint.ExecuteBeginHint();
+            _masterHintShown = true;
+        }
+
+        public void ExecuteEndMasterHint()
+        {
+            if (!_masterHintShown) return;
+            _masterHint.ExecuteEndHint();
+            _masterHintShown = false;
         }
 
         private static string CooldownText(int seconds)
@@ -244,6 +272,7 @@ namespace SOTOR
                 IsPurchased = IsKnown;
                 IsBuyable = false;
                 ShowBuyOverlay = false;
+                _masterGated = false;
                 return;
             }
 
@@ -256,12 +285,14 @@ namespace SOTOR
 
             ShowBuyOverlay = IsKnown && !IsPurchased;
 
+            _masterGated = !IsPurchased && _book.IsLoreOwned(_loreId) && _book.IsSpellMasterGated(_abilityId, _loreId);
+
             if (!IsPurchased && _book.IsLoreOwned(_loreId))
             {
 
                 if (_book.IsSpellMasterGated(_abilityId, _loreId))
                 {
-                    BuyText = "";
+                    BuyText = SotorText.Rendered("sotor_spellbook_spell_find_master");
                 }
                 else
                 {

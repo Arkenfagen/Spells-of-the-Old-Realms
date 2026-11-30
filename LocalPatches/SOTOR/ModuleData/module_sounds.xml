@@ -11,6 +11,7 @@
 		<module_sound name="sotor_lightning_strike" sound_category="mission_combat" path="../ModuleSounds/lightningstrike.ogg" />
 
 		<module_sound name="sotor_fireball" sound_category="mission_foley" path="../ModuleSounds/fireball.wav" />
+
 		<module_sound name="sotor_dart" sound_category="mission_foley" path="../ModuleSounds/sotor_dart.ogg" />
 		<module_sound name="sotor_fire_cast" sound_category="mission_combat" path="../ModuleSounds/fire_cast.ogg" />
 		<module_sound name="sotor_dust_storm" sound_category="mission_foley" path="../ModuleSounds/dust_storm.ogg" />
@@ -40,5 +41,6 @@
 
 		<module_sound name="sotor_create_amber_spear" sound_category="mission_combat" path="../ModuleSounds/sotor_create_amber_spear.ogg" />
 		<module_sound name="sotor_throw_amber_spear" sound_category="mission_combat" path="../ModuleSounds/sotor_throw_amber_spear.ogg" />
+
 	</module_sounds>
 </base>

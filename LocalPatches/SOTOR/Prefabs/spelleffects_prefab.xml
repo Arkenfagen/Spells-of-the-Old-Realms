@@ -571,7 +571,7 @@
 							<variable name="maxBounceZDistance" value="0.300"/>
 						</variables>
 					</script>
-					<script name="TORLightDampener">
+					<script name="SotorLightDampener">
 						<variables>
 							<variable name="Duration" value="9.100"/>
 							<variable name="FadeInDuration" value="2.000"/>

@@ -25,7 +25,8 @@ namespace SOTOR
         private static StreamWriter _writer;
         private static bool _initialized;
         private static DateTime _lastFlushUtc = DateTime.UtcNow;
-        private const double FlushIntervalSeconds = 2.0;
+
+        private const double FlushIntervalSeconds = 0.5;
 
         public static string LogDirectory
         {
@@ -45,7 +46,20 @@ namespace SOTOR
             }
         }
 
+        [System.Diagnostics.Conditional("SOTOR_DEBUG")]
         public static void Debug(string message) => Write(Level.Debug, message);
+
+        public static bool DebugOn
+        {
+            get
+            {
+#if SOTOR_DEBUG
+                return MinLevel <= Level.Debug;
+#else
+                return false;
+#endif
+            }
+        }
 
         public static void Info(string message) => Write(Level.Info, message);
 

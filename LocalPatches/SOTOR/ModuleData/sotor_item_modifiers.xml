@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ItemModifiers>
+  <ItemModifier
+    id="sotor_shamshir_legendary"
+    name="{=!}{ITEMNAME}"
+    loot_drop_score="0"
+    production_drop_score="0"
+    damage="7"
+    speed="3"
+    price_factor="1.8"
+    quality="legendary" />
+</ItemModifiers>

@@ -668,6 +668,20 @@
                            NumberToSummon="15"
                            ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
 
+  <TriggeredEffectTemplate StringID="summon_necromantic_champion"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Magical"
+                           DamageAmount="0"
+                           Radius="2"
+                           HasShockWave="false"
+                           TargetType="All"
+                           DamageVariance="0.0"
+                           TroopIdToSummon="sotor_skeleton_champion"
+                           NumberToSummon="1"
+                           ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
+
   <TriggeredEffectTemplate StringID="summon_gravecall"
                            BurstParticleEffectPrefab="none"
                            SoundEffectId="none"
@@ -1035,6 +1049,53 @@
     <ImbuedStatusEffect>arcane_conduit_res_debuff</ImbuedStatusEffect>
     <ImbuedStatusEffect>arcane_conduit_dmg_buff</ImbuedStatusEffect>
   </TriggeredEffectTemplate>
+
+  <TriggeredEffectTemplate StringID="apply_blastofagony"
+                           BurstParticleEffectPrefab="blast_of_agony_explosion"
+                           SoundEffectId="sotor_fireball_explosion"
+                           SoundEffectLength="2.5"
+                           DamageType="Magical"
+                           DamageAmount="80"
+                           Radius="3"
+                           HasShockWave="false"
+                           TargetType="All"
+                           ImbuedStatusEffectDuration="5"
+                           DamageVariance="0.05"
+                           ScriptNameToTrigger="none">
+
+    <ImbuedStatusEffect>netherball_dot</ImbuedStatusEffect>
+  </TriggeredEffectTemplate>
+
+  <TriggeredEffectTemplate StringID="summon_agony_spirit_host"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Invalid"
+                           DamageAmount="0"
+                           Radius="5"
+                           HasShockWave="false"
+                           TargetType="All"
+                           DamageVariance="0"
+                           TroopIdToSummon="sotor_spirit_host"
+                           NumberToSummon="1"
+                           ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
+
+  <TriggeredEffectTemplate StringID="apply_mistwalk"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Invalid"
+                           DamageAmount="0"
+                           Radius="10"
+                           HasShockWave="false"
+                           TargetType="Self"
+                           ImbuedStatusEffectDuration="3"
+                           DamageVariance="0.0"
+                           ScriptNameToTrigger="none">
+    <ImbuedStatusEffect>mistwalk_base</ImbuedStatusEffect>
+    <ImbuedStatusEffect>sotor_mistform_heal</ImbuedStatusEffect>
+    <ImbuedStatusEffect>sotor_mistform_winds</ImbuedStatusEffect>
+  </TriggeredEffectTemplate>
   <TriggeredEffectTemplate StringID="anath_raema_enchant" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Physical" DamageAmount="1" Radius="3" HasShockWave="true" TargetType="Enemy" DamageVariance="0.0" ImbuedStatusEffectDuration="0" ScriptNameToTrigger="" />
   <TriggeredEffectTemplate StringID="aqshy_cinders_enchant" BurstParticleEffectPrefab="psys_fireball_explosion_1" SoundEffectId="sotor_fireball_explosion" SoundEffectLength="2.5" DamageType="Fire" DamageAmount="1" Radius="3" HasShockWave="false" TargetType="Enemy" ImbuedStatusEffectDuration="5" DamageVariance="0.05" ScriptNameToTrigger="none">
   <ImbuedStatusEffect>fireball_dot</ImbuedStatusEffect>
@@ -1044,7 +1105,8 @@
   </TriggeredEffectTemplate>
   <TriggeredEffectTemplate StringID="azure_mirror_enchant" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Lightning" DamageAmount="15" Radius="2" HasShockWave="true" TargetType="Enemy" DamageVariance="0.0" ImbuedStatusEffectDuration="20" ScriptNameToTrigger="none" />
   <TriggeredEffectTemplate StringID="azyr_foresight_enchant" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Lightning" DamageAmount="0" Radius="7" HasShockWave="true" TargetType="Friendly" DamageVariance="0.0" ImbuedStatusEffectDuration="20" ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ApplyAzyrForesightScript" />
-  <TriggeredEffectTemplate StringID="azyr_gale_enchant" BurstParticleEffectPrefab="wind_blast" SoundEffectId="none" SoundEffectLength="0" DamageType="Lightning" DamageAmount="10" Radius="3" HasShockWave="true" TargetType="Enemy" DamageVariance="0.0" ImbuedStatusEffectDuration="20" ScriptNameToTrigger="none" />
+
+  <TriggeredEffectTemplate StringID="azyr_gale_enchant" BurstParticleEffectPrefab="none" SoundEffectId="sotor_dust_storm" SoundEffectLength="4" DamageType="Lightning" DamageAmount="10" Radius="3" HasShockWave="true" TargetType="Enemy" DamageVariance="0.0" ImbuedStatusEffectDuration="20" ScriptNameToTrigger="none" />
   <TriggeredEffectTemplate StringID="bonds_of_darkness" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Invalid" DamageAmount="0" Radius="5" HasShockWave="false" TargetType="All" DamageVariance="0" TroopIdToSummon="sotor_skeleton_warrior" NumberToSummon="3" ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
   <TriggeredEffectTemplate StringID="call_from_beyond" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Invalid" DamageAmount="0" Radius="5" HasShockWave="false" TargetType="All" DamageVariance="0" TroopIdToSummon="sotor_grave_guard_warrior" NumberToSummon="3" ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.SummonScript" />
   <TriggeredEffectTemplate StringID="chamon_transmutation_enchant" BurstParticleEffectPrefab="" SoundEffectId="" SoundEffectLength="2.5" DamageType="Fire" DamageAmount="1" Radius="3" HasShockWave="false" TargetType="Enemy" ImbuedStatusEffectDuration="5" DamageVariance="0.05" ScriptNameToTrigger="none">
@@ -1126,5 +1188,105 @@
   </TriggeredEffectTemplate>
   <TriggeredEffectTemplate StringID="rune_preservation" BurstParticleEffectPrefab="none" SoundEffectId="none" SoundEffectLength="0" DamageType="Physical" DamageAmount="0" Radius="3" HasShockWave="true" TargetType="Self" DamageVariance="0.0" ImbuedStatusEffectDuration="10" ScriptNameToTrigger="">
   <ImbuedStatusEffect>rune_preservation</ImbuedStatusEffect>
+  </TriggeredEffectTemplate>
+
+  <TriggeredEffectTemplate StringID="troll_smash"
+                           BurstParticleEffectPrefab="treeman_smash"
+                           SoundEffectId="none"
+                           SoundEffectLength="2"
+                           DamageType="Physical"
+                           DamageAmount="50"
+                           Radius="1.5"
+                           HasShockWave="true"
+                           DoNotAlignParticleEffectPrefabOnImpact="true"
+                           TargetType="Enemy"
+                           ImbuedStatusEffectDuration="0"
+                           DamageVariance="0.2"
+                           ScriptNameToTrigger="none" />
+
+  <TriggeredEffectTemplate StringID="troll_stomp"
+                           BurstParticleEffectPrefab="treeman_smash"
+                           SoundEffectId="none"
+                           SoundEffectLength="2"
+                           DamageType="Physical"
+                           DamageAmount="0"
+                           Radius="2.5"
+                           HasShockWave="true"
+                           DoNotAlignParticleEffectPrefabOnImpact="true"
+                           TargetType="Enemy"
+                           ImbuedStatusEffectDuration="0"
+                           DamageVariance="0.2"
+                           ScriptNameToTrigger="none" />
+
+  <TriggeredEffectTemplate StringID="comet_of_sigmar_explosion"
+                           BurstParticleEffectPrefab="psys_burning_projectile_default_coll"
+                           SoundEffectId="sotor_fireball_explosion"
+                           SoundEffectLength="2.5"
+                           DamageType="Holy"
+                           DamageAmount="30"
+                           Radius="10"
+                           HasShockWave="true"
+                           TargetType="Enemy"
+                           ImbuedStatusEffectDuration="0"
+                           DamageVariance="0.2"
+                           ScriptNameToTrigger="none" />
+
+  <TriggeredEffectTemplate StringID="healing_hand_tick"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Invalid"
+                           DamageAmount="0"
+                           Radius="8"
+                           HasShockWave="false"
+                           TargetType="Friendly"
+                           DamageVariance="0.0"
+                           ImbuedStatusEffectDuration="2"
+                           ScriptNameToTrigger="none">
+    <ImbuedStatusEffect>healing_hand_tick</ImbuedStatusEffect>
+  </TriggeredEffectTemplate>
+
+  <TriggeredEffectTemplate StringID="armour_of_the_righteous"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Physical"
+                           DamageAmount="0"
+                           Radius="15"
+                           HasShockWave="false"
+                           TargetType="Friendly"
+                           DamageVariance="0.0"
+                           ImbuedStatusEffectDuration="45"
+                           ScriptNameToTrigger="none">
+    <ImbuedStatusEffect>armour_of_the_righteous</ImbuedStatusEffect>
+  </TriggeredEffectTemplate>
+
+  <TriggeredEffectTemplate StringID="apply_holy_sword_trait"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Invalid"
+                           DamageAmount="0"
+                           Radius="12"
+                           HasShockWave="false"
+                           TargetType="Friendly"
+                           ImbuedStatusEffectDuration="50"
+                           DamageVariance="0"
+                           ScriptNameToTrigger="TOR_Core.BattleMechanics.TriggeredEffect.Scripts.ApplyHolyItemTraitScript" />
+
+  <TriggeredEffectTemplate StringID="apply_red_fury"
+                           BurstParticleEffectPrefab="none"
+                           SoundEffectId="none"
+                           SoundEffectLength="0"
+                           DamageType="Invalid"
+                           DamageAmount="0"
+                           Radius="3"
+                           HasShockWave="false"
+                           TargetType="Self"
+                           ImbuedStatusEffectDuration="2.1"
+                           DamageVariance="0.0"
+                           ScriptNameToTrigger="none">
+    <ImbuedStatusEffect>redfury_effect_dmg</ImbuedStatusEffect>
+    <ImbuedStatusEffect>redfury_effect_res</ImbuedStatusEffect>
   </TriggeredEffectTemplate>
 </TriggeredEffects>

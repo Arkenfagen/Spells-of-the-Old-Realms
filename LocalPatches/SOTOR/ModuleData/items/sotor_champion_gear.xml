@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_vc_head_armor_undead_champion" name="{=sotor_item_sotor_vc_head_armor_undead_champion}Undead Champion Helm" mesh="krell_recolor_head" weight="4.5" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="44000">
+    <ItemComponent>
+      <Armor head_armor="44" modifier_group="plate" material_type="Plate" hair_cover_type="all" beard_cover_type="all" covers_head="true" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_vc_body_armor_undead_champion" name="{=sotor_item_sotor_vc_body_armor_undead_champion}Undead Champion Armor" mesh="krell_recolor_body" weight="15.9" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="102000">
+    <ItemComponent>
+      <Armor body_armor="60" leg_armor="22" arm_armor="20" covers_body="true" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_vc_cape_armor_undead_champion" name="{=sotor_item_sotor_vc_cape_armor_undead_champion}Undead Champion Cape" mesh="krell_recolor_cape" weight="4.3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="40000">
+    <ItemComponent>
+      <Armor body_armor="30" arm_armor="10" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_vc_arms_armor_undead_champion" name="{=sotor_item_sotor_vc_arms_armor_undead_champion}Undead Champion Gauntlets" mesh="krell_recolor_arms" weight="1.5" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="40000">
+    <ItemComponent>
+      <Armor arm_armor="40" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_vc_leg_armor_undead_champion" name="{=sotor_item_sotor_vc_leg_armor_undead_champion}Undead Champion Boots" mesh="krell_recolor_legs" weight="4.0" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="55000">
+    <ItemComponent>
+      <Armor leg_armor="55" modifier_group="plate" material_type="Plate" covers_legs="true" />
+    </ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+
+  <CraftedItem id="sotor_vc_weapon_thaxe_black_axe_of_krell" name="{=sotor_item_sotor_vc_weapon_thaxe_black_axe_of_krell}Undead Champion Polearm" crafting_template="sotor_tor_polearm_template" is_merchandise="false" culture="Culture.neutral_culture" value="58800">
+    <Pieces>
+      <Piece id="sotor_black_axe_of_krell_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_black_axe_of_krell_handle" Type="Handle" scale_factor="160" />
+    </Pieces>
+  </CraftedItem>
+
+  <CraftedItem id="sotor_vc_weapon_thaxe_undead_champion" name="{=sotor_item_sotor_vc_weapon_thaxe_undead_champion}Undead Champion Greataxe" crafting_template="sotor_tor_twohandedaxe" is_merchandise="false" culture="Culture.neutral_culture" value="58800">
+    <Pieces>
+      <Piece id="sotor_black_axe_of_krell_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_black_axe_of_krell_handle" Type="Handle" scale_factor="107" />
+    </Pieces>
+  </CraftedItem>
+
+</Items>

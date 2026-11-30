@@ -30,6 +30,10 @@ namespace SOTOR
 
         private readonly HashSet<string> _stagedPurchases = new HashSet<string>();
 
+        private List<string> _stagedPowers;
+        private bool _showPowers;
+        private MBBindingList<SotorPowerItemVM> _powers;
+
         public SotorSpellBookVM(Action closeAction)
         {
             _closeAction = closeAction;
@@ -45,6 +49,9 @@ namespace SOTOR
             _stagedSelections.Clear();
             _stagedUnlocks.Clear();
             _stagedPurchases.Clear();
+            _stagedPowers = null;
+
+            bool wasOnPowers = _showPowers;
 
             _spellcraftBar = new SotorSpellcraftBarVM(_hero);
 
@@ -53,10 +60,14 @@ namespace SOTOR
             _spellcraftBar.StagedOwnedLoreTitlesProvider = GetStagedOwnedLoreTitles;
 
             _spellcraftBar.StagedOwnedSpellProvider = IsSpellPurchased;
+
+            _spellcraftBar.PowerHeldProvider = IsPowerHeldStaged;
             OnPropertyChanged(nameof(SpellcraftBar));
 
             BuildCharacterPortrait();
             InitializeLoreObjects();
+            InitializePowers();
+            if (wasOnPowers) ExecuteOpenPowers();
             OnPropertyChanged(nameof(CanCycleHeroes));
             OnPropertyChanged(nameof(GoldText));
             OnPropertyChanged(nameof(HeroName));
@@ -228,7 +239,8 @@ namespace SOTOR
         public int SpellPriceById(string abilityId) => ApplyLibrarian(SotorSpellcraftHelper.GetSpellBaseGoldCost(TemplateById(abilityId)));
         public int SpellPrice(AbilityTemplate t) => ApplyLibrarian(SotorSpellcraftHelper.GetSpellBaseGoldCost(t));
 
-        private int ApplyLibrarian(int cost) => IsLibrarianActive() ? (int)(cost * 0.5f) : cost;
+        private int ApplyLibrarian(int cost) =>
+            IsLibrarianActive() ? (int)(cost * AbilitySystem.SotorPerkValues.LibrarianGoldMultiplier) : cost;
 
         public bool IsSpellPurchased(string abilityId)
         {
@@ -291,8 +303,81 @@ namespace SOTOR
             RefreshAllStates();
         }
 
+        public SotorPowers.Block PowerBlock(string power) => SotorPowers.BlockFor(_hero, power, IsLoreOwned);
+
+        private List<string> PowersNow() => _stagedPowers ?? SotorPowers.Stored(_hero);
+
+        public SpellCastingLevel StagedLevel => (SpellCastingLevel)StagedCasterLevel();
+
+        private bool PowerAllowed(string p) => PowerBlock(p) == SotorPowers.Block.None;
+
+        private List<string> HeldPowersStaged() => SotorPowers.Within(_hero, PowersNow(), PowerAllowed);
+
+        public bool IsPowerHeldStaged(string power) => power != null && HeldPowersStaged().Contains(power);
+
+        public void TogglePowerStaged(string power)
+        {
+            if (power == null || PowerBlock(power) != SotorPowers.Block.None) return;
+            int slots = SotorPowers.Slots(_hero);
+            var held = HeldPowersStaged();
+            if (held.Contains(power))
+            {
+                held.Remove(power);
+            }
+            else
+            {
+                held.Add(power);
+                while (held.Count > slots) held.RemoveAt(0);
+            }
+            _stagedPowers = held;
+            SotorLog.Info($"Spellbook: STAGED powers [{string.Join(", ", held)}] ({slots} slot(s)).");
+            RefreshAllStates();
+        }
+
+        private void InitializePowers()
+        {
+            var list = new MBBindingList<SotorPowerItemVM>();
+            foreach (var power in SotorPowers.ListedFor(_hero)) list.Add(new SotorPowerItemVM(this, _hero, power));
+            Powers = list;
+        }
+
+        [DataSourceProperty]
+        public MBBindingList<SotorPowerItemVM> Powers
+        {
+            get => _powers;
+            set { if (value != _powers) { _powers = value; OnPropertyChangedWithValue(value, nameof(Powers)); } }
+        }
+
+        [DataSourceProperty]
+        public bool ShowPowers
+        {
+            get => _showPowers;
+            set { if (value != _showPowers) { _showPowers = value; OnPropertyChangedWithValue(value, nameof(ShowPowers)); } }
+        }
+
+        [DataSourceProperty]
+        public string PowersTitle => SotorText.Rendered("sotor_powers_title");
+
+        public void ExecuteOpenPowers()
+        {
+            if (_loreObjects != null)
+            {
+                foreach (var lore in _loreObjects)
+                {
+                    lore.IsSelected = false;
+                    lore.IsVisible = true;
+                }
+            }
+            ShowPowers = true;
+        }
+
         private void RefreshAllStates()
         {
+            if (_powers != null)
+            {
+                foreach (var power in _powers) power.RefreshFromState();
+            }
+
             if (_loreObjects != null)
             {
                 foreach (var lore in _loreObjects)
@@ -313,7 +398,7 @@ namespace SOTOR
         private void CommitBookChanges()
         {
             var info = _hero?.GetExtendedInfo();
-            if (info == null) { _stagedUnlocks.Clear(); _stagedPurchases.Clear(); _stagedSelections.Clear(); return; }
+            if (info == null) { _stagedUnlocks.Clear(); _stagedPurchases.Clear(); _stagedSelections.Clear(); _stagedPowers = null; return; }
 
             foreach (var loreId in _stagedUnlocks)
             {
@@ -344,18 +429,25 @@ namespace SOTOR
             if (_stagedSelections.Count > 0)
                 SotorLog.Info($"Spellbook: COMMITTED {_stagedSelections.Count} spell selection change(s).");
 
+            if (_stagedPowers != null)
+            {
+                SotorPowers.Set(_hero, SotorPowers.Within(_hero, _stagedPowers, p => SotorPowers.CanHold(_hero, p)));
+            }
+
             _stagedUnlocks.Clear();
             _stagedPurchases.Clear();
             _stagedSelections.Clear();
+            _stagedPowers = null;
         }
 
         private void RevertBookChanges()
         {
-            bool had = _stagedUnlocks.Count > 0 || _stagedPurchases.Count > 0 || _stagedSelections.Count > 0;
+            bool had = _stagedUnlocks.Count > 0 || _stagedPurchases.Count > 0 || _stagedSelections.Count > 0 || _stagedPowers != null;
             _stagedUnlocks.Clear();
             _stagedPurchases.Clear();
             _stagedSelections.Clear();
-            if (had) SotorLog.Info("Spellbook: reverted staged unlocks + purchases + spell selections.");
+            _stagedPowers = null;
+            if (had) SotorLog.Info("Spellbook: reverted staged unlocks + purchases + spell selections + powers.");
             RefreshAllStates();
         }
 
@@ -562,6 +654,7 @@ namespace SOTOR
                 loreObject.IsVisible = loreObject != lore;
             }
 
+            ShowPowers = false;
             CurrentLore = lore;
         }
     }

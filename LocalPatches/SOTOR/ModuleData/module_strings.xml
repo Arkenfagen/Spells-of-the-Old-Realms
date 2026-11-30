@@ -20,4 +20,9 @@
   <string id="str_weapon_usage.sotor_TorTwoHandedSword"           text="Two Handed Sword" />
   <string id="str_weapon_usage.sotor_TorTwoHandedAxe"             text="Two Handed Axe" />
   <string id="str_weapon_usage.sotor_amber_javelin_desc"          text="Thrown" />
+  <string id="str_crafting_template.sotor_tor_staff_template"          text="Wizard Staff" />
+  <string id="str_weapon_usage.sotor_TorStaves"                   text="Staff" />
+
+  <string id="str_weapon_usage.sotor_TorTwoHandedMace"            text="Two Handed Mace" />
+  <string id="str_weapon_usage.sotor_TorScythe"                   text="Scythe" />
 </strings>

@@ -5,5 +5,47 @@
         <action type="act_spellcasting_idle" animation="spellcasting_stance_idle" />
 
         <action type="act_raisefromground" animation="spellcasting_raisefromground" />
+
+        <action type="act_reader" animation="anim_reader" />
+
+        <action type="act_argue" animation="anim_hangout_argue_man" alternative_group="argue_alt" />
+        <action type="act_argue_2" animation="anim_hangout_argue_man" alternative_group="argue_alt" />
+        <action type="act_argue_3" animation="anim_hangout_argue_man" alternative_group="argue_alt" />
+        <action type="act_argue_4" animation="anim_hangout_argue_man" alternative_group="argue_alt" />
+    </action_set>
+
+    <action_set id="as_sotor_spirit_host_warrior" base_set="as_human_warrior">
+        <action type="act_run_forward_unarmed" animation="run_forward_unarmed_spirit" />
+        <action type="act_run_forward_unarmed_left_stance" animation="run_forward_unarmed_spirit" />
+        <action type="act_run_forward_1h" animation="run_forward_unarmed_spirit" />
+        <action type="act_run_forward_1h_left_stance" animation="run_forward_unarmed_spirit" />
+        <action type="act_run_right_unarmed" animation="run_right_unarmed_spirit" />
+        <action type="act_run_right_unarmed_left_stance" animation="run_right_unarmed_spirit" />
+        <action type="act_run_right_1h" animation="run_right_unarmed_spirit" />
+        <action type="act_run_right_1h_left_stance" animation="run_right_unarmed_spirit" />
+        <action type="act_run_left_unarmed" animation="run_left_unarmed_spirit" />
+        <action type="act_run_left_unarmed_left_stance" animation="run_left_unarmed_spirit" />
+        <action type="act_run_left_1h" animation="run_left_unarmed_spirit" />
+        <action type="act_run_left_1h_left_stance" animation="run_left_unarmed_spirit" />
+        <action type="act_run_backward_unarmed" animation="run_backward_unarmed_spirit" />
+        <action type="act_run_backward_unarmed_left_stance" animation="run_backward_unarmed_spirit" />
+        <action type="act_run_backward_1h" animation="run_backward_unarmed_spirit" />
+        <action type="act_run_backward_1h_left_stance" animation="run_backward_unarmed_spirit" />
+        <action type="act_walk_forward_unarmed" animation="walk_forward_unarmed_spirit" />
+        <action type="act_walk_forward_unarmed_left_stance" animation="walk_forward_unarmed_spirit" />
+        <action type="act_walk_forward_1h" animation="walk_forward_unarmed_spirit" />
+        <action type="act_walk_forward_1h_left_stance" animation="walk_forward_unarmed_spirit" />
+        <action type="act_walk_right_unarmed" animation="walk_right_unarmed_spirit" />
+        <action type="act_walk_right_unarmed_left_stance" animation="walk_right_unarmed_spirit" />
+        <action type="act_walk_right_1h" animation="walk_right_unarmed_spirit" />
+        <action type="act_walk_right_1h_left_stance" animation="walk_right_unarmed_spirit" />
+        <action type="act_walk_left_unarmed" animation="walk_left_unarmed_spirit" />
+        <action type="act_walk_left_unarmed_left_stance" animation="walk_left_unarmed_spirit" />
+        <action type="act_walk_left_1h" animation="walk_left_unarmed_spirit" />
+        <action type="act_walk_left_1h_left_stance" animation="walk_left_unarmed_spirit" />
+        <action type="act_walk_backward_unarmed" animation="walk_backward_unarmed_spirit" />
+        <action type="act_walk_backward_unarmed_left_stance" animation="walk_backward_unarmed_spirit" />
+        <action type="act_walk_backward_1h" animation="walk_backward_unarmed_spirit" />
+        <action type="act_walk_backward_1h_left_stance" animation="walk_backward_unarmed_spirit" />
     </action_set>
 </action_sets>

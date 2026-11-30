@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+
+  <Item id="sotor_empire_head_helm_bright_wizard_001" name="{=sotor_item_sotor_empire_head_helm_bright_wizard_001}Pyromancer's Helm" mesh="bright_wizard_helmet" weight="1" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="1200">
+    <ItemComponent>
+      <Armor head_armor="30" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_bright_wizard_001" name="{=sotor_item_sotor_empire_body_robe_bright_wizard_001}Pyromancer's Robe" mesh="bright_wizard_body" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="5500">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" has_gender_variations="true" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_cape_bright_wizard_001" name="{=sotor_item_sotor_empire_shoulder_cape_bright_wizard_001}Pyromancer's Cape" mesh="bright_wizard_shoulders" weight="1.5" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="2800">
+    <ItemComponent>
+      <Armor body_armor="10" arm_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_bracers_bright_wizard_001" name="{=sotor_item_sotor_empire_arm_bracers_bright_wizard_001}Pyromancer's Bracers" mesh="bright_wizard_braces" weight="1.25" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="5600">
+    <ItemComponent>
+      <Armor arm_armor="18" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_bright_wizard_001" name="{=sotor_item_sotor_empire_leg_boots_bright_wizard_001}Pyromancer's Boots" mesh="bright_wizard_boots" weight="0.9" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5400">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_light_wizard_001" name="{=sotor_item_sotor_empire_head_hat_light_wizard_001}Hierophant's Hat" mesh="empire_light_wizard_helmet" weight="0.5" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="3500">
+    <ItemComponent>
+      <Armor head_armor="24" modifier_group="cloth" material_type="Cloth" hair_cover_type="type2" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_light_wizard_001" name="{=sotor_item_sotor_empire_body_robe_light_wizard_001}Hierophant's Robe" mesh="empire_light_wizard_body" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4900">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" has_gender_variations="true" covers_body="true" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_light_wizard_001" name="{=sotor_item_sotor_empire_shoulder_pauldron_light_wizard_001}Hierophant's Shoulders" mesh="empire_light_wizard_shoulders" weight="1.2" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="10000">
+    <ItemComponent>
+      <Armor body_armor="12" arm_armor="5" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_bracers_light_wizard_001" name="{=sotor_item_sotor_empire_arm_bracers_light_wizard_001}Hierophant's Bracers" mesh="empire_light_wizard_gauntlets" weight="1.25" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="5600">
+    <ItemComponent>
+      <Armor arm_armor="18" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_light_wizard_001" name="{=sotor_item_sotor_empire_leg_boots_light_wizard_001}Hierophant's Boots" mesh="empire_light_wizard_boots" weight="0.8" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5400">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_celestial_wizard_001" name="{=sotor_item_sotor_empire_head_hat_celestial_wizard_001}Astromancer's Hat" mesh="empire_celestial_wizard_001_head" weight="0.5" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="500">
+    <ItemComponent>
+      <Armor head_armor="24" modifier_group="cloth" material_type="Cloth" hair_cover_type="type2" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_celestial_wizard_001" name="{=sotor_item_sotor_empire_body_robe_celestial_wizard_001}Astromancer's Robe" mesh="empire_celestial_wizard_001_body" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="7200">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" has_gender_variations="true" covers_body="true" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_pauldron_celestial_wizard_001" name="{=sotor_item_sotor_empire_shoulder_pauldron_celestial_wizard_001}Astromancer's Shoulders" mesh="empire_celestial_wizard_001_shoulderpads" weight="1.5" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="2800">
+    <ItemComponent>
+      <Armor body_armor="12" arm_armor="5" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_bracers_celestial_wizard_001" name="{=sotor_item_sotor_empire_arm_bracers_celestial_wizard_001}Astromancer's Gloves" mesh="empire_celestial_wizard_001_gloves" weight="0.5" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="4200">
+    <ItemComponent>
+      <Armor arm_armor="14" modifier_group="cloth" material_type="Cloth" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_celestial_wizard_001" name="{=sotor_item_sotor_empire_leg_boots_celestial_wizard_001}Astromancer's Boots" mesh="empire_celestial_wizard_001_boots" weight="0.8" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5400">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_mask_gold_wizard_001" name="{=sotor_item_sotor_empire_head_mask_gold_wizard_001}Alchemist's Mask" mesh="gold_wizard_mask_001" weight="1" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="4000">
+    <ItemComponent>
+      <Armor head_armor="30" modifier_group="plate" material_type="Plate" hair_cover_type="all" beard_cover_type="all" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_gold_wizard_001" name="{=sotor_item_sotor_empire_body_robe_gold_wizard_001}Alchemist's Robe" mesh="gold_wizard_torso_001" weight="1.5" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="6000">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" covers_body="true" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_shoulder_cape_gold_wizard_001" name="{=sotor_item_sotor_empire_shoulder_cape_gold_wizard_001}Alchemist's Cape" mesh="gold_wizard_cape_001" weight="1.5" appearance="3" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="3000">
+    <ItemComponent>
+      <Armor body_armor="10" arm_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_arm_bracers_gold_wizard_001" name="{=sotor_item_sotor_empire_arm_bracers_gold_wizard_001}Alchemist's Gloves" mesh="gold_wizard_gloves_001" weight="1" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="4500">
+    <ItemComponent>
+      <Armor arm_armor="14" modifier_group="cloth" material_type="Cloth" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_leg_boots_gold_wizard_001" name="{=sotor_item_sotor_empire_leg_boots_gold_wizard_001}Alchemist's Boots" mesh="gold_wizard_boot_001" weight="0.8" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="5000">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_life_wizard_001" name="{=sotor_item_sotor_empire_head_hat_life_wizard_001}Druid's Crown" mesh="spellsinger_crown_001" weight="0.5" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="4000">
+    <ItemComponent>
+      <Armor head_armor="30" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_life_wizard_001" name="{=sotor_item_sotor_empire_body_robe_life_wizard_001}Druid's Robe" mesh="spellsinger_body_001" weight="1.1" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="6300">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_druid_cape" name="{=sotor_item_sotor_druid_cape}Druid's Cape" mesh="spellsinger_cape_001" weight="1" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="3000">
+    <ItemComponent>
+      <Armor head_armor="2" body_armor="10" arm_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_druid_bracers" name="{=sotor_item_sotor_druid_bracers}Druid's Bracers" mesh="spellsinger_bracers_001" weight="0.8" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="3000">
+    <ItemComponent>
+      <Armor arm_armor="18" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_druid_boots" name="{=sotor_item_sotor_druid_boots}Druid's Boots" mesh="dancer_boots_001" weight="0.8" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="4000">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_druid_garb_f" name="{=sotor_item_sotor_druid_garb_f}Druid's Garb" mesh="dancer_torso_001" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="6300">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+  <Item id="sotor_druid_armbands_f" name="{=sotor_item_sotor_druid_armbands_f}Druid's Armbands" mesh="dancer_bracers_001" weight="0.2" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="3000">
+    <ItemComponent>
+      <Armor arm_armor="14" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+
+  <Item id="sotor_empire_head_hat_beast_wizard_001" name="{=sotor_item_sotor_empire_head_hat_beast_wizard_001}Shaman's Bear Hat" mesh="battania_helmet_g" weight="0.5" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="500">
+    <ItemComponent>
+      <Armor head_armor="24" modifier_group="cloth" material_type="Cloth" hair_cover_type="type2" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_empire_body_robe_beast_wizard_001" name="{=sotor_item_sotor_empire_body_robe_beast_wizard_001}Shaman's Robe" mesh="bandit_1_c" weight="1" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="6000">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <Item id="sotor_we_head_crown_exiled_wizard_001" name="{=sotor_item_sotor_we_head_crown_exiled_wizard_001}Loremaster's Crown" mesh="exiled_wizard_crown_001" weight="0.2" appearance="3" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="4200">
+    <ItemComponent>
+      <Armor head_armor="30" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_we_body_armour_exiled_wizard_001" name="{=sotor_item_sotor_we_body_armour_exiled_wizard_001}Loremaster's Robe" mesh="exiled_wizard_body_001" weight="1.4" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="7000">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" covers_body="true" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_we_shoulder_cape_exiled_wizard_001" name="{=sotor_item_sotor_we_shoulder_cape_exiled_wizard_001}Loremaster's Hooded Cape" mesh="exiled_wizard_shoulderpads_001" weight="1" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="3000">
+    <ItemComponent>
+      <Armor head_armor="2" body_armor="10" arm_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_we_arm_rings_exiled_wizard_001" name="{=sotor_item_sotor_we_arm_rings_exiled_wizard_001}Loremaster's Rings" mesh="exiled_wizard_rings_001" weight="0.1" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="3000">
+    <ItemComponent>
+      <Armor arm_armor="18" modifier_group="plate" material_type="Plate" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_we_leg_boots_exiled_wizard_001" name="{=sotor_item_sotor_we_leg_boots_exiled_wizard_001}Loremaster's Boots" mesh="exiled_wizard_boots_001" weight="0.7" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="4000">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_we_spellsinger_armor_f" name="{=sotor_item_sotor_we_spellsinger_armor_f}Loremaster's Gown" mesh="we_spellsinger_armor_f" weight="1.1" appearance="4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="7000">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+  <Item id="sotor_we_spellsinger_neck_f" name="{=sotor_item_sotor_we_spellsinger_neck_f}Loremaster's Collar" mesh="we_spellsinger_neck_f" weight="1" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="3000">
+    <ItemComponent>
+      <Armor head_armor="2" body_armor="10" arm_armor="5" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+  <Item id="sotor_we_spellsinger_arms_f" name="{=sotor_item_sotor_we_spellsinger_arms_f}Loremaster's Bracers" mesh="we_spellsinger_arms_f" weight="0.8" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="3000">
+    <ItemComponent>
+      <Armor arm_armor="18" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+  <Item id="sotor_we_spellsinger_legs_f" name="{=sotor_item_sotor_we_spellsinger_legs_f}Loremaster's Legwear" mesh="we_spellsinger_legs_f" weight="0.5" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="4000">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="plate" material_type="Plate" />
+    </ItemComponent>
+    <Flags Civilian="true" NotUsableByMale="true" />
+  </Item>
+
+  <Item id="sotor_empire_staff_cw_001_combined" name="{=sotor_item_sotor_empire_staff_cw_001_combined}Master Astromancer's Staff" body_name="bo_empire_cw_staff_001" mesh="empire_cw_staff_001" using_tableau="false" weight="0.2" appearance="1.1" value="20000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_cw_002_combined" name="{=sotor_item_sotor_empire_staff_cw_002_combined}Astromancer's Staff" body_name="bo_empire_cw_staff_002" mesh="empire_cw_staff_002" using_tableau="false" weight="0.2" appearance="1.1" value="12000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_cw_003_combined" name="{=sotor_item_sotor_empire_staff_cw_003_combined}Novice Astromancer's Staff" body_name="bo_empire_cw_staff_003" mesh="empire_cw_staff_003" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_bw_001_combined" name="{=sotor_item_sotor_empire_staff_bw_001_combined}Pyromancer's Staff" body_name="bo_empire_bright_wizard_staff_001_combined" mesh="empire_bright_wizard_staff_001_combined" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_bw_002_combined" name="{=sotor_item_sotor_empire_staff_bw_002_combined}Ornate Pyromancer's Staff" body_name="bo_empire_bw_staff_002_combined" mesh="empire_bw_staff_002_combined" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_lw_001_combined" name="{=sotor_item_sotor_empire_staff_lw_001_combined}Hierophant's Staff" body_name="bo_empire_lw_staff_001" mesh="empire_lw_staff_001" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_lw_002_combined" name="{=sotor_item_sotor_empire_staff_lw_002_combined}Ornate Hierophant's Staff" body_name="bo_empire_lw_staff_002" mesh="empire_lw_staff_002" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_lw_003_combined" name="{=sotor_item_sotor_empire_staff_lw_003_combined}Simple Hierophant's Staff" body_name="bo_empire_cw_staff_003" mesh="empire_lw_staff_003" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_empire_staff_metal_001" name="{=sotor_item_sotor_empire_staff_metal_001}Novice Alchemist's Staff" body_name="bo_empire_staff_metal_001" mesh="empire_staff_metal_001" using_tableau="false" weight="1.5" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="metal_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+
+  <Item id="sotor_empire_staff_death_003" name="{=sotor_item_sotor_empire_staff_death_003}Amethyst Wizard's Staff" body_name="bo_empire_staff_death_003" mesh="sotor_staff_death_003" using_tableau="false" weight="1.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+  <Item id="sotor_prophetess_staff_combined" name="{=sotor_item_sotor_prophetess_staff_combined}Prophetess Staff" body_name="bo_prophetess_staff_001_combined" mesh="prophetess_staff_001_combined" using_tableau="false" weight="0.2" appearance="1.1" value="5000" Type="OneHandedWeapon" is_merchandise="false" culture="Culture.neutral_culture" item_holsters="sotor_staff_holster" holster_position_shift="0.0,0.0,0.0">
+    <ItemComponent>
+      <Weapon weapon_class="OneHandedAxe" weapon_balance="100" thrust_speed="78" speed_rating="97" missile_speed="0" weapon_length="70" swing_damage="24" swing_damage_type="Blunt" item_usage="banner" physics_material="wood_weapon" position="0.0,0.0,0.0">
+        <WeaponFlags MeleeWeapon="true" />
+      </Weapon>
+    </ItemComponent>
+    <Flags HeldInOffHand="true" ForceAttachOffHandPrimaryItemBone="true" HasToBeHeldUp="true" DropOnWeaponChange="false" CanBePickedUpFromCorpse="false" />
+  </Item>
+
+  <CraftedItem id="sotor_empire_weapon_staff_bw_001" name="{=sotor_item_sotor_empire_weapon_staff_bw_001}Pyromancer's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_bw_staff_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_bw_staff_001_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_staff_bw_002" name="{=sotor_item_sotor_empire_weapon_staff_bw_002}Ornate Pyromancer's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_bw_staff_002_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_bw_staff_002_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_staff_lw_001" name="{=sotor_item_sotor_empire_weapon_staff_lw_001}Hierophant's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_empire_light_wizard_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_light_wizard_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_staff_lw_002" name="{=sotor_item_sotor_empire_weapon_staff_lw_002}Ornate Hierophant's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_empire_light_wizard_002_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_light_wizard_002_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_staff_lw_003" name="{=sotor_item_sotor_empire_weapon_staff_lw_003}Simple Hierophant's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_empire_light_wizard_003_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_light_wizard_003_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_empire_weapon_staff_cl_001" name="{=sotor_item_sotor_empire_weapon_staff_cl_001}Astromancer's Battle Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_empire_celestial_wizard_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_empire_light_wizard_handle" Type="Handle" scale_factor="110" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_we_weapon_staff_exiled_wizard_001" name="{=sotor_item_sotor_we_weapon_staff_exiled_wizard_001}Loremaster's Dragon Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_exiled_wizard_dragon_staff_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_exiled_wizard_dragon_staff_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+
+  <Item id="sotor_skeletal_hands" name="{=sotor_item_sotor_skeletal_hands}Skeletal Hands" mesh="skeleton_hands" weight="0.1" appearance="1" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" value="1500">
+    <ItemComponent>
+      <Armor arm_armor="6" covers_hands="true" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+</Items>

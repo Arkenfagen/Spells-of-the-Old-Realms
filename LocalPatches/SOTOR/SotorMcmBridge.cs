@@ -47,16 +47,10 @@ namespace SOTOR
                     return;
                 }
 
-                var ui = SotorMcmPending.Instance;
-                if (ui != null)
-                {
-                    ui.SyncToStore();
-                }
-
                 string now = CampaignBehaviors.SotorRivalBehavior.RivalSettingsFingerprint();
                 string built = CampaignBehaviors.SotorRivalBehavior.LastBuiltFingerprint;
 
-                SotorLog.Info($"MCM: save committed (ui={ui != null}).\n  built: {built ?? "(none)"}\n  now:   {now}");
+                SotorLog.Info($"MCM: save committed.\n  built: {built ?? "(none)"}\n  now:   {now}");
 
                 if (built == null || string.Equals(built, now))
                 {

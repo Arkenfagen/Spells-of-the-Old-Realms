@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_cairn_wraith_head_001" name="{=sotor_item_sotor_cairn_wraith_head_001}Cairn Wraith Helmet" mesh="sotor_cairn_wraith_head_001" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="25" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_head_002" name="{=sotor_item_sotor_cairn_wraith_head_002}Cairn Wraith Helmet" mesh="sotor_cairn_wraith_head_002" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="28" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_head_003" name="{=sotor_item_sotor_cairn_wraith_head_003}Cairn Wraith Helmet" mesh="sotor_cairn_wraith_head_003" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="28" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_head_004" name="{=sotor_item_sotor_cairn_wraith_head_004}Cairn Wraith Hood" mesh="sotor_cairn_wraith_head_004" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="18" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_head_005" name="{=sotor_item_sotor_cairn_wraith_head_005}Cairn Wraith Helmet" mesh="sotor_cairn_wraith_head_005" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="26" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_head_006" name="{=sotor_item_sotor_cairn_wraith_head_006}Cairn Wraith Bandage" mesh="sotor_cairn_wraith_head_006" weight="0.6" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2400">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="15" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_hands" name="{=sotor_item_sotor_cairn_wraith_hands}Cairn Wraith Hands" mesh="vc_cairn_wraith_hands" weight="0.2" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="900">
+    <ItemComponent><Armor arm_armor="8" modifier_group="leather" material_type="Leather" covers_hands="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_body_001" name="{=sotor_item_sotor_cairn_wraith_body_001}Cairn Wraith Body" mesh="vc_cairn_wraith_body_001" weight="0.4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4800">
+    <ItemComponent><Armor body_armor="20" leg_armor="12" arm_armor="12" covers_body="true" modifier_group="leather" material_type="Leather" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_body_002" name="{=sotor_item_sotor_cairn_wraith_body_002}Cairn Wraith Body" mesh="vc_cairn_wraith_body_002" weight="0.4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4800">
+    <ItemComponent><Armor body_armor="20" leg_armor="12" arm_armor="12" covers_body="true" modifier_group="leather" material_type="Leather" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_body_003" name="{=sotor_item_sotor_cairn_wraith_body_003}Cairn Wraith Body" mesh="vc_cairn_wraith_body_003" weight="0.4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="4800">
+    <ItemComponent><Armor body_armor="20" leg_armor="12" arm_armor="12" covers_body="true" modifier_group="leather" material_type="Leather" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_rags_001" name="{=sotor_item_sotor_cairn_wraith_rags_001}Cairn Wraith Rags" mesh="vc_cairn_wraith_lowerbody_001" weight="0.9" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="1600">
+    <ItemComponent><Armor leg_armor="16" modifier_group="leather" material_type="Leather" covers_legs="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_rags_002" name="{=sotor_item_sotor_cairn_wraith_rags_002}Cairn Wraith Rags" mesh="vc_cairn_wraith_lowerbody_002" weight="0.9" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="1600">
+    <ItemComponent><Armor leg_armor="16" modifier_group="leather" material_type="Leather" covers_legs="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_rags_003" name="{=sotor_item_sotor_cairn_wraith_rags_003}Cairn Wraith Rags" mesh="vc_cairn_wraith_lowerbody_003" weight="0.9" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="1600">
+    <ItemComponent><Armor leg_armor="16" modifier_group="leather" material_type="Leather" covers_legs="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_mantle_001" name="{=sotor_item_sotor_cairn_wraith_mantle_001}Cairn Wraith Mantle" mesh="vc_cairn_wraith_shoulders_001" weight="2.1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="1600">
+    <ItemComponent><Armor body_armor="16" modifier_group="plate" material_type="Plate" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_mantle_002" name="{=sotor_item_sotor_cairn_wraith_mantle_002}Cairn Wraith Mantle" mesh="vc_cairn_wraith_shoulders_002" weight="2.1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="1600">
+    <ItemComponent><Armor body_armor="16" modifier_group="plate" material_type="Plate" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_mantle_003" name="{=sotor_item_sotor_cairn_wraith_mantle_003}Cairn Wraith Mantle" mesh="vc_cairn_wraith_shoulders_003" weight="2.1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="1600">
+    <ItemComponent><Armor body_armor="16" modifier_group="plate" material_type="Plate" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_cairn_wraith_mantle_004" name="{=sotor_item_sotor_cairn_wraith_mantle_004}Cairn Wraith Mantle" mesh="vc_cairn_wraith_shoulders_004" weight="2.1" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="1600">
+    <ItemComponent><Armor body_armor="16" modifier_group="plate" material_type="Plate" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_spectral_steed_001" name="{=sotor_item_sotor_spectral_steed_001}Spectral Steed" mesh="ghost_horse_001" subtype="horse" item_category="horse" weight="370" difficulty="60" appearance="0.7" Type="Horse" is_merchandise="false" value="30000" culture="Culture.neutral_culture">
+    <ItemComponent>
+      <Horse monster="Monster.horse" maneuver="60" speed="60" charge_damage="15" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+        <AdditionalMeshes>
+        </AdditionalMeshes>
+        <Materials>
+        </Materials>
+      </Horse>
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_spectral_steed_002" name="{=sotor_item_sotor_spectral_steed_002}Spectral Steed" mesh="ghost_horse_002" subtype="horse" item_category="horse" weight="370" difficulty="60" appearance="0.7" Type="Horse" is_merchandise="false" value="30000" culture="Culture.neutral_culture">
+    <ItemComponent>
+      <Horse monster="Monster.horse" maneuver="60" speed="60" charge_damage="15" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+        <AdditionalMeshes>
+        </AdditionalMeshes>
+        <Materials>
+        </Materials>
+      </Horse>
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_spectral_steed_003" name="{=sotor_item_sotor_spectral_steed_003}Spectral Steed" mesh="ghost_horse_003" subtype="horse" item_category="horse" weight="370" difficulty="60" appearance="0.7" Type="Horse" is_merchandise="false" value="30000" culture="Culture.neutral_culture">
+    <ItemComponent>
+      <Horse monster="Monster.horse" maneuver="60" speed="60" charge_damage="15" body_length="109" is_mountable="true" skeleton_scale="vlandia_horse">
+        <AdditionalMeshes>
+        </AdditionalMeshes>
+        <Materials>
+        </Materials>
+      </Horse>
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_spectral_steed_harness" name="{=sotor_item_sotor_spectral_steed_harness}Spectral Steed Harness" mesh="vc_ghost_horse_harness_001" weight="10" appearance="0.5" Type="HorseHarness" is_merchandise="false" value="20000" culture="Culture.neutral_culture">
+    <ItemComponent>
+      <Armor body_armor="60" mane_cover_type="all" maneuver_bonus="0" speed_bonus="0" reins_mesh="vc_ghost_horse_reins_001" charge_bonus="10" family_type="1" modifier_group="chain" material_type="Chainmail" />
+    </ItemComponent>
+    <Flags />
+  </Item>
+  <CraftedItem id="sotor_raven_scythe" name="{=sotor_item_sotor_raven_scythe}Raven Scythe" crafting_template="sotor_tor_scythe_template" is_merchandise="false" culture="Culture.neutral_culture" value="24000">
+    <Pieces>
+      <Piece id="sotor_raven_scythe_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_raven_scythe_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <CraftedItem id="sotor_vampiric_scythe" name="{=sotor_item_sotor_vampiric_scythe}Vampiric Scythe" crafting_template="sotor_tor_scythe_template" is_merchandise="false" culture="Culture.neutral_culture" value="30000">
+    <Pieces>
+      <Piece id="sotor_vampiric_scythe_blade" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_vampiric_scythe_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+  <Item id="sotor_wight_king_helm" name="{=sotor_item_sotor_wight_king_helm}Undead Marshal Helm" mesh="sotor_wight_king_head" weight="3.5" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="40000">
+    <ItemComponent><Armor modifier_group="plate" material_type="Plate" head_armor="48" hair_cover_type="all" beard_cover_type="all" covers_head="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_wight_king_armour" name="{=sotor_item_sotor_wight_king_armour}Undead Marshal Armor" mesh="sotor_wight_king_body" weight="12.5" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="90000">
+    <ItemComponent><Armor body_armor="56" leg_armor="10" arm_armor="16" modifier_group="plate" material_type="Plate" covers_body="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_wight_king_bracers" name="{=sotor_item_sotor_wight_king_bracers}Undead Marshal Bracers" mesh="sotor_wight_king_hands" weight="1.0" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="20000">
+    <ItemComponent><Armor arm_armor="22" modifier_group="plate" material_type="Plate" covers_hands="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_wight_king_boots" name="{=sotor_item_sotor_wight_king_boots}Undead Marshal Boots" mesh="sotor_wight_king_legs" weight="4.0" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="40000">
+    <ItemComponent><Armor leg_armor="40" modifier_group="plate" material_type="Plate" covers_legs="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_wight_king_pauldrons" name="{=sotor_item_sotor_wight_king_pauldrons}Undead Marshal Pauldrons" mesh="vc_wight_king_shoulder" weight="4" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="33000">
+    <ItemComponent><Armor body_armor="20" arm_armor="8" modifier_group="plate" material_type="Plate" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+
+  <Item id="sotor_spirit_host_head" name="{=sotor_item_sotor_spirit_host_head}Spirit Host Head" mesh="spirit_host_skull" weight="0.1" appearance="1" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="500">
+    <ItemComponent><Armor covers_head="true" modifier_group="leather" material_type="Leather" head_armor="18" hair_cover_type="all" beard_cover_type="all" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_spirit_host_body" name="{=sotor_item_sotor_spirit_host_body}Spirit Host Shroud" mesh="spirit_host_body_001" weight="0.4" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="500">
+    <ItemComponent><Armor body_armor="15" leg_armor="10" arm_armor="10" head_armor="10" covers_body="true" covers_hands="true" covers_legs="true" modifier_group="cloth" material_type="Cloth" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <Item id="sotor_spirit_host_hands" name="{=sotor_item_sotor_spirit_host_hands}Spirit Host Hands" mesh="spirit_host_hands" weight="0.2" appearance="3" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="500">
+    <ItemComponent><Armor arm_armor="12" modifier_group="leather" material_type="Leather" covers_hands="true" /></ItemComponent>
+    <Flags UseTeamColor="false" />
+  </Item>
+  <CraftedItem id="sotor_spirit_host_sickle" name="{=sotor_item_sotor_spirit_host_sickle}Spirit Host Sickle" crafting_template="sotor_tor_sword_template" is_merchandise="false" culture="Culture.neutral_culture" value="500">
+    <Pieces>
+      <Piece id="sotor_ghost_sickle_blade_1" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_ghost_sickle_handle_1" Type="Handle" scale_factor="100" />
+      <Piece id="sotor_default_weapon_guard" Type="Guard" />
+      <Piece id="sotor_default_weapon_pommel" Type="Pommel" />
+    </Pieces>
+  </CraftedItem>
+</Items>

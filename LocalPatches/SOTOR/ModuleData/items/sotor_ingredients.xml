@@ -7,7 +7,8 @@
   <Item id="sotor_tradegood_blessed_water" name="{=sotor_item_sotor_tradegood_blessed_water}Blessed Water" mesh="tor_potion_blessedwater" weight="0.5" item_category="jewelry" Type="Goods" is_merchandise="false" value="150">
     <Flags Civilian="false" />
   </Item>
-  <Item id="sotor_tradegood_dragonblood" name="{=sotor_item_sotor_tradegood_dragonblood}Dragon Blood" mesh="tor_potion_dragonblood" weight="0.5" item_category="jewelry" Type="Goods" is_merchandise="false" value="7500">
+
+  <Item id="sotor_tradegood_dragonblood" name="{=sotor_item_sotor_tradegood_dragonblood}Dragon Blood" mesh="tor_potion_dragonblood" weight="0.5" item_category="sotor_dragon_blood" Type="Goods" is_merchandise="false" value="7500">
     <Flags Civilian="false" />
   </Item>
   <Item id="sotor_tradegood_amber_crystal" name="{=sotor_item_sotor_tradegood_amber_crystal}Amber Crystal" mesh="tor_amber_crystal" weight="0.5" item_category="jewelry" Type="Goods" is_merchandise="false" value="2500">

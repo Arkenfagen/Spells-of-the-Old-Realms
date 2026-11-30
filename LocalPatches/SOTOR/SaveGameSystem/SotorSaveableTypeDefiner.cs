@@ -23,6 +23,7 @@ namespace SOTOR.SaveGameSystem
             AddClassDefinition(typeof(SotorEnchantedItemData), 5);
 
             AddClassDefinition(typeof(SOTOR.Quests.SotorCommissionQuest), 6);
+
         }
 
         protected override void DefineContainerDefinitions()

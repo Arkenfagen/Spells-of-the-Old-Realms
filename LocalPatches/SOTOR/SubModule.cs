@@ -66,16 +66,32 @@ namespace SOTOR
             {
                 SotorLog.Warn($"MCM bridge init skipped ({ex.GetType().Name}): {ex.Message}. Using SotorSettings defaults.");
             }
+
+            AbilitySystem.SotorRotRecruiterCompat.ApplyIfPresent();
+
+            try
+            {
+                foreach (var assembly in AbilitySystem.SotorPatchCategories.Assemblies)
+                    _harmony?.PatchCategory(assembly, AbilitySystem.SotorPatchCategories.LateCompat);
+                SotorLog.Info("Late compat patches applied (other mods' types resolved by name; absent mods skipped).");
+            }
+            catch (System.Exception ex)
+            {
+                SotorLog.Warn($"Late compat patches failed ({ex.GetType().Name}): {ex.Message}");
+            }
+
         }
 
         protected override void OnApplicationTick(float dt)
         {
             base.OnApplicationTick(dt);
             SotorSpellbookHotkey.Tick();
+            SotorNextFrame.Tick();
         }
 
         protected override void InitializeGameStarter(Game game, IGameStarter starterObject)
         {
+
             if (game.GameType is Campaign && starterObject is CampaignGameStarter campaignStarter)
             {
                 campaignStarter.AddBehavior(new ExtendedInfoManager());
@@ -86,15 +102,29 @@ namespace SOTOR
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorPrisonerTeachBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorRumourBehavior());
 
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorExecutionLook());
+
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorApprenticeDuelBehavior());
 
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorAiRaiseDeadBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorHiddenMasterHuntBehavior());
 
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorRestlessDeadBehavior());
+
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorRestlessCryptBehavior());
+
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorNoPrisonersBehavior());
+
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorWizardWardrobeBehavior());
+
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorEnchantingBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorBlueprintBookBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorEnchantShopBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorMagicLootBehavior());
+
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorBarrowHoardBehavior());
+
+                campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorBarrowRitesBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorRivalGearBehavior());
                 campaignStarter.AddBehavior(new SOTOR.CampaignBehaviors.SotorStorytellerBehavior());
                 SotorLog.Info("ExtendedInfoManager + SotorRaiseDeadBehavior + SotorGraveyardBehavior + SotorRivalBehavior + SotorTeachingBehavior + SotorPrisonerTeachBehavior + SotorRumourBehavior + SotorAiRaiseDeadBehavior + SotorHiddenMasterHuntBehavior registered.");
@@ -105,6 +135,8 @@ namespace SOTOR
         {
             SotorLog.Info(
                 $"Mission behaviors init. friendly={mission.IsFriendlyMission} combatType={(int)mission.CombatType} mode={(int)mission.Mode}");
+
+            AbilitySystem.StatusEffects.SotorDamageModelOverrideHook.EnsureForCurrentModel();
             mission.AddMissionBehavior(new AbilityManagerMissionLogic());
             mission.AddMissionBehavior(new AbilityHUDMissionView());
             mission.AddMissionBehavior(new StatusEffectMissionLogic());
@@ -112,14 +144,23 @@ namespace SOTOR
             mission.AddMissionBehavior(new Items.SotorWeaponHitMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorUndeadMoraleMissionLogic());
 
+            mission.AddMissionBehavior(new AbilitySystem.SotorSkeletonVoiceMissionLogic());
+
+            mission.AddMissionBehavior(new AbilitySystem.SotorSpiritHostGlideMissionLogic());
+
+            mission.AddMissionBehavior(new AbilitySystem.SotorRogueNecromancerMissionLogic());
+
             mission.AddMissionBehavior(new AbilitySystem.SotorSpellGoreMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorThrownJavelinMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorMindControlMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorArcaneConduitMissionLogic());
+            mission.AddMissionBehavior(new AbilitySystem.SotorChampionMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.AI.SotorCastingAIMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorBurningDeckMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorAbandonShipMissionLogic());
             mission.AddMissionBehavior(new AbilitySystem.SotorSummonNavalGuardMissionLogic());
+
+            CampaignBehaviors.SotorBarrowBossDialog.NameTheBoss(mission);
         }
     }
 }

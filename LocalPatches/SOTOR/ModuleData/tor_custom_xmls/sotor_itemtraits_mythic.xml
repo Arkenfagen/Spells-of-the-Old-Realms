@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ItemTraits>
+  <ItemTrait ItemTraitStringId="sotor_mythic_lich_robe" ItemTraitName="{=sotor_trait_sotor_mythic_lich_robe_name}Shroud of the Ancient" IsCraftable="false" IconName="darkenergy_icon_100">
+    <ValidItemType>Armor</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_lich_robe_desc}20% magic resistance, 15% bonus to magic damage, 10 extra Winds of Magic</ItemTraitDescription>
+    <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.20" />
+    <AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.15" />
+    <StatsTuple StatType="WindsOfMagicMax" Value="10" />
+  </ItemTrait>
+
+  <ItemTrait ItemTraitStringId="sotor_mythic_sycorax_robe" ItemTraitName="{=sotor_trait_sotor_mythic_sycorax_robe_name}Under a Full Moon" IsCraftable="false" IconName="darkenergy_icon_100">
+    <ValidItemType>Armor</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_sycorax_robe_desc}15% physical resistance, 12% bonus to magic damage, 12 extra Winds of Magic</ItemTraitDescription>
+    <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.15" />
+    <AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.12" />
+    <StatsTuple StatType="WindsOfMagicMax" Value="12" />
+  </ItemTrait>
+  <ItemTrait ItemTraitStringId="sotor_mythic_lich_mantle" ItemTraitName="{=sotor_trait_sotor_mythic_lich_mantle_name}Mantle of the Grave" IsCraftable="false" IconName="darkenergy_icon_100">
+    <ValidItemType>Armor</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_lich_mantle_desc}15% physical resistance, 10 extra Winds of Magic</ItemTraitDescription>
+    <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.15" />
+    <StatsTuple StatType="WindsOfMagicMax" Value="10" />
+  </ItemTrait>
+
+  <ItemTrait ItemTraitStringId="sotor_mythic_neb_crown" ItemTraitName="{=sotor_trait_sotor_mythic_neb_crown_name}Crown of the Endless Feast" IsCraftable="false" IconName="darkenergy_icon_100">
+    <ValidItemType>Armor</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_neb_crown_desc}15% magic resistance, 10% bonus to magic damage, 15 extra Winds of Magic</ItemTraitDescription>
+    <ResistanceTuple ResistedDamageType="Magical" ReductionPercent="0.15" />
+    <AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.10" />
+    <StatsTuple StatType="WindsOfMagicMax" Value="15" />
+  </ItemTrait>
+  <ItemTrait ItemTraitStringId="sotor_mythic_neb_robes" ItemTraitName="{=sotor_trait_sotor_mythic_neb_robes_name}Raiment of the Hanging Gardens" IsCraftable="false" IconName="darkenergy_icon_100">
+    <ValidItemType>Armor</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_neb_robes_desc}20% physical resistance, 10% bonus to magic damage, 10 extra Winds of Magic</ItemTraitDescription>
+    <ResistanceTuple ResistedDamageType="Physical" ReductionPercent="0.20" />
+    <AmplifierTuple AmplifiedDamageType="Magical" DamageAmplifier="0.10" />
+    <StatsTuple StatType="WindsOfMagicMax" Value="10" />
+  </ItemTrait>
+  <ItemTrait ItemTraitStringId="sotor_mythic_namtar" ItemTraitName="{=sotor_trait_sotor_mythic_namtar_name}Herald of the Underworld" IsCraftable="false" IconName="necrarch_icon">
+    <ValidItemType>Weapon</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_namtar_desc}30% extra magic damage, 25% extra spell damage, 25% extra spell radius</ItemTraitDescription>
+    <AdditionalDamageTuple DamageType="Magical" Percent="0.30" />
+    <StatsTuple StatType="SpellRadius" Value="25" />
+  </ItemTrait>
+
+  <ItemTrait ItemTraitStringId="sotor_mythic_ancient_staff" ItemTraitName="{=sotor_trait_sotor_mythic_ancient_staff_name}Eye of the Ancient" IsCraftable="false" IconName="necrarch_icon">
+    <ValidItemType>Weapon</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_ancient_staff_desc}30% extra magic damage, 25% extra spell damage, 20% extra spell radius</ItemTraitDescription>
+    <AdditionalDamageTuple DamageType="Magical" Percent="0.30" />
+    <StatsTuple StatType="SpellRadius" Value="20" />
+  </ItemTrait>
+
+  <ItemTrait ItemTraitStringId="sotor_mythic_nehushtan" ItemTraitName="{=sotor_trait_sotor_mythic_nehushtan_name}The Bronze Serpent" IsCraftable="false" IconName="necrarch_icon">
+    <ValidItemType>Weapon</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_nehushtan_desc}30% extra spell damage, 35% extra spell radius</ItemTraitDescription>
+    <StatsTuple StatType="SpellRadius" Value="35" />
+  </ItemTrait>
+  <ItemTrait ItemTraitStringId="sotor_mythic_nehushtan_live" ItemTraitName="{=sotor_trait_sotor_mythic_nehushtan_live_name}Look Upon It and Live" IsCraftable="false" IconName="favor_icon_100">
+    <ValidItemType>Weapon</ValidItemType>
+    <ItemTraitDescription>{=sotor_trait_sotor_mythic_nehushtan_live_desc}Every spell you cast heals you by its Winds cost</ItemTraitDescription>
+  </ItemTrait>
+
+  <ItemTrait ItemTraitStringId="holy_weapon_30" ItemTraitName="{=sotor_trait_holy_weapon_30_name}Holy Weapon Enchantment" IsCraftable="false" IconName="traits_holy_icon">
+    <ValidItemType>Weapon</ValidItemType>
+    <IngredientItem>AmberCrystal</IngredientItem>
+    <IngredientAmount>1</IngredientAmount>
+    <ItemTraitDescription>{=sotor_trait_holy_weapon_30_desc}Your weapon is blessed. It deals 30% extra holy damage.</ItemTraitDescription>
+    <AdditionalDamageTuple DamageType="Holy" Percent="0.30" />
+    <WeaponParticlePreset ParticlePrefab="psys_holy_weapon" IsUniqueSingleCopy="false" />
+  </ItemTrait>
+</ItemTraits>

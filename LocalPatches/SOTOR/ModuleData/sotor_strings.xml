@@ -36,6 +36,28 @@
   <string id="sotor_trad_desc_dark" text="{=sotor_trad_desc_dark}Doomweavers take the winds raw and unsorted, and pay for that power in a coin they do not name. No clan flies their colours. They are one or two hidden souls inside a great hall, and finding one is a labour of its own." />
   <string id="sotor_trad_desc_high" text="{=sotor_trad_desc_high}Loremasters hold all the winds at once in a discipline that most who attempt it do not survive. No clan flies their colours. They are one or two hidden souls inside a great hall, and finding one is a labour of its own." />
 
+  <string id="sotor_lore_title_minormagic" text="{=sotor_lore_title_minormagic}Minor Magic" />
+  <string id="sotor_lore_title_loreoffire" text="{=sotor_lore_title_loreoffire}Lore of Fire" />
+  <string id="sotor_lore_title_loreofheavens" text="{=sotor_lore_title_loreofheavens}Lore of Heavens" />
+  <string id="sotor_lore_title_loreoflight" text="{=sotor_lore_title_loreoflight}Lore of Light" />
+  <string id="sotor_lore_title_loreofdeath" text="{=sotor_lore_title_loreofdeath}Lore of Death" />
+  <string id="sotor_lore_title_loreofnecromancy" text="{=sotor_lore_title_loreofnecromancy}Lore of Necromancy" />
+  <string id="sotor_lore_title_loreofbeasts" text="{=sotor_lore_title_loreofbeasts}Lore of Beasts" />
+  <string id="sotor_lore_title_loreoflife" text="{=sotor_lore_title_loreoflife}Lore of Life" />
+  <string id="sotor_lore_title_loreofmetal" text="{=sotor_lore_title_loreofmetal}Lore of Metal" />
+  <string id="sotor_lore_title_highmagic" text="{=sotor_lore_title_highmagic}High Magic" />
+  <string id="sotor_lore_title_darkmagic" text="{=sotor_lore_title_darkmagic}Dark Magic" />
+
+  <string id="sotor_skill_spellcraft_name" text="{=sotor_skill_spellcraft_name}Spellcraft" />
+  <string id="sotor_skill_spellcraft_desc" text="{=sotor_skill_spellcraft_desc}Your mastery of the Winds of Magic. Higher Spellcraft increases spell damage and unlocks higher spell tiers." />
+
+  <string id="sotor_spell_CometOfSigmar" text="{=sotor_spell_CometOfSigmar}Comet of Sigmar" />
+  <string id="sotor_spell_HealingHand" text="{=sotor_spell_HealingHand}Healing Hand" />
+  <string id="sotor_spell_ArmourOfRighteousness" text="{=sotor_spell_ArmourOfRighteousness}Armor of Righteousness" />
+  <string id="sotor_spell_Vanquish" text="{=sotor_spell_Vanquish}Vanquish" />
+  <string id="sotor_trait_holy_weapon_30_name" text="{=sotor_trait_holy_weapon_30_name}Holy Weapon Enchantment" />
+  <string id="sotor_trait_holy_weapon_30_desc" text="{=sotor_trait_holy_weapon_30_desc}Your weapon is blessed. It deals 30% extra holy damage." />
+
   <string id="sotor_enc_traditions_title" text="{=sotor_enc_traditions_title}Arcane Traditions" />
   <string id="sotor_enc_traditions_desc" text="{=sotor_enc_traditions_desc}The arcane traditions of the world and those known to practice them." />
   <string id="sotor_enc_traditions_followers" text="{=sotor_enc_traditions_followers}Practitioners" />
@@ -47,6 +69,20 @@
 
   <string id="sotor_enc_traditions_none_known" text="{=sotor_enc_traditions_none_known}No practitioners of this tradition are known to you." />
   <string id="sotor_enc_traditions_none_known_hidden" text="{=sotor_enc_traditions_none_known_hidden}This art is wielded by no clans. Its few masters are hidden, and none are known to you yet." />
+
+  <string id="sotor_enc_standing" text="{=sotor_enc_standing}Standing: {VALUE} ({BAND})" />
+
+  <string id="sotor_enc_standing_band_respected" text="{=sotor_enc_standing_band_respected}respected" />
+  <string id="sotor_enc_standing_band_neutral" text="{=sotor_enc_standing_band_neutral}indifferent" />
+  <string id="sotor_enc_standing_band_despised" text="{=sotor_enc_standing_band_despised}despised" />
+  <string id="sotor_standing_tradition_rose" text="{=sotor_standing_tradition_rose}Your standing with the {TRADITION} rose by {AMOUNT}, and by {LORD_AMOUNT} with the {LORD_COUNT} lords who follow them." />
+  <string id="sotor_standing_tradition_fell" text="{=sotor_standing_tradition_fell}Your standing with the {TRADITION} fell by {AMOUNT}, and by {LORD_AMOUNT} with the {LORD_COUNT} lords who follow them." />
+  <string id="sotor_standing_tradition_rose_only" text="{=sotor_standing_tradition_rose_only}Your standing with the {TRADITION} rose by {AMOUNT}." />
+  <string id="sotor_standing_tradition_fell_only" text="{=sotor_standing_tradition_fell_only}Your standing with the {TRADITION} fell by {AMOUNT}." />
+
+  <string id="sotor_enc_hero_tradition_label" text="{=sotor_enc_hero_tradition_label}Tradition" />
+
+  <string id="sotor_practitioner_culture_unknown" text="{=sotor_practitioner_culture_unknown}mysterious" />
 
   <string id="sotor_teach_spell_list" text="{=sotor_teach_spell_list}Which of them, then? Name it." />
   <string id="sotor_teach_spell_option" text="{=sotor_teach_spell_option}{SPELL} ({LORE})" />
@@ -70,8 +106,7 @@
   <string id="sotor_duel_quest_giver_died" text="{=sotor_duel_quest_giver_died}{MASTER} is dead. Whatever they meant to teach you died with them." />
   <string id="sotor_duel_quest_expired" text="{=sotor_duel_quest_expired}You let the week {MASTER} gave you run out without facing their apprentice. They have made their judgement of you." />
   <string id="sotor_duel_chide" text="{=sotor_duel_chide}The challenge stands. You have {DAYS} day(s) to face {MASTER}'s apprentice." />
-
-  <string id="sotor_duel_menu_prepare" text="{=sotor_duel_menu_prepare}{MASTER} leads you out to an arena they prepared. Their apprentice, {APPRENTICE}, is already waiting and is armed, armoured, and entirely unbothered by the sight of you.{newline}{newline}You fight until one of you cannot stand. Nobody is here to die. Your magic is your own to use." />
+  <string id="sotor_duel_menu_prepare" text="{=sotor_duel_menu_prepare}{MASTER} leads you out to an arena they prepared. Their apprentice, {APPRENTICE}, is already waiting and is armed, armored, and entirely unbothered by the sight of you.{newline}{newline}You fight until one of you cannot stand. Nobody is here to die. Your magic is your own to use." />
   <string id="sotor_duel_menu_fight" text="{=sotor_duel_menu_fight}Face the apprentice." />
   <string id="sotor_duel_menu_withdraw" text="{=sotor_duel_menu_withdraw}Withdraw. You are not ready." />
   <string id="sotor_duel_menu_victory" text="{=sotor_duel_menu_victory}{APPRENTICE} goes down hard, beaten but breathing.{newline}{newline}Return to {MASTER} and inform them of your deed." />
@@ -92,7 +127,6 @@
   <string id="sotor_practice_counter_afflicted" text="{=sotor_practice_counter_afflicted}Enemies afflicted" />
   <string id="sotor_practice_task_casts" text="{=sotor_practice_task_casts}Cast {SPELL} {TARGET} times." />
   <string id="sotor_practice_counter_casts" text="{=sotor_practice_counter_casts}Casts" />
-
   <string id="sotor_practice_task_return" text="{=sotor_practice_task_return}Return to {MASTER} and show him what you have learned." />
   <string id="sotor_practice_quest_expired" text="{=sotor_practice_quest_expired}You never finished drilling {SPELL}, and {MASTER} has lost track of you." />
   <string id="sotor_practice_quest_giver_died" text="{=sotor_practice_quest_giver_died}{MASTER} is dead. There is no one left to judge your practice." />
@@ -100,7 +134,6 @@
   <string id="sotor_teach_practice_pending" text="{=sotor_teach_practice_pending}Not yet, {STUDENT}. I gave you {SPELL} and you have barely used it. Go and put it to work, then come back to me." />
   <string id="sotor_teach_practice_done" text="{=sotor_teach_practice_done}So. You have been busy with {SPELL}. Good, you have earned the right to ask me for more." />
   <string id="sotor_teach_forgot_you" text="{=sotor_teach_forgot_you}Hm? Who are you again? Ah. My apprentice. I had wondered where you had got to. What did you need?" />
-
   <string id="sotor_teach_ask" text="{=sotor_teach_ask}I wish to learn the arcane arts you command." />
   <string id="sotor_teach_refuse" text="{=sotor_teach_refuse}{SOTOR_TEACH_REFUSE}" />
   <string id="sotor_teach_offer" text="{=sotor_teach_offer}{SOTOR_TEACH_OFFER}" />
@@ -147,14 +180,15 @@
   <string id="sotor_teach_offer_spell" text="{=sotor_teach_offer_spell}So, you wish to further your knowledge of {LORE} and learn {SPELL}? Convince me." />
 
   <string id="sotor_teach_refuse_knows_all_loremaster" text="{=sotor_teach_refuse_knows_all_loremaster}I am flattered you even thought to ask, Loremaster. But you already hold everything I could offer, and a great deal more. Should I ever stumble onto something new, you will be the first to hear of it." />
-
   <string id="sotor_teach_offer_lore_loremaster" text="{=sotor_teach_offer_lore_loremaster}You? Asking me? You hold all eight winds at once, and you want {LORE} from my hands. ...Are you testing me? Convince me you're serious." />
   <string id="sotor_teach_offer_spell_loremaster" text="{=sotor_teach_offer_spell_loremaster}A Loremaster at my door asking after {SPELL}. You could likely reason it out yourself without much effort. So why come to me?" />
-
   <string id="sotor_teach_reaction_text_loremaster" text="{=sotor_teach_reaction_text_loremaster}...Hm. Fascinating. Go on." />
 
   <string id="sotor_teach_learned_lore" text="{=sotor_teach_learned_lore}{MASTER} has opened {LORE} to you. Return to learn its spells." />
   <string id="sotor_teach_learned_spell" text="{=sotor_teach_learned_spell}{MASTER} has taught you {SPELL}." />
+
+  <string id="sotor_learned_spell" text="{=sotor_learned_spell}You learned {SPELL}." />
+  <string id="sotor_learned_lore" text="{=sotor_learned_lore}You learned {LORE}." />
 
   <string id="sotor_prisoner_teach_ask" text="{=sotor_prisoner_teach_ask}Teach me your magics, and I may yet let you walk free." />
   <string id="sotor_prisoner_teach_reply" text="{=sotor_prisoner_teach_reply}You would wring the secrets of {LORE_NAME} from me for my freedom? Say what it is you want, and be plain about it." />
@@ -184,17 +218,6 @@
   <string id="sotor_standing_learn_gained" text="{=sotor_standing_learn_gained}You gained standing with {TRADITIONS}, and the {LORD_COUNT} lords who follow those traditions." />
   <string id="sotor_standing_learn_lost" text="{=sotor_standing_learn_lost}You lost standing with {TRADITIONS}, and the {LORD_COUNT} lords who follow those traditions." />
 
-  <string id="sotor_enc_standing" text="{=sotor_enc_standing}Standing: {VALUE} ({BAND})" />
-
-  <string id="sotor_enc_standing_band_respected" text="{=sotor_enc_standing_band_respected}respected" />
-  <string id="sotor_enc_standing_band_neutral" text="{=sotor_enc_standing_band_neutral}indifferent" />
-  <string id="sotor_enc_standing_band_despised" text="{=sotor_enc_standing_band_despised}despised" />
-
-  <string id="sotor_standing_tradition_rose" text="{=sotor_standing_tradition_rose}Your standing with the {TRADITION} rose by {AMOUNT}, and by {LORD_AMOUNT} with the {LORD_COUNT} lords who follow them." />
-  <string id="sotor_standing_tradition_fell" text="{=sotor_standing_tradition_fell}Your standing with the {TRADITION} fell by {AMOUNT}, and by {LORD_AMOUNT} with the {LORD_COUNT} lords who follow them." />
-  <string id="sotor_standing_tradition_rose_only" text="{=sotor_standing_tradition_rose_only}Your standing with the {TRADITION} rose by {AMOUNT}." />
-  <string id="sotor_standing_tradition_fell_only" text="{=sotor_standing_tradition_fell_only}Your standing with the {TRADITION} fell by {AMOUNT}." />
-
   <string id="sotor_reveal_battle" text="{=sotor_reveal_battle}You saw forbidden winds in that battle. {NAME} is one of the {TRADITION}." />
 
   <string id="sotor_rumour_ask" text="{=sotor_rumour_ask}I am looking for someone who commands the arcane arts." />
@@ -220,7 +243,54 @@
   <string id="sotor_rumour_direction_here" text="{=sotor_rumour_direction_here}here, in this very town" />
   <string id="sotor_rumour_direction_unknown" text="{=sotor_rumour_direction_unknown}somewhere out there" />
 
-  <string id="sotor_enc_hero_tradition_label" text="{=sotor_enc_hero_tradition_label}Tradition" />
+  <string id="sotor_mc_lost_men" text="{=sotor_mc_lost_men}{COUNT} of your men march with {PARTY} now, their minds no longer their own." />
+
+  <string id="sotor_hm_interrogate" text="{=sotor_hm_interrogate}They say someone in these lands practices forbidden magic. What do you know of it?" />
+  <string id="sotor_hm_captive_bargain" text="{=sotor_hm_captive_bargain}I know something, but I will not hand it to you through these bars for the pleasure of your company. Open the door, give me a horse, and my knowledge is yours." />
+  <string id="sotor_hm_bargain_accept" text="{=sotor_hm_bargain_accept}Speak. You will have your freedom." />
+  <string id="sotor_hm_bargain_refuse" text="{=sotor_hm_bargain_refuse}Your freedom is worth more to me than your gossip. Get comfortable." />
+  <string id="sotor_hm_captive_confirms" text="{=sotor_hm_captive_confirms}Yes, {MASTER} is said to walk a forbidden path that most tremble at. What you do with this information is of your own accord." />
+  <string id="sotor_hm_captive_whisper" text="{=sotor_hm_captive_whisper}Whispers only. They say {CLAN} keeps a secret they would kill to protect. Ask among that clan, if you have the stomach for it." />
+  <string id="sotor_hm_captive_nothing" text="{=sotor_hm_captive_nothing}Forbidden magic? Bah, I know nothing of such superstitions, and neither does anyone worth listening to." />
+
+  <string id="sotor_hm_confront_ask" text="{=sotor_hm_confront_ask}I have spoken with those who keep your clan's secrets. I know what you are. Shall we speak plainly, or shall I say it louder?" />
+  <string id="sotor_hm_confront_admit" text="{=sotor_hm_confront_admit}You think me afraid? I hide nothing, I simply don't advertise. What you say is true, now what is it you want of me?" />
+
+  <string id="sotor_teach_gate_fallback" text="{=sotor_teach_gate_fallback}You messed with the weave and broke something, Wizlet. Speak to me again and we will begin afresh." />
+
+  <string id="sotor_standing_fought_alongside" text="{=sotor_standing_fought_alongside}+{AMOUNT} standing with the {TRADITION} for fighting alongside {NAME}." />
+
+  <string id="sotor_no_summons_in_arena" text="{=sotor_no_summons_in_arena}The arena masters permit no conjured servants." />
+
+  <string id="sotor_hm_suspect_ribbon" text="{=sotor_hm_suspect_ribbon}A name at last: {NAME} is said to be the one practicing forbidden magic. Time to confront them." />
+  <string id="sotor_hm_reveal_ribbon" text="{=sotor_hm_reveal_ribbon}The truth is out: {NAME} is a hidden master of the {TRADITION}." />
+  <string id="sotor_hm_lead_ribbon" text="{=sotor_hm_lead_ribbon}A lead: {CLAN} hides a practitioner of forbidden magic. Capture one of its own to learn who." />
+
+  <string id="sotor_spellbook_needs_master" text="{=sotor_spellbook_needs_master}Seek out a master or companion to teach you" />
+
+  <string id="sotor_spellbook_needs_you_first" text="{=sotor_spellbook_needs_you_first}No one in your clan knows this lore" />
+
+  <string id="sotor_spellbook_spell_find_master" text="{=sotor_spellbook_spell_find_master}Find a master" />
+
+  <string id="sotor_spellbook_spell_master_note_you" text="{=sotor_spellbook_spell_master_note_you}No one in your clan knows this spell. Find a master to teach you, or turn off the learning restriction." />
+  <string id="sotor_spellbook_spell_master_note_companion" text="{=sotor_spellbook_spell_master_note_companion}No one else in your clan knows this spell yet. Learn it yourself first, or turn off the learning restriction." />
+  <string id="sotor_master_shop_title" text="{=sotor_master_shop_title}{MASTER}'s Formulae" />
+  <string id="sotor_master_shop_text" text="{=sotor_master_shop_text}The master will teach you for a price." />
+
+  <string id="sotor_commission_due" text="{=sotor_commission_due}You carry the finished piece on you? Let me see it then." />
+  <string id="sotor_commission_empty_handed" text="{=sotor_commission_empty_handed}Empty handed? I gave you {TRAIT} freely and asked one simple thing in return. Come back when you have completed the work." />
+  <string id="sotor_commission_hand_over" text="{=sotor_commission_hand_over}Here it is." />
+  <string id="sotor_commission_not_yet" text="{=sotor_commission_not_yet}Not yet." />
+  <string id="sotor_commission_settled" text="{=sotor_commission_settled}This is fine craftsmanship. You have done well and you are ready to learn more enchantments." />
+  <string id="sotor_commission_kept" text="{=sotor_commission_kept}Changed your mind?" />
+  <string id="sotor_commission_deliver_title" text="{=sotor_commission_deliver_title}Present Your Work" />
+  <string id="sotor_commission_deliver_text" text="{=sotor_commission_deliver_text}Choose the item to hand over. It will be kept as compensation for your lessons." />
+  <string id="sotor_commission_delivered_msg" text="{=sotor_commission_delivered_msg}You gave {ITEM} to {MASTER}." />
+
+  <string id="sotor_commission_quest_title" text="{=sotor_commission_quest_title}{MASTER}'s Commission" />
+  <string id="sotor_commission_quest_log" text="{=sotor_commission_quest_log}{MASTER} taught you {TRAIT} and expects an item bearing it in return. Make one and bring it to them." />
+  <string id="sotor_commission_quest_expired" text="{=sotor_commission_quest_expired}You never brought {MASTER} the {TRAIT} piece you owed. They have forgotten about you." />
+  <string id="sotor_commission_quest_giver_died" text="{=sotor_commission_quest_giver_died}{MASTER} is dead. Whatever you owed them died with them." />
 
   <string id="sotor_unlock_lore_MinorMagic"         text="{=sotor_unlock_lore_MinorMagic}I don't know how you convinced me to teach you Minor Magic but this 'lore' is so simple we usually teach it to children. Surely you cannot screw this up?" />
   <string id="sotor_unlock_lore_LoreOfFire"         text="{=sotor_unlock_lore_LoreOfFire}Pyromancy is the art of invoking and manipulating fire. Aqshy, rather. And the far harder art of keeping it under control. Any fool with some flint can start a fire. I am teaching you to do it without immolating yourself as well. You will learn, for instance, that plate armor is merely a cooking vessel, and that the men wearing it have never once worked this out. Enjoy their screams, but never grow careless around it. I have seen many a Wizlet turn themselves to ash. Amusing, certainly. But don't you dare lose control, as your failures would stain my reputation." />
@@ -370,88 +440,6 @@
   <string id="sotor_refuse_lore_DarkMagic" text="{=sotor_refuse_lore_DarkMagic}Oh, you. You have quite some nerve, don't you? Or are you just thick? Fine, I'll teach you, but only if you give me another battle like the last one. Show me it wasn't luck!" />
   <string id="sotor_refuse_lore_HighMagic" text="{=sotor_refuse_lore_HighMagic}You may have the raw talent but wisdom takes time. Come back to me when you have outgrown your need for misadventure, and we shall explore the secrets of magic together." />
 
-  <string id="sotor_mcm_dialog_title" text="{=sotor_mcm_dialog_title}Rival Wizards" />
-  <string id="sotor_mcm_preview_title" text="{=sotor_mcm_preview_title}World Preview" />
-  <string id="sotor_mcm_dialog_ok" text="{=sotor_mcm_dialog_ok}OK" />
-  <string id="sotor_mcm_no_campaign" text="{=sotor_mcm_no_campaign}No campaign is loaded. Start or load a game first." />
-  <string id="sotor_mcm_report_failed" text="{=sotor_mcm_report_failed}Could not read the campaign. See the SOTOR log for details." />
-
-  <string id="sotor_mcm_report_seed_default" text="{=sotor_mcm_report_seed_default}World seed: {SEED} (default)" />
-  <string id="sotor_mcm_report_seed_custom" text="{=sotor_mcm_report_seed_custom}World seed: {SEED} (custom)" />
-  <string id="sotor_mcm_report_knobs" text="{=sotor_mcm_report_knobs}Lords {LORDSHARE}%  Wanderers {WANDERERSHARE}%  Dark/High {FORBIDDEN}%  Tier {MINTIER}+" />
-
-  <string id="sotor_mcm_preview_counts" text="{=sotor_mcm_preview_counts}Wizard lords: {LORDS}   Hidden masters: {HIDDEN}   Tavern casters: {TAVERN}" />
-  <string id="sotor_mcm_preview_bloodline" text="{=sotor_mcm_preview_bloodline}{EXTRA} of them inherited the gift from their parents." />
-  <string id="sotor_mcm_preview_disabled" text="{=sotor_mcm_preview_disabled}Rival Wizards is switched OFF, so this world would have no wizards at all." />
-  <string id="sotor_mcm_preview_footer" text="{=sotor_mcm_preview_footer}This is an estimate. Changes will not be applied until you press Done and restart." />
-
-  <string id="sotor_mcm_apply_done" text="{=sotor_mcm_apply_done}Rebuilt the world: removed magic from {REMOVED} hero(es) and generated a new set of wizards." />
-
-  <string id="sotor_mcm_defaults_done" text="{=sotor_mcm_defaults_done}Rival Wizards settings restored to their defaults. The boxes on screen may still show the old numbers, but the defaults are what will be saved. Press Done to apply them and rebuild your world. Pressing Cancel discards this." />
-  <string id="sotor_mcm_defaults_failed" text="{=sotor_mcm_defaults_failed}Could not restore the defaults. See the SOTOR log for details." />
-
-  <string id="sotor_mcm_clean_title" text="{=sotor_mcm_clean_title}Magic Items" />
-  <string id="sotor_mcm_clean_failed" text="{=sotor_mcm_clean_failed}Could not clean up the magic items. See the SOTOR log for details." />
-  <string id="sotor_mcm_clean_none" text="{=sotor_mcm_clean_none}Nothing to clean up. All {LIVE} magic items are accounted for." />
-  <string id="sotor_mcm_clean_confirm" text="{=sotor_mcm_clean_confirm}{COUNT} magic items are not held by anyone and can be removed. Anything you enchanted yourself is always kept. Gear carried by someone away on an errand counts as held, so it is safe. Remove them?" />
-  <string id="sotor_mcm_clean_yes" text="{=sotor_mcm_clean_yes}Remove" />
-  <string id="sotor_mcm_clean_no" text="{=sotor_mcm_clean_no}Cancel" />
-  <string id="sotor_mcm_clean_done" text="{=sotor_mcm_clean_done}Removed {COUNT} unused magic items. {LIVE} are still tracked." />
-
-  <string id="sotor_mc_lost_men" text="{=sotor_mc_lost_men}{COUNT} of your men march with {PARTY} now, their minds no longer their own." />
-
-  <string id="sotor_hm_interrogate" text="{=sotor_hm_interrogate}They say someone in these lands practices forbidden magic. What do you know of it?" />
-  <string id="sotor_hm_captive_bargain" text="{=sotor_hm_captive_bargain}I know something, but I will not hand it to you through these bars for the pleasure of your company. Open the door, give me a horse, and my knowledge is yours." />
-  <string id="sotor_hm_bargain_accept" text="{=sotor_hm_bargain_accept}Speak. You will have your freedom." />
-  <string id="sotor_hm_bargain_refuse" text="{=sotor_hm_bargain_refuse}Your freedom is worth more to me than your gossip. Get comfortable." />
-  <string id="sotor_hm_captive_confirms" text="{=sotor_hm_captive_confirms}Yes, {MASTER} is said to walk a forbidden path that most tremble at. What you do with this information is of your own accord." />
-  <string id="sotor_hm_captive_whisper" text="{=sotor_hm_captive_whisper}Whispers only. They say {CLAN} keeps a secret they would kill to protect. Ask among that clan, if you have the stomach for it." />
-  <string id="sotor_hm_captive_nothing" text="{=sotor_hm_captive_nothing}Forbidden magic? Bah, I know nothing of such superstitions, and neither does anyone worth listening to." />
-
-  <string id="sotor_hm_confront_ask" text="{=sotor_hm_confront_ask}I have spoken with those who keep your clan's secrets. I know what you are. Shall we speak plainly, or shall I say it louder?" />
-  <string id="sotor_hm_confront_admit" text="{=sotor_hm_confront_admit}You think me afraid? I hide nothing, I simply don't advertise. What you say is true, now what is it you want of me?" />
-
-  <string id="sotor_teach_gate_fallback" text="{=sotor_teach_gate_fallback}You messed with the weave and broke something, Wizlet. Speak to me again and we will begin afresh." />
-
-  <string id="sotor_standing_fought_alongside" text="{=sotor_standing_fought_alongside}+{AMOUNT} standing with the {TRADITION} for fighting alongside {NAME}." />
-
-  <string id="sotor_no_summons_in_arena" text="{=sotor_no_summons_in_arena}The arena masters permit no conjured servants." />
-
-  <string id="sotor_hm_suspect_ribbon" text="{=sotor_hm_suspect_ribbon}A name at last: {NAME} is said to be the one practicing forbidden magic. Time to confront them." />
-  <string id="sotor_hm_reveal_ribbon" text="{=sotor_hm_reveal_ribbon}The truth is out: {NAME} is a hidden master of the {TRADITION}." />
-  <string id="sotor_hm_lead_ribbon" text="{=sotor_hm_lead_ribbon}A lead: {CLAN} hides a practitioner of forbidden magic. Capture one of its own to learn who." />
-
-  <string id="sotor_lore_title_minormagic" text="{=sotor_lore_title_minormagic}Minor Magic" />
-  <string id="sotor_lore_title_loreoffire" text="{=sotor_lore_title_loreoffire}Lore of Fire" />
-  <string id="sotor_lore_title_loreofheavens" text="{=sotor_lore_title_loreofheavens}Lore of Heavens" />
-  <string id="sotor_lore_title_loreoflight" text="{=sotor_lore_title_loreoflight}Lore of Light" />
-  <string id="sotor_lore_title_loreofdeath" text="{=sotor_lore_title_loreofdeath}Lore of Death" />
-  <string id="sotor_lore_title_loreofnecromancy" text="{=sotor_lore_title_loreofnecromancy}Lore of Necromancy" />
-  <string id="sotor_lore_title_loreofbeasts" text="{=sotor_lore_title_loreofbeasts}Lore of Beasts" />
-  <string id="sotor_lore_title_loreoflife" text="{=sotor_lore_title_loreoflife}Lore of Life" />
-  <string id="sotor_lore_title_loreofmetal" text="{=sotor_lore_title_loreofmetal}Lore of Metal" />
-  <string id="sotor_lore_title_highmagic" text="{=sotor_lore_title_highmagic}High Magic" />
-  <string id="sotor_lore_title_darkmagic" text="{=sotor_lore_title_darkmagic}Dark Magic" />
-
-  <string id="sotor_skill_spellcraft_name" text="{=sotor_skill_spellcraft_name}Spellcraft" />
-  <string id="sotor_skill_spellcraft_desc" text="{=sotor_skill_spellcraft_desc}Your mastery of the Winds of Magic. Higher Spellcraft increases spell damage and unlocks higher spell tiers." />
-
-  <string id="sotor_graveyard_menu_goto" text="{=sotor_graveyard_menu_goto}Go to the graveyard" />
-  <string id="sotor_graveyard_title" text="{=sotor_graveyard_title}Graveyard" />
-  <string id="sotor_graveyard_intro" text="{=sotor_graveyard_intro}You have arrived at {SETTLEMENT_NAME}'s graveyard. Graves, tombstones and family crypts litter the peaceful hillside." />
-  <string id="sotor_graveyard_settlement_fallback" text="{=sotor_graveyard_settlement_fallback}the town" />
-  <string id="sotor_graveyard_opt_raise" text="{=sotor_graveyard_opt_raise}Raise dead from the corpses in the ground (wait 8 hours)." />
-  <string id="sotor_graveyard_opt_leave" text="{=sotor_graveyard_opt_leave}Leave" />
-  <string id="sotor_graveyard_raise_result" text="{=sotor_graveyard_raise_result}The common folk's graves are ripe for the taking. You spend the night hours dragging corpses from the ground and binding them to your will." />
-  <string id="sotor_graveyard_caught_title" text="{=sotor_graveyard_caught_title}Caught in the act" />
-  <string id="sotor_graveyard_caught_body" text="{=sotor_graveyard_caught_body}The local nightwatch is onto you. Face the consequences of your vile actions." />
-  <string id="sotor_graveyard_opt_defend" text="{=sotor_graveyard_opt_defend}Defend yourself" />
-  <string id="sotor_graveyard_opt_surrender" text="{=sotor_graveyard_opt_surrender}Surrender" />
-  <string id="sotor_graveyard_gates_closed" text="{=sotor_graveyard_gates_closed}The graveyard's massive iron gates are closed shut." />
-  <string id="sotor_graveyard_raised_more" text="{=sotor_graveyard_raised_more}You drag {COUNT} more from the earth to serve you." />
-
-  <string id="sotor_practitioner_culture_unknown" text="{=sotor_practitioner_culture_unknown}mysterious" />
-
   <string id="sotor_sb_lbl_spell_name" text="{=sotor_sb_lbl_spell_name}Spell Name:" />
   <string id="sotor_sb_lbl_winds_cost" text="{=sotor_sb_lbl_winds_cost}Winds of Magic cost:" />
   <string id="sotor_sb_lbl_spell_tier" text="{=sotor_sb_lbl_spell_tier}Spell Tier:" />
@@ -461,6 +449,7 @@
   <string id="sotor_sb_lbl_winds_current" text="{=sotor_sb_lbl_winds_current}Current Winds of Magic:" />
   <string id="sotor_sb_lbl_winds_max" text="{=sotor_sb_lbl_winds_max}Maximum Winds of Magic:" />
   <string id="sotor_sb_lbl_winds_recharge" text="{=sotor_sb_lbl_winds_recharge}Winds of Magic Recharge:" />
+  <string id="sotor_sb_val_no_armor_penalty" text="{=sotor_sb_val_no_armor_penalty}no armor penalty" />
   <string id="sotor_sb_lbl_effectiveness" text="{=sotor_sb_lbl_effectiveness}Spell Effectiveness:" />
   <string id="sotor_sb_lbl_duration" text="{=sotor_sb_lbl_duration}Spell Duration:" />
   <string id="sotor_sb_lbl_known_lores" text="{=sotor_sb_lbl_known_lores}Known Magic Lores:" />
@@ -474,6 +463,10 @@
 
   <string id="sotor_sb_lbl_conduit_one" text="{=sotor_sb_lbl_conduit_one}Arcane Conduit ({COUNT} charge):" />
   <string id="sotor_sb_lbl_conduit_many" text="{=sotor_sb_lbl_conduit_many}Arcane Conduit ({COUNT} charges):" />
+  <string id="sotor_sb_lbl_champion" text="{=sotor_sb_lbl_champion}{TROOP}:" />
+  <string id="sotor_sb_val_champion_winds" text="{=sotor_sb_val_champion_winds}{PCT}% Winds per kill" />
+  <string id="sotor_sb_val_champion_drain" text="{=sotor_sb_val_champion_drain}Crumbles {HP} HP/s" />
+  <string id="sotor_sb_val_champion_cd" text="{=sotor_sb_val_champion_cd}Cooldown {SEC}s" />
 
   <string id="sotor_mapbar_winds_title" text="{=sotor_mapbar_winds_title}Winds of Magic" />
   <string id="sotor_mapbar_winds_max" text="{=sotor_mapbar_winds_max}Maximum:" />
@@ -483,7 +476,131 @@
   <string id="sotor_sb_focus_points" text="{=sotor_sb_focus_points}Focus Points" />
   <string id="sotor_sb_learning_rate" text="{=sotor_sb_learning_rate}Learning Rate: x {RATE}" />
 
-  <string id="sotor_overrides_broken" text="{=sotor_overrides_broken}SOTOR: sotor_overrides.xml could not be read, so ALL of your overrides were ignored. Usually a missing '/&gt;' or quote. ({ERROR})" />
+  <string id="sotor_perk_novice_spellcaster_name" text="{=sotor_perk_novice_spellcaster_name}Novice Spellcaster" />
+  <string id="sotor_perk_novice_spellcaster_desc" text="{=sotor_perk_novice_spellcaster_desc}Gain access to entry level spells." />
+  <string id="sotor_perk_adept_spellcaster_name" text="{=sotor_perk_adept_spellcaster_name}Adept Spellcaster" />
+  <string id="sotor_perk_adept_spellcaster_desc" text="{=sotor_perk_adept_spellcaster_desc}Gain access to adept level spells. Unlocks the ability to learn the Lore of Necromancy." />
+  <string id="sotor_perk_master_spellcaster_name" text="{=sotor_perk_master_spellcaster_name}Master Spellcaster" />
+  <string id="sotor_perk_master_spellcaster_desc" text="{=sotor_perk_master_spellcaster_desc}Gain access to master level spells." />
+  <string id="sotor_perk_selfish_name" text="{=sotor_perk_selfish_name}Selfish" />
+  <string id="sotor_perk_selfish_desc" text="{=sotor_perk_selfish_desc}Your damaging spells do {REDUCTION}% reduced damage to yourself." />
+  <string id="sotor_perk_selfish_desc2" text="{=sotor_perk_selfish_desc2}Your self targeted buff spells have {DURATION}% more duration." />
+  <string id="sotor_perk_well_controlled_name" text="{=sotor_perk_well_controlled_name}Well Controlled" />
+  <string id="sotor_perk_well_controlled_desc" text="{=sotor_perk_well_controlled_desc}Your damaging spells do {REDUCTION}% less damage to troops in your party." />
+  <string id="sotor_perk_well_controlled_desc2" text="{=sotor_perk_well_controlled_desc2}Gain {ADVANTAGE}% advantage in simulation battles." />
+  <string id="sotor_perk_librarian_name" text="{=sotor_perk_librarian_name}Librarian" />
+  <string id="sotor_perk_librarian_desc" text="{=sotor_perk_librarian_desc}You gain {XP}% more Spellcraft experience from casting spells." />
+  <string id="sotor_perk_librarian_desc2" text="{=sotor_perk_librarian_desc2}Learning new spells and lores costs {DISCOUNT}% less gold." />
+  <string id="sotor_perk_storyteller_name" text="{=sotor_perk_storyteller_name}Storyteller" />
+  <string id="sotor_perk_storyteller_desc" text="{=sotor_perk_storyteller_desc}Every companion in your party gains {XP} experience in a random skill per day." />
+  <string id="sotor_perk_storyteller_desc2" text="{=sotor_perk_storyteller_desc2}Your party gains a permanent +{MORALE} increase to party morale." />
+  <string id="sotor_perk_overcaster_name" text="{=sotor_perk_overcaster_name}Overcaster" />
+  <string id="sotor_perk_overcaster_desc" text="{=sotor_perk_overcaster_desc}Your instant damaging and healing spells are {EFFECT}% more effective but cost {WINDS}% more winds of magic." />
+  <string id="sotor_perk_efficient_spellcaster_name" text="{=sotor_perk_efficient_spellcaster_name}Efficient Spellcaster" />
+  <string id="sotor_perk_efficient_spellcaster_desc" text="{=sotor_perk_efficient_spellcaster_desc}Your instant damaging and healing spells are {EFFECT}% less effective, but cost {WINDS}% less winds of magic." />
+  <string id="sotor_perk_improvision_name" text="{=sotor_perk_improvision_name}Improvision" />
+  <string id="sotor_perk_improvision_desc" text="{=sotor_perk_improvision_desc}Your Winds of Magic is set to {WINDS} if you have less than that at the beginning of the battle." />
+  <string id="sotor_perk_improvision_desc2" text="{=sotor_perk_improvision_desc2}+{CHANCE}% Persuasion chance during speech checks." />
+  <string id="sotor_perk_catalyst_name" text="{=sotor_perk_catalyst_name}Catalyst" />
+  <string id="sotor_perk_catalyst_desc" text="{=sotor_perk_catalyst_desc}For every enchanted item in your equipment slots you gain +{WINDS} extra Winds of magic at the start of battle." />
+  <string id="sotor_perk_catalyst_desc2" text="{=sotor_perk_catalyst_desc2}You gain +{REGEN}% Winds of Magic regeneration while waiting in a town." />
+  <string id="sotor_perk_dampener_name" text="{=sotor_perk_dampener_name}Dampener" />
+  <string id="sotor_perk_dampener_desc" text="{=sotor_perk_dampener_desc}Damage dealt by your damaging spells is reduced by {DAMAGE}%, but troops in your formation take {RESIST}% less damage from spells." />
+  <string id="sotor_perk_dampener_desc2" text="{=sotor_perk_dampener_desc2}You gain {WARD}% ward save." />
+  <string id="sotor_perk_arcane_link_name" text="{=sotor_perk_arcane_link_name}Arcane Link" />
+  <string id="sotor_perk_arcane_link_desc" text="{=sotor_perk_arcane_link_desc}Any buffs you cast on a friendly unit will now also apply to you even if you are not in range." />
+  <string id="sotor_perk_arcane_link_desc2" text="{=sotor_perk_arcane_link_desc2}As formation Captain, all troops in your formation deal additional {DAMAGE}% magic damage." />
+  <string id="sotor_perk_archmage_name" text="{=sotor_perk_archmage_name}Archmage" />
+  <string id="sotor_perk_archmage_desc" text="{=sotor_perk_archmage_desc}Become an Archmage. Unlocks the restricted High Magic and Dark Magic lores, and lets you set two enchantments on a single item." />
+  <string id="sotor_summon_over_water" text="{=sotor_summon_over_water}You cannot raise the dead over open water." />
+  <string id="sotor_summon_no_room" text="{=sotor_summon_no_room}The battlefield is too crowded to raise more dead. Try again later." />
+  <string id="sotor_champion_still_fights" text="{=sotor_champion_still_fights}Your champion still fights." />
+
+  <string id="sotor_enum_AbilityEffectType_Projectile" text="{=sotor_enum_AbilityEffectType_Projectile}Projectile" />
+  <string id="sotor_enum_AbilityEffectType_Missile" text="{=sotor_enum_AbilityEffectType_Missile}Missile" />
+  <string id="sotor_enum_AbilityEffectType_SeekerMissile" text="{=sotor_enum_AbilityEffectType_SeekerMissile}Seeker Missile" />
+  <string id="sotor_enum_AbilityEffectType_Wind" text="{=sotor_enum_AbilityEffectType_Wind}Wind" />
+  <string id="sotor_enum_AbilityEffectType_Vortex" text="{=sotor_enum_AbilityEffectType_Vortex}Vortex" />
+  <string id="sotor_enum_AbilityEffectType_Heal" text="{=sotor_enum_AbilityEffectType_Heal}Heal" />
+  <string id="sotor_enum_AbilityEffectType_Augment" text="{=sotor_enum_AbilityEffectType_Augment}Augment" />
+  <string id="sotor_enum_AbilityEffectType_Hex" text="{=sotor_enum_AbilityEffectType_Hex}Hex" />
+  <string id="sotor_enum_AbilityEffectType_Summoning" text="{=sotor_enum_AbilityEffectType_Summoning}Summoning" />
+  <string id="sotor_enum_AbilityEffectType_Bombardment" text="{=sotor_enum_AbilityEffectType_Bombardment}Bombardment" />
+  <string id="sotor_enum_AbilityEffectType_Blast" text="{=sotor_enum_AbilityEffectType_Blast}Blast" />
+  <string id="sotor_enum_AbilityEffectType_ArtilleryPlacement" text="{=sotor_enum_AbilityEffectType_ArtilleryPlacement}Artillery Placement" />
+  <string id="sotor_enum_AbilityEffectType_TimeWarpEffect" text="{=sotor_enum_AbilityEffectType_TimeWarpEffect}Time Warp" />
+  <string id="sotor_enum_AbilityEffectType_CareerAbilityEffect" text="{=sotor_enum_AbilityEffectType_CareerAbilityEffect}Career Ability" />
+  <string id="sotor_enum_AbilityEffectType_TacticalReposition" text="{=sotor_enum_AbilityEffectType_TacticalReposition}Tactical Reposition" />
+  <string id="sotor_enum_AbilityEffectType_MindControl" text="{=sotor_enum_AbilityEffectType_MindControl}Mind Control" />
+  <string id="sotor_enum_SpellCastingLevel_None" text="{=sotor_enum_SpellCastingLevel_None}None" />
+  <string id="sotor_enum_SpellCastingLevel_Minor" text="{=sotor_enum_SpellCastingLevel_Minor}Minor" />
+  <string id="sotor_enum_SpellCastingLevel_Entry" text="{=sotor_enum_SpellCastingLevel_Entry}Entry" />
+  <string id="sotor_enum_SpellCastingLevel_Adept" text="{=sotor_enum_SpellCastingLevel_Adept}Adept" />
+  <string id="sotor_enum_SpellCastingLevel_Master" text="{=sotor_enum_SpellCastingLevel_Master}Master" />
+  <string id="sotor_enum_SpellCastingLevel_Archmage" text="{=sotor_enum_SpellCastingLevel_Archmage}Archmage" />
+  <string id="sotor_sb_cooldown_seconds" text="{=sotor_sb_cooldown_seconds}{COUNT} seconds" />
+
+  <string id="sotor_powers_title" text="{=sotor_powers_title}Powers" />
+  <string id="sotor_pw_lbl_winds_back" text="{=sotor_pw_lbl_winds_back}Winds back:" />
+  <string id="sotor_pw_val_winds_back" text="{=sotor_pw_val_winds_back}{PCT}% of your Winds" />
+  <string id="sotor_power_conduit_desc" text="{=sotor_power_conduit_desc}Channel the Winds of Magic to win back some of your Winds every second. While channeling you move slowly and take more damage. Each casting level adds a charge and eases the drawbacks." />
+  <string id="sotor_power_champion_desc" text="{=sotor_power_champion_desc}Raise an undead champion to fight for you. His kills restore your Winds and you can possess him. He crumbles over time and needs a while to rise again once he falls. Higher casting levels raise a stronger champion." />
+  <string id="sotor_power_agony" text="{=sotor_power_agony}Blast of Agony" />
+  <string id="sotor_power_agony_desc" text="{=sotor_power_agony_desc}Hurl a ball of condensed darkness that bursts on impact for 80 magic damage. More Spellcraft widens the blast." />
+  <string id="sotor_power_req_necromancy" text="{=sotor_power_req_necromancy}Requires the Lore of Necromancy" />
+  <string id="sotor_power_req_player" text="{=sotor_power_req_player}Only you can hold this power" />
+  <string id="sotor_pw_lbl_name" text="{=sotor_pw_lbl_name}Power Name:" />
+  <string id="sotor_pw_lbl_charges" text="{=sotor_pw_lbl_charges}Charges:" />
+  <string id="sotor_pw_lbl_winds" text="{=sotor_pw_lbl_winds}Winds regained:" />
+  <string id="sotor_pw_val_winds" text="{=sotor_pw_val_winds}{PCT}% a second" />
+  <string id="sotor_pw_lbl_channeling" text="{=sotor_pw_lbl_channeling}While channeling:" />
+  <string id="sotor_pw_val_slow" text="{=sotor_pw_val_slow}Slow {PCT}%" />
+  <string id="sotor_pw_val_weak" text="{=sotor_pw_val_weak}Weak {PCT}%" />
+  <string id="sotor_pw_val_spell_dmg" text="{=sotor_pw_val_spell_dmg}+{PCT}% spell damage" />
+  <string id="sotor_pw_val_cd_resets" text="{=sotor_pw_val_cd_resets}{COUNT} seconds, resets spells" />
+  <string id="sotor_pw_lbl_champion" text="{=sotor_pw_lbl_champion}Rank:" />
+  <string id="sotor_pw_lbl_health" text="{=sotor_pw_lbl_health}Health:" />
+  <string id="sotor_pw_lbl_crumbles" text="{=sotor_pw_lbl_crumbles}Crumbles:" />
+  <string id="sotor_pw_val_hp_sec" text="{=sotor_pw_val_hp_sec}{HP} health a second" />
+  <string id="sotor_sb_val_champion_nodrain" text="{=sotor_sb_val_champion_nodrain}Never crumbles" />
+  <string id="sotor_pw_val_never" text="{=sotor_pw_val_never}Never" />
+  <string id="sotor_pw_lbl_winds_kill" text="{=sotor_pw_lbl_winds_kill}Winds per kill:" />
+  <string id="sotor_pw_val_winds_kill" text="{=sotor_pw_val_winds_kill}{PCT}% of your Winds" />
+  <string id="sotor_pw_lbl_damage" text="{=sotor_pw_lbl_damage}Damage:" />
+  <string id="sotor_pw_lbl_radius" text="{=sotor_pw_lbl_radius}Blast radius:" />
+  <string id="sotor_sb_lbl_agony" text="{=sotor_sb_lbl_agony}Blast of Agony:" />
+  <string id="sotor_sb_val_agony_dmg" text="{=sotor_sb_val_agony_dmg}{DMG} magic" />
+  <string id="sotor_sb_val_agony_radius" text="{=sotor_sb_val_agony_radius}{M} m blast" />
+  <string id="sotor_sb_val_agony_cd" text="{=sotor_sb_val_agony_cd}Cooldown {SEC}s" />
+  <string id="sotor_pw_lbl_duration" text="{=sotor_pw_lbl_duration}Duration:" />
+  <string id="sotor_pw_lbl_in_mist" text="{=sotor_pw_lbl_in_mist}In mist:" />
+  <string id="sotor_pw_val_untouchable" text="{=sotor_pw_val_untouchable}Nothing can harm nor see you" />
+  <string id="sotor_pw_desc_agony" text="{=sotor_pw_desc_agony}Hurl a ball of condensed darkness that bursts on impact for 80 magic damage, and leaves the struck burning with nether fire. Spellcraft and Roguery widen the blast." />
+  <string id="sotor_pw_val_metres" text="{=sotor_pw_val_metres}{M} metres" />
+  <string id="sotor_pw_lbl_regain" text="{=sotor_pw_lbl_regain}Regain:" />
+  <string id="sotor_pw_val_regain" text="{=sotor_pw_val_regain}{HP} health and {WINDS} Winds a second" />
+
+  <string id="sotor_troopinfo_title" text="{=sotor_troopinfo_title}Unit Attributes" />
+  <string id="sotor_troopinfo_health" text="{=sotor_troopinfo_health}Health" />
+  <string id="sotor_troopinfo_dmg_melee" text="{=sotor_troopinfo_dmg_melee}Melee Damage" />
+  <string id="sotor_troopinfo_dmg_polearm" text="{=sotor_troopinfo_dmg_polearm}Polearm Damage" />
+  <string id="sotor_troopinfo_dmg_ranged" text="{=sotor_troopinfo_dmg_ranged}Ranged Damage" />
+  <string id="sotor_troopinfo_amplification" text="{=sotor_troopinfo_amplification}Damage Amplification" />
+  <string id="sotor_troopinfo_resistances" text="{=sotor_troopinfo_resistances}Damage Resistances" />
+  <string id="sotor_troopinfo_ward" text="{=sotor_troopinfo_ward}Ward Save" />
+  <string id="sotor_troopinfo_type_physical" text="{=sotor_troopinfo_type_physical}Physical" />
+  <string id="sotor_troopinfo_type_magical" text="{=sotor_troopinfo_type_magical}Magical" />
+  <string id="sotor_troopinfo_type_fire" text="{=sotor_troopinfo_type_fire}Fire" />
+  <string id="sotor_troopinfo_type_holy" text="{=sotor_troopinfo_type_holy}Holy" />
+  <string id="sotor_troopinfo_type_lightning" text="{=sotor_troopinfo_type_lightning}Lightning" />
+  <string id="sotor_troopinfo_type_frost" text="{=sotor_troopinfo_type_frost}Frost" />
+  <string id="sotor_troopinfo_attr_undead" text="{=sotor_troopinfo_attr_undead}Undead: no wages and no food" />
+  <string id="sotor_troopinfo_attr_crumble" text="{=sotor_troopinfo_attr_crumble}Crumbles to dust instead of fleeing" />
+  <string id="sotor_troopinfo_attr_unbreakable" text="{=sotor_troopinfo_attr_unbreakable}Unbreakable: never flees the field" />
+  <string id="sotor_troopinfo_attr_bloodkeep" text="{=sotor_troopinfo_attr_bloodkeep}Requires Blood Knight armor" />
+  <string id="sotor_troopinfo_attr_caster" text="{=sotor_troopinfo_attr_caster}Casts the whole Lore of Necromancy" />
+
+  <string id="str_item_category.sotor_dragon_blood" text="{=sotor_item_category_dragon_blood}Dragon Blood" />
 
   <string id="sotor_enchanted_default_name" text="{=sotor_enchanted_default_name}{MODIFIER} {ITEM}" />
 
@@ -499,17 +616,11 @@
   <string id="sotor_enchanter_disenchant" text="{=sotor_enchanter_disenchant}Disenchant an item" />
   <string id="sotor_enchanter_disenchant_none" text="{=sotor_enchanter_disenchant_none}You carry nothing that holds an enchantment." />
   <string id="sotor_enchanter_leave" text="{=sotor_enchanter_leave}Leave" />
-  <string id="sotor_enchanter_reagent_line" text="{=sotor_enchanter_reagent_line}{ITEM} - {PRICE} gold" />
-  <string id="sotor_enchanter_disenchant_line" text="{=sotor_enchanter_disenchant_line}{ITEM} - returns {REFUND}" />
-  <string id="sotor_enchanter_disenchant_hint" text="{=sotor_enchanter_disenchant_hint}The item is unmade. You keep part of its reagents." />
   <string id="sotor_enchanter_disenchant_title" text="{=sotor_enchanter_disenchant_title}Disenchant" />
   <string id="sotor_enchanter_disenchant_text" text="{=sotor_enchanter_disenchant_text}Choose the enchanted items to unmake. Half of each reagent cost comes back to you, a third if you crafted the item yourself." />
   <string id="sotor_enchanter_disenchant_row_hint" text="{=sotor_enchanter_disenchant_row_hint}Unmaking this returns {ITEMS}." />
   <string id="sotor_enchanter_refund_nothing" text="{=sotor_enchanter_refund_nothing}nothing" />
   <string id="sotor_enchanter_disenchant_done" text="{=sotor_enchanter_disenchant_done}Recovered {ITEMS}." />
-  <string id="sotor_enchanter_refund_row" text="{=sotor_enchanter_refund_row}{AMOUNT}  {ITEM}" />
-  <string id="sotor_enchanter_disenchant_running" text="{=sotor_enchanter_disenchant_running}You recover {ITEMS}." />
-  <string id="sotor_str_buy" text="{=sotor_str_buy}Buy" />
   <string id="sotor_str_cancel" text="{=sotor_str_cancel}Cancel" />
   <string id="sotor_str_accept" text="{=sotor_str_accept}Accept" />
 
@@ -528,27 +639,6 @@
   <string id="sotor_enchant_master_answer" text="{=sotor_enchant_master_answer}Interested in the craft? Very well, I am willing to part with a formula, but I'll want a piece made with it in return." />
 
   <string id="sotor_enchant_master_empty" text="{=sotor_enchant_master_empty}You hold every formula I would part with, {STUDENT}. There is nothing new for you here." />
-
-  <string id="sotor_spellbook_needs_master" text="{=sotor_spellbook_needs_master}Seek out a master or companion to teach you" />
-
-  <string id="sotor_spellbook_needs_you_first" text="{=sotor_spellbook_needs_you_first}No one in your clan knows this lore" />
-  <string id="sotor_master_shop_title" text="{=sotor_master_shop_title}{MASTER}'s Formulae" />
-  <string id="sotor_master_shop_text" text="{=sotor_master_shop_text}The master will teach you for a price." />
-
-  <string id="sotor_commission_due" text="{=sotor_commission_due}You carry the finished piece on you? Let me see it then." />
-  <string id="sotor_commission_empty_handed" text="{=sotor_commission_empty_handed}Empty handed? I gave you {TRAIT} freely and asked one simple thing in return. Come back when you have completed the work." />
-  <string id="sotor_commission_hand_over" text="{=sotor_commission_hand_over}Here it is." />
-  <string id="sotor_commission_not_yet" text="{=sotor_commission_not_yet}Not yet." />
-  <string id="sotor_commission_settled" text="{=sotor_commission_settled}This is fine craftsmanship. You have done well and you are ready to learn more enchantments." />
-  <string id="sotor_commission_kept" text="{=sotor_commission_kept}Changed your mind?" />
-  <string id="sotor_commission_deliver_title" text="{=sotor_commission_deliver_title}Present Your Work" />
-  <string id="sotor_commission_deliver_text" text="{=sotor_commission_deliver_text}Choose the item to hand over. It will be kept as compensation for your lessons." />
-  <string id="sotor_commission_delivered_msg" text="{=sotor_commission_delivered_msg}You gave {ITEM} to {MASTER}." />
-
-  <string id="sotor_commission_quest_title" text="{=sotor_commission_quest_title}{MASTER}'s Commission" />
-  <string id="sotor_commission_quest_log" text="{=sotor_commission_quest_log}{MASTER} taught you {TRAIT} and expects an item bearing it in return. Make one and bring it to them." />
-  <string id="sotor_commission_quest_expired" text="{=sotor_commission_quest_expired}You never brought {MASTER} the {TRAIT} piece you owed. They have forgotten about you." />
-  <string id="sotor_commission_quest_giver_died" text="{=sotor_commission_quest_giver_died}{MASTER} is dead. Whatever you owed them died with them." />
 
   <string id="sotor_enchanting_title" text="{=sotor_enchanting_title}Enchanting" />
   <string id="sotor_enchanting_items_label" text="{=sotor_enchanting_items_label}Items" />
@@ -583,74 +673,163 @@
 
   <string id="sotor_inventory_magic_item" text="{=sotor_inventory_magic_item}Magic Item" />
   <string id="sotor_inventory_use_item" text="{=sotor_inventory_use_item}Use Item" />
-  <string id="sotor_blueprint_not_kept" text="{=sotor_blueprint_not_kept}The book on {TRAIT} left your party. Nothing was learned." />
   <string id="sotor_enchanting_sort_type" text="{=sotor_enchanting_sort_type}Type" />
-  <string id="sotor_enchanting_sort_lore" text="{=sotor_enchanting_sort_lore}Lore" />
   <string id="sotor_enchanting_sort_name" text="{=sotor_enchanting_sort_name}Name" />
   <string id="sotor_inventory_item_effects" text="{=sotor_inventory_item_effects}Item Effects" />
   <string id="sotor_inventory_trait_hint" text="{=sotor_inventory_trait_hint}{NAME}: {EFFECT}" />
+  <string id="sotor_inventory_book_known_by" text="{=sotor_inventory_book_known_by}Known by: {NAMES}" />
+  <string id="sotor_inventory_book_unknown" text="{=sotor_inventory_book_unknown}Not known yet" />
+  <string id="sotor_inventory_book_you" text="{=sotor_inventory_book_you}You" />
+  <string id="sotor_inventory_book_more" text="{=sotor_inventory_book_more}+{COUNT} more" />
   <string id="sotor_raid_scroll_loot" text="{=sotor_raid_scroll_loot}You plundered {COUNT} {ITEM}." />
 
-  <string id="sotor_perk_novice_spellcaster_name" text="{=sotor_perk_novice_spellcaster_name}Novice Spellcaster" />
-  <string id="sotor_perk_novice_spellcaster_desc" text="{=sotor_perk_novice_spellcaster_desc}Gain access to entry level spells." />
-  <string id="sotor_perk_adept_spellcaster_name" text="{=sotor_perk_adept_spellcaster_name}Adept Spellcaster" />
-  <string id="sotor_perk_adept_spellcaster_desc" text="{=sotor_perk_adept_spellcaster_desc}Gain access to adept level spells. Unlocks the ability to learn the Lore of Necromancy." />
-  <string id="sotor_perk_master_spellcaster_name" text="{=sotor_perk_master_spellcaster_name}Master Spellcaster" />
-  <string id="sotor_perk_master_spellcaster_desc" text="{=sotor_perk_master_spellcaster_desc}Gain access to master level spells." />
-  <string id="sotor_perk_selfish_name" text="{=sotor_perk_selfish_name}Selfish" />
-  <string id="sotor_perk_selfish_desc" text="{=sotor_perk_selfish_desc}Your damaging spells do 90% reduced damage to yourself." />
-  <string id="sotor_perk_selfish_desc2" text="{=sotor_perk_selfish_desc2}Your self targeted buff spells have 50% more duration." />
-  <string id="sotor_perk_well_controlled_name" text="{=sotor_perk_well_controlled_name}Well Controlled" />
-  <string id="sotor_perk_well_controlled_desc" text="{=sotor_perk_well_controlled_desc}Your damaging spells do 30% less damage to troops in your party." />
-  <string id="sotor_perk_well_controlled_desc2" text="{=sotor_perk_well_controlled_desc2}Gain 5% advantage in simulation battles." />
-  <string id="sotor_perk_librarian_name" text="{=sotor_perk_librarian_name}Librarian" />
-  <string id="sotor_perk_librarian_desc" text="{=sotor_perk_librarian_desc}You gain 25% more Spellcraft experience from casting spells." />
-  <string id="sotor_perk_librarian_desc2" text="{=sotor_perk_librarian_desc2}Learning new spells and lores costs 50% less gold." />
-  <string id="sotor_perk_storyteller_name" text="{=sotor_perk_storyteller_name}Storyteller" />
-  <string id="sotor_perk_storyteller_desc" text="{=sotor_perk_storyteller_desc}Every companion in your party gains 1000 experience in a random skill per day." />
-  <string id="sotor_perk_storyteller_desc2" text="{=sotor_perk_storyteller_desc2}Your party gains a permanent +5 increase to party morale." />
-  <string id="sotor_perk_overcaster_name" text="{=sotor_perk_overcaster_name}Overcaster" />
-  <string id="sotor_perk_overcaster_desc" text="{=sotor_perk_overcaster_desc}Your instant damaging and healing spells are 20% more effective but cost 30% more winds of magic." />
-  <string id="sotor_perk_efficient_spellcaster_name" text="{=sotor_perk_efficient_spellcaster_name}Efficient Spellcaster" />
-  <string id="sotor_perk_efficient_spellcaster_desc" text="{=sotor_perk_efficient_spellcaster_desc}Your instant damaging and healing spells are 20% less effective, but cost 30% less winds of magic." />
-  <string id="sotor_perk_improvision_name" text="{=sotor_perk_improvision_name}Improvision" />
-  <string id="sotor_perk_improvision_desc" text="{=sotor_perk_improvision_desc}Your Winds of Magic is set to 25 if you have less than that at the beginning of the battle." />
-  <string id="sotor_perk_improvision_desc2" text="{=sotor_perk_improvision_desc2}+10% Persuasion chance during speech checks." />
-  <string id="sotor_perk_catalyst_name" text="{=sotor_perk_catalyst_name}Catalyst" />
-  <string id="sotor_perk_catalyst_desc" text="{=sotor_perk_catalyst_desc}For every enchanted item in your equipment slots you gain +5 extra Winds of magic at the start of battle." />
-  <string id="sotor_perk_catalyst_desc2" text="{=sotor_perk_catalyst_desc2}You gain +20% Winds of Magic regeneration while waiting in a town." />
-  <string id="sotor_perk_dampener_name" text="{=sotor_perk_dampener_name}Dampener" />
-  <string id="sotor_perk_dampener_desc" text="{=sotor_perk_dampener_desc}Damage dealt by your damaging spells is reduced by 15%, but troops in your formation take 30% less damage from spells." />
-  <string id="sotor_perk_dampener_desc2" text="{=sotor_perk_dampener_desc2}You gain 5% ward save." />
-  <string id="sotor_perk_arcane_link_name" text="{=sotor_perk_arcane_link_name}Arcane Link" />
-  <string id="sotor_perk_arcane_link_desc" text="{=sotor_perk_arcane_link_desc}Any buffs you cast on a friendly unit will now also apply to you even if you are not in range." />
-  <string id="sotor_perk_arcane_link_desc2" text="{=sotor_perk_arcane_link_desc2}As formation Captain, all troops in your formation deal additional 10% magic damage." />
-  <string id="sotor_perk_archmage_name" text="{=sotor_perk_archmage_name}Archmage" />
-  <string id="sotor_perk_archmage_desc" text="{=sotor_perk_archmage_desc}Become an Archmage. Unlocks the restricted High Magic and Dark Magic lores, and lets you set two enchantments on a single item." />
-  <string id="sotor_summon_over_water" text="{=sotor_summon_over_water}You cannot raise the dead over open water." />
+  <string id="sotor_graveyard_menu_goto" text="{=sotor_graveyard_menu_goto}Go to the graveyard" />
+  <string id="sotor_graveyard_title" text="{=sotor_graveyard_title}Graveyard" />
+  <string id="sotor_graveyard_intro" text="{=sotor_graveyard_intro}You have arrived at {SETTLEMENT_NAME}'s graveyard. Graves, tombstones and family crypts litter the peaceful hillside." />
+  <string id="sotor_graveyard_settlement_fallback" text="{=sotor_graveyard_settlement_fallback}the town" />
+  <string id="sotor_graveyard_opt_raise" text="{=sotor_graveyard_opt_raise}Raise dead from the corpses in the ground (wait 8 hours)." />
+  <string id="sotor_graveyard_opt_leave" text="{=sotor_graveyard_opt_leave}Leave" />
+  <string id="sotor_graveyard_raise_result" text="{=sotor_graveyard_raise_result}The common folk's graves are ripe for the taking. You spend the night hours dragging corpses from the ground and binding them to your will." />
+  <string id="sotor_graveyard_caught_title" text="{=sotor_graveyard_caught_title}Caught in the act" />
+  <string id="sotor_graveyard_caught_body" text="{=sotor_graveyard_caught_body}The local nightwatch is onto you. Face the consequences of your vile actions." />
+  <string id="sotor_graveyard_opt_defend" text="{=sotor_graveyard_opt_defend}Defend yourself" />
+  <string id="sotor_graveyard_opt_surrender" text="{=sotor_graveyard_opt_surrender}Surrender" />
+  <string id="sotor_graveyard_gates_closed" text="{=sotor_graveyard_gates_closed}The graveyard's massive iron gates are closed shut." />
+  <string id="sotor_graveyard_raised_more" text="{=sotor_graveyard_raised_more}You drag {COUNT} more from the earth to serve you." />
+
+  <string id="sotor_champion_possess_name" text="{=sotor_champion_possess_name}Possess Champion" />
+  <string id="sotor_champion_possessed" text="{=sotor_champion_possessed}You possess your champion. Press your spell wheel key to return to your body." />
   <string id="sotor_graveyard_recruit_count" text="{=sotor_graveyard_recruit_count}+{COUNT} Skeleton{?PLURAL}s{?}{\?}" />
 
-  <string id="sotor_enum_AbilityEffectType_Projectile" text="{=sotor_enum_AbilityEffectType_Projectile}Projectile" />
-  <string id="sotor_enum_AbilityEffectType_Missile" text="{=sotor_enum_AbilityEffectType_Missile}Missile" />
-  <string id="sotor_enum_AbilityEffectType_SeekerMissile" text="{=sotor_enum_AbilityEffectType_SeekerMissile}Seeker Missile" />
-  <string id="sotor_enum_AbilityEffectType_Wind" text="{=sotor_enum_AbilityEffectType_Wind}Wind" />
-  <string id="sotor_enum_AbilityEffectType_Vortex" text="{=sotor_enum_AbilityEffectType_Vortex}Vortex" />
-  <string id="sotor_enum_AbilityEffectType_Heal" text="{=sotor_enum_AbilityEffectType_Heal}Heal" />
-  <string id="sotor_enum_AbilityEffectType_Augment" text="{=sotor_enum_AbilityEffectType_Augment}Augment" />
-  <string id="sotor_enum_AbilityEffectType_Hex" text="{=sotor_enum_AbilityEffectType_Hex}Hex" />
-  <string id="sotor_enum_AbilityEffectType_Summoning" text="{=sotor_enum_AbilityEffectType_Summoning}Summoning" />
-  <string id="sotor_enum_AbilityEffectType_Bombardment" text="{=sotor_enum_AbilityEffectType_Bombardment}Bombardment" />
-  <string id="sotor_enum_AbilityEffectType_Blast" text="{=sotor_enum_AbilityEffectType_Blast}Blast" />
-  <string id="sotor_enum_AbilityEffectType_ArtilleryPlacement" text="{=sotor_enum_AbilityEffectType_ArtilleryPlacement}Artillery Placement" />
-  <string id="sotor_enum_AbilityEffectType_TimeWarpEffect" text="{=sotor_enum_AbilityEffectType_TimeWarpEffect}Time Warp" />
-  <string id="sotor_enum_AbilityEffectType_CareerAbilityEffect" text="{=sotor_enum_AbilityEffectType_CareerAbilityEffect}Career Ability" />
-  <string id="sotor_enum_AbilityEffectType_TacticalReposition" text="{=sotor_enum_AbilityEffectType_TacticalReposition}Tactical Reposition" />
-  <string id="sotor_enum_AbilityEffectType_MindControl" text="{=sotor_enum_AbilityEffectType_MindControl}Mind Control" />
-  <string id="sotor_enum_SpellCastingLevel_None" text="{=sotor_enum_SpellCastingLevel_None}None" />
-  <string id="sotor_enum_SpellCastingLevel_Minor" text="{=sotor_enum_SpellCastingLevel_Minor}Minor" />
-  <string id="sotor_enum_SpellCastingLevel_Entry" text="{=sotor_enum_SpellCastingLevel_Entry}Entry" />
-  <string id="sotor_enum_SpellCastingLevel_Adept" text="{=sotor_enum_SpellCastingLevel_Adept}Adept" />
-  <string id="sotor_enum_SpellCastingLevel_Master" text="{=sotor_enum_SpellCastingLevel_Master}Master" />
-  <string id="sotor_enum_SpellCastingLevel_Archmage" text="{=sotor_enum_SpellCastingLevel_Archmage}Archmage" />
-  <string id="sotor_sb_cooldown_seconds" text="{=sotor_sb_cooldown_seconds}{COUNT} seconds" />
+  <string id="sotor_explain_undead_no_food" text="{=sotor_explain_undead_no_food}Undead (no food)" />
+
+  <string id="sotor_explain_undead_no_wages" text="{=sotor_explain_undead_no_wages}Undead (no wages)" />
+  <string id="sotor_explain_undead_retinue" text="{=sotor_explain_undead_retinue}Necromancy (undead retinue)" />
+
+  <string id="sotor_skel_guard_duty_1" text="{=sotor_skel_guard_duty_1}Must... watch..." />
+  <string id="sotor_skel_guard_duty_2" text="{=sotor_skel_guard_duty_2}Serve." />
+  <string id="sotor_skel_guard_duty_3" text="{=sotor_skel_guard_duty_3}The gate... hold..." />
+  <string id="sotor_skel_guard_duty_4" text="{=sotor_skel_guard_duty_4}Must... stand." />
+  <string id="sotor_skel_guard_flash_1" text="{=sotor_skel_guard_flash_1}Mira? ...No." />
+  <string id="sotor_skel_guard_flash_2" text="{=sotor_skel_guard_flash_2}Is it... spring?" />
+  <string id="sotor_skel_guard_flash_3" text="{=sotor_skel_guard_flash_3}Remember... bread..." />
+  <string id="sotor_skel_guard_flash_4" text="{=sotor_skel_guard_flash_4}Help me... ...Serve." />
+  <string id="sotor_skel_guard_flash_5" text="{=sotor_skel_guard_flash_5}Let me... sleep..." />
+  <string id="sotor_skel_guard_flash_6" text="{=sotor_skel_guard_flash_6}Who... was I..." />
+  <string id="sotor_skel_guard_owner_1" text="{=sotor_skel_guard_owner_1}Your... orders." />
+  <string id="sotor_skel_guard_owner_2" text="{=sotor_skel_guard_owner_2}Master..." />
+  <string id="sotor_skel_guard_lowsec_1" text="{=sotor_skel_guard_lowsec_1}Knives... hidden..." />
+  <string id="sotor_skel_guard_highsec_1" text="{=sotor_skel_guard_highsec_1}Quiet... quiet..." />
+
+  <string id="sotor_skel_gate_speak" text="{=sotor_skel_gate_speak}Speak." />
+  <string id="sotor_skel_gate_guilty_1" text="{=sotor_skel_gate_guilty_1}Guilty..." />
+  <string id="sotor_skel_gate_empty" text="{=sotor_skel_gate_empty}Empty..." />
+  <string id="sotor_skel_gate_pass" text="{=sotor_skel_gate_pass}Pass." />
+  <string id="sotor_skel_gate_nameless" text="{=sotor_skel_gate_nameless}Nameless..." />
+  <string id="sotor_skel_gate_gold" text="{=sotor_skel_gate_gold}Gold..." />
+
+  <string id="sotor_skel_band_greet" text="{=sotor_skel_band_greet}No master..." />
+  <string id="sotor_skel_band_threat" text="{=sotor_skel_band_threat}Give..." />
+  <string id="sotor_skel_band_pay" text="{=sotor_skel_band_pay}Gold..." />
+  <string id="sotor_skel_band_paid" text="{=sotor_skel_band_paid}Go..." />
+  <string id="sotor_skel_band_fight" text="{=sotor_skel_band_fight}Join us..." />
+  <string id="sotor_skel_band_no_surrender" text="{=sotor_skel_band_no_surrender}Please... death..." />
+  <string id="sotor_skel_band_surrender" text="{=sotor_skel_band_surrender}Master...?" />
+  <string id="sotor_skel_band_refused" text="{=sotor_skel_band_refused}Rest... rest..." />
+  <string id="sotor_skel_band_leave_ok" text="{=sotor_skel_band_leave_ok}Wander..." />
+  <string id="sotor_skel_band_leave_no" text="{=sotor_skel_band_leave_no}Stay..." />
+
+  <string id="sotor_skel_lads_serve" text="{=sotor_skel_lads_serve}Serve..." />
+
+  <string id="sotor_restless_dead_name" text="{=sotor_restless_dead_name}Restless Dead" />
+
+  <string id="sotor_rogue_necro_greet" text="{=sotor_rogue_necro_greet}What have we here? Come closer, and let me have a look at your flesh." />
+  <string id="sotor_rogue_necro_threat" text="{=sotor_rogue_necro_threat}Bring me your gold. Or perhaps I shall skin you? I could use another coat..." />
+  <string id="sotor_rogue_necro_pay" text="{=sotor_rogue_necro_pay}What is a life worth these days, anyway?" />
+  <string id="sotor_rogue_necro_paid" text="{=sotor_rogue_necro_paid}Off with you. Eat well, my dear. I do like them with a bit of meat." />
+  <string id="sotor_rogue_necro_fight" text="{=sotor_rogue_necro_fight}Wonderful. Don't fret, I'll have you on your feet again momentarily." />
+  <string id="sotor_rogue_necro_no_surrender" text="{=sotor_rogue_necro_no_surrender}Or what? You'd threaten me with death? Laughable." />
+  <string id="sotor_rogue_necro_surrender" text="{=sotor_rogue_necro_surrender}Wait, let's not be hasty now. I have so much work left to do." />
+  <string id="sotor_rogue_necro_refused" text="{=sotor_rogue_necro_refused}No? Fine then. Bury me in a nice deep hole. I wish to enjoy my rest for as long as I can." />
+  <string id="sotor_rogue_necro_leave_ok" text="{=sotor_rogue_necro_leave_ok}Scurry along then. We shall catch up to you eventually." />
+  <string id="sotor_rogue_necro_leave_no" text="{=sotor_rogue_necro_leave_no}Leaving? Oh no no no. You've only just arrived." />
+
+  <string id="sotor_rogue_necro_band_name" text="{=sotor_rogue_necro_band_name}Rogue Necromancer" />
+
+  <string id="sotor_crypt_description" text="{=sotor_crypt_description}Old stones lean out of the earth here, and the ground is turned as though something has been digging its way out." />
+  <string id="sotor_crypt_text_guarded" text="{=sotor_crypt_text_guarded}{HIDEOUT_DESCRIPTION} Skeletons in rusted armor stand among the stones, perfectly still. From somewhere below comes a low chanting." />
+  <string id="sotor_crypt_text_hidden" text="{=sotor_crypt_text_hidden}{HIDEOUT_DESCRIPTION} Whatever stirs below has gone quiet for now, but the dead will keep crawling out of this place until it is dealt with." />
+  <string id="sotor_crypt_text_empty" text="{=sotor_crypt_text_empty}{HIDEOUT_DESCRIPTION} Nothing stirs inside." />
+
+  <string id="sotor_crypt_dead_name" text="{=sotor_crypt_dead_name}Barrow Dead" />
+
+  <string id="sotor_barrow_name" text="{=sotor_barrow_name}Barrow" />
+  <string id="sotor_barrow_boss_necromancer" text="{=sotor_barrow_boss_necromancer}You've broken enough of my children, wretch. Face me alone, and spare us both this mess." />
+  <string id="sotor_barrow_boss_duel" text="{=sotor_barrow_boss_duel}So be it." />
+  <string id="sotor_barrow_boss_battle" text="{=sotor_barrow_boss_battle}I don't duel with your kind." />
+  <string id="sotor_barrow_boss_no_men" text="{=sotor_barrow_boss_no_men}You don't have any men." />
+  <string id="sotor_rite_opt" text="{=sotor_rite_opt}Sacrifice prisoners" />
+  <string id="sotor_rite_need_prisoners" text="{=sotor_rite_need_prisoners}You have no prisoners for the altar." />
+  <string id="sotor_rite_pick_title" text="{=sotor_rite_pick_title}The Dark Rite" />
+  <string id="sotor_rite_result_entry" text="{=sotor_rite_result_entry}{COUNT} {NAME}" />
+  <string id="sotor_rite_none" text="{=sotor_rite_none}The souls were too few to call anything up." />
+  <string id="sotor_barrow_rites_opt" text="{=sotor_barrow_rites_opt}Commune with the dead" />
+  <string id="sotor_barrow_rites_title" text="{=sotor_barrow_rites_title}The Barrow" />
+  <string id="sotor_barrow_rites_intro" text="{=sotor_barrow_rites_intro}The dead of the barrow know you and let you pass. No living soul shall witness your work here." />
+  <string id="sotor_barrow_raise_opt" text="{=sotor_barrow_raise_opt}Raise the dead" />
+  <string id="sotor_barrow_raise_wait" text="{=sotor_barrow_raise_wait}The barrow's dead stir and rise at your word." />
+  <string id="sotor_barrow_rite_opt" text="{=sotor_barrow_rite_opt}Sacrifice prisoners" />
+  <string id="sotor_barrow_leave" text="{=sotor_barrow_leave}Leave" />
+  <string id="sotor_rite_altar" text="{=sotor_rite_altar}The Altar" />
+  <string id="sotor_rite_altar_empty" text="{=sotor_rite_altar_empty}Put at least {COUNT} prisoners on the altar." />
+  <string id="sotor_rite_lord_opt" text="{=sotor_rite_lord_opt}Sacrifice a lord at the altar" />
+  <string id="sotor_rite_need_lord" text="{=sotor_rite_need_lord}You hold no lord to put on the altar." />
+  <string id="sotor_rite_lord_title" text="{=sotor_rite_lord_title}Sacrifice a Lord" />
+  <string id="sotor_rite_lord_text" text="{=sotor_rite_lord_text}Choose who to sacrifice at the altar." />
+  <string id="sotor_rite_lord_hint" text="{=sotor_rite_lord_hint}{NAME} will join your clan as an undead lord." />
+  <string id="sotor_rite_spared" text="{=sotor_rite_spared}The other {COUNT} return to the cells." />
+  <string id="sotor_rite_wait_chant" text="{=sotor_rite_wait_chant}Blood runs over the stone while you chant." />
+  <string id="sotor_rite_rising" text="{=sotor_rite_rising}{RESULT} rise from the altar." />
+  <string id="sotor_rite_recruit_count" text="{=sotor_rite_recruit_count}+{COUNT} {TROOP}" />
+  <string id="sotor_rite_full" text="{=sotor_rite_full}Your ranks are full." />
+  <string id="sotor_undead_refused" text="{=sotor_undead_refused}The weave of fate prevents you from severing {NAME}'s thread." />
+  <string id="sotor_undead_obituary" text="{=sotor_undead_obituary}{OBITUARY} {?CHARACTER.GENDER}She{?}He{\?} was raised from the dead in {YEAR} by {RAISER.LINK}." />
+  <string id="sotor_undead_log" text="{=sotor_undead_log}{HERO.LINK} was raised from the dead by {RAISER.LINK}." />
+  <string id="sotor_undead_log_notice" text="{=sotor_undead_log_notice}{HERO.NAME} has been raised from the dead by {RAISER.NAME}." />
+  <string id="sotor_undead_final_death" text="{=sotor_undead_final_death}{OBITUARY} {?CHARACTER.GENDER}She{?}He{\?} died {?CHARACTER.GENDER}her{?}his{\?} final death in {YEAR}." />
+
+  <string id="sotor_mcm_dialog_title" text="{=sotor_mcm_dialog_title}Rival Wizards" />
+  <string id="sotor_mcm_preview_title" text="{=sotor_mcm_preview_title}World Preview" />
+  <string id="sotor_mcm_dialog_ok" text="{=sotor_mcm_dialog_ok}OK" />
+  <string id="sotor_mcm_no_campaign" text="{=sotor_mcm_no_campaign}No campaign is loaded. Start or load a game first." />
+  <string id="sotor_mcm_report_failed" text="{=sotor_mcm_report_failed}Could not read the campaign. See the SOTOR log for details." />
+  <string id="sotor_mcm_report_seed_default" text="{=sotor_mcm_report_seed_default}World seed: {SEED} (default)" />
+  <string id="sotor_mcm_report_seed_custom" text="{=sotor_mcm_report_seed_custom}World seed: {SEED} (custom)" />
+  <string id="sotor_mcm_report_knobs" text="{=sotor_mcm_report_knobs}Lords {LORDSHARE}%  Wanderers {WANDERERSHARE}%  Dark/High {FORBIDDEN}%  Tier {MINTIER}+" />
+
+  <string id="sotor_mcm_preview_counts" text="{=sotor_mcm_preview_counts}Wizard lords: {LORDS}   Hidden masters: {HIDDEN}   Tavern casters: {TAVERN}" />
+  <string id="sotor_mcm_preview_bloodline" text="{=sotor_mcm_preview_bloodline}{EXTRA} of them inherited the gift from their parents." />
+  <string id="sotor_mcm_preview_disabled" text="{=sotor_mcm_preview_disabled}Rival Wizards is switched OFF, so this world would have no wizards at all." />
+  <string id="sotor_mcm_preview_footer" text="{=sotor_mcm_preview_footer}This is an estimate. Changes will not be applied until you press Done and restart." />
+
+  <string id="sotor_mcm_apply_done" text="{=sotor_mcm_apply_done}Rebuilt the world: removed magic from {REMOVED} hero(es) and generated a new set of wizards." />
+
+  <string id="sotor_mcm_defaults_done" text="{=sotor_mcm_defaults_done}Rival Wizards settings restored to their defaults. The boxes on screen may still show the old numbers, but the defaults are what will be saved. Press Done to apply them and rebuild your world. Pressing Cancel discards this." />
+  <string id="sotor_mcm_defaults_failed" text="{=sotor_mcm_defaults_failed}Could not restore the defaults. See the SOTOR log for details." />
+
+  <string id="sotor_mcm_clean_title" text="{=sotor_mcm_clean_title}Magic Items" />
+  <string id="sotor_mcm_clean_failed" text="{=sotor_mcm_clean_failed}Could not clean up the magic items. See the SOTOR log for details." />
+  <string id="sotor_mcm_clean_none" text="{=sotor_mcm_clean_none}Nothing to clean up. All {LIVE} magic items are accounted for." />
+  <string id="sotor_mcm_clean_confirm" text="{=sotor_mcm_clean_confirm}{COUNT} magic items are not held by anyone and can be removed. Anything you enchanted yourself is always kept. Gear carried by someone away on an errand counts as held, so it is safe. Remove them?" />
+  <string id="sotor_mcm_clean_yes" text="{=sotor_mcm_clean_yes}Remove" />
+  <string id="sotor_mcm_clean_no" text="{=sotor_mcm_clean_no}Cancel" />
+  <string id="sotor_mcm_clean_done" text="{=sotor_mcm_clean_done}Removed {COUNT} unused magic items. {LIVE} are still tracked." />
+
+  <string id="sotor_overrides_broken" text="{=sotor_overrides_broken}SOTOR: sotor_overrides.xml could not be read, so ALL of your overrides were ignored. Usually a missing '/&gt;' or quote. ({ERROR})" />
+
+  <string id="sotor_voice_sample_1" text="{=sotor_voice_sample_1}Well met, traveler. The roads are dangerous after dark." />
+  <string id="sotor_voice_sample_2" text="{=sotor_voice_sample_2}I have seen three winters in this place, and none of them were kind." />
+  <string id="sotor_voice_sample_3" text="{=sotor_voice_sample_3}Bring me the wine, and be quick about it." />
+  <string id="sotor_voice_sample_4" text="{=sotor_voice_sample_4}Is that blood on your boots, or did you step in something worse?" />
+  <string id="sotor_voice_sample_5" text="{=sotor_voice_sample_5}Mark my words, the Gravemoot will end in tears." />
 </strings>

@@ -43,6 +43,11 @@ namespace SOTOR
 
         public Func<string, bool> StagedOwnedSpellProvider;
 
+        public Func<string, bool> PowerHeldProvider;
+
+        private bool HoldsPower(string power) =>
+            PowerHeldProvider != null ? PowerHeldProvider(power) : AbilitySystem.SotorPowers.Holds(_hero, power);
+
         public SotorSpellcraftBarVM(Hero hero)
         {
             _hero = hero;
@@ -145,22 +150,24 @@ namespace SOTOR
             return SotorSpellcraftHelper.GetCastingLevel(_hero);
         }
 
-        private string GetStagedCastingLevelText() => SotorText.EnumName(GetStagedCastingLevel());
+        private string GetStagedCastingLevelText() => SotorPowers.IsMythic(_hero) ? SotorText.Rendered("sotor_myth_level_mythic")
+                                                                                : SotorText.EnumName(GetStagedCastingLevel());
 
         private float GetStagedCasterPerkDamageFactor()
         {
+
             float factor = 1f;
             if (AbilitySystem.SotorPerks.OverCaster != null && IsPerkSelected(AbilitySystem.SotorPerks.OverCaster))
             {
-                factor += 0.2f;
+                factor += AbilitySystem.SotorPerkValues.OvercasterEffectiveness;
             }
             if (AbilitySystem.SotorPerks.EfficientSpellCaster != null && IsPerkSelected(AbilitySystem.SotorPerks.EfficientSpellCaster))
             {
-                factor -= 0.2f;
+                factor -= AbilitySystem.SotorPerkValues.EfficientEffectiveness;
             }
             if (AbilitySystem.SotorPerks.Dampener != null && IsPerkSelected(AbilitySystem.SotorPerks.Dampener))
             {
-                factor -= 0.15f;
+                factor -= AbilitySystem.SotorPerkValues.DampenerOwnSpellDamage;
             }
             return factor;
         }
@@ -184,7 +191,13 @@ namespace SOTOR
             float rechargeRate = SOTOR.Extensions.ExtendedInfoSystem.ExtendedInfoManager.GetWindsRechargePerHour(_hero);
             rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_winds_current"), ((int)Math.Round(winds)).ToString(), windsIcon));
             rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_winds_max"), ((int)Math.Round(maxWinds)).ToString(), windsIcon));
-            rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_winds_recharge"), rechargeRate.ToString("0.00") + " / hour", windsIcon));
+
+            string recharge = rechargeRate.ToString("0.00") + " / hour";
+            if (SotorMythicHooks.NoArmourPenalty(_hero))
+            {
+                recharge = recharge.Replace(' ', ' ') + " · " + SotorText.Rendered("sotor_sb_val_no_armor_penalty").Replace(' ', ' ');
+            }
+            rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_winds_recharge"), recharge, windsIcon));
 
             float effFactor = SotorSpellcraftHelper.GetSpellDamageFactor(_hero) * GetStagedCasterPerkDamageFactor();
             int effPct = (int)Math.Round((effFactor - 1f) * 100f);
@@ -192,12 +205,48 @@ namespace SOTOR
             int durPct = (int)Math.Round((SotorSpellcraftHelper.GetSpellDurationFactor(_hero) - 1f) * 100f);
             rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_duration"), (durPct >= 0 ? "+" : "") + durPct + "%"));
 
-            if (SOTOR.SotorSettings.EnableArcaneConduit)
+            var regenLevel = GetStagedCastingLevel();
+            if (HoldsPower(AbilitySystem.SotorPowers.Champion))
             {
-                var acLevel = GetStagedCastingLevel();
                 rows.Add(new SotorStatItemVM(
-                    AbilitySystem.SotorArcaneConduitHelper.GetSpellbookLabel(acLevel),
-                    AbilitySystem.SotorArcaneConduitHelper.GetSpellbookValue(_hero, acLevel)));
+                    AbilitySystem.SotorNecromanticChampionHelper.GetSpellbookLabel(_hero, regenLevel),
+                    AbilitySystem.SotorNecromanticChampionHelper.GetSpellbookValue(_hero, regenLevel)));
+            }
+            if (HoldsPower(AbilitySystem.SotorPowers.Conduit))
+            {
+                rows.Add(new SotorStatItemVM(
+                    AbilitySystem.SotorArcaneConduitHelper.GetSpellbookLabel(_hero, regenLevel),
+                    AbilitySystem.SotorArcaneConduitHelper.GetSpellbookValue(_hero, regenLevel)));
+            }
+
+            if (HoldsPower(AbilitySystem.SotorPowers.BlastOfAgony))
+            {
+                rows.Add(new SotorStatItemVM(
+                    SotorText.Rendered("sotor_sb_lbl_agony"),
+                    AbilitySystem.SotorMythicPowers.GetSpellbookValue(_hero, regenLevel)));
+            }
+
+            if (HoldsPower(AbilitySystem.SotorPowers.MistForm))
+            {
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_vp2_sb_lbl_mistform"),
+                    AbilitySystem.SotorVampireUpgrades.SpellbookValue(_hero, AbilitySystem.SotorPowers.MistForm)));
+            }
+            if (HoldsPower(AbilitySystem.SotorPowers.RedFury))
+            {
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_vp2_sb_lbl_red_fury"),
+                    AbilitySystem.SotorVampireUpgrades.SpellbookValue(_hero, AbilitySystem.SotorPowers.RedFury)));
+            }
+
+            string[][] pathRows = SotorMythicHooks.PathSpellbookRows(_hero);
+            if (pathRows != null)
+            {
+                foreach (string[] path in pathRows)
+                {
+                    if (path != null && path.Length == 2 && !string.IsNullOrEmpty(path[1]))
+                    {
+                        rows.Add(new SotorStatItemVM(path[0], path[1]));
+                    }
+                }
             }
 
             AddSpellModifierPerkRows(rows, windsIcon);
@@ -226,10 +275,13 @@ namespace SOTOR
                 rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_mind_control"), mcPct + "%"));
             }
             string necroTitle = SotorLores.TitleFor(SotorLores.LoreOfNecromancy);
-            if (loreTitles.Contains(necroTitle))
+
+            bool lich = SotorMythicHooks.IsLich(_hero);
+            if (loreTitles.Contains(necroTitle) || lich)
             {
                 int levelsAboveEntry = (int)GetStagedCastingLevel() - (int)SpellCastingLevel.Entry;
                 int reductionPct = levelsAboveEntry > 0 ? levelsAboveEntry * 20 : 0;
+                if (lich) reductionPct = Math.Max(reductionPct, (int)Math.Round(SotorMythicHooks.LichSkeletonAddBack * 100f));
                 rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_skeleton_weight"),
                     reductionPct > 0 ? "-" + reductionPct + "%" : "0%"));
             }
@@ -251,16 +303,19 @@ namespace SOTOR
 
             if (AbilitySystem.SotorPerks.OverCaster != null && IsPerkSelected(AbilitySystem.SotorPerks.OverCaster))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_spell_winds_cost"), "+30%", windsIcon));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_spell_winds_cost"),
+                    "+" + PerkText(AbilitySystem.SotorPerkValues.OvercasterWindsCostId) + "%", windsIcon));
             }
             else if (AbilitySystem.SotorPerks.EfficientSpellCaster != null && IsPerkSelected(AbilitySystem.SotorPerks.EfficientSpellCaster))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_spell_winds_cost"), "-30%", windsIcon));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_spell_winds_cost"),
+                    "-" + PerkText(AbilitySystem.SotorPerkValues.EfficientWindsCostId) + "%", windsIcon));
             }
 
             if (AbilitySystem.SotorPerks.Dampener != null && IsPerkSelected(AbilitySystem.SotorPerks.Dampener))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_ward_save"), "5%"));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_ward_save"),
+                    PerkText(AbilitySystem.SotorPerkValues.DampenerWardSaveId) + "%"));
             }
         }
 
@@ -273,19 +328,24 @@ namespace SOTOR
 
             if (AbilitySystem.SotorPerks.Selfish != null && IsPerkSelected(AbilitySystem.SotorPerks.Selfish))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_self_damage"), "-90%"));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_self_damage"),
+                    "-" + PerkText(AbilitySystem.SotorPerkValues.SelfishSelfDamageReductionId) + "%"));
             }
 
             if (AbilitySystem.SotorPerks.WellControlled != null && IsPerkSelected(AbilitySystem.SotorPerks.WellControlled))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_friendly_damage"), "-30%"));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_friendly_damage"),
+                    "-" + PerkText(AbilitySystem.SotorPerkValues.WellControlledFriendlyDamageReductionId) + "%"));
             }
 
             if (AbilitySystem.SotorPerks.Catalyst != null && IsPerkSelected(AbilitySystem.SotorPerks.Catalyst))
             {
-                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_catalyst"), "+5 / item", windsIcon));
+                rows.Add(new SotorStatItemVM(SotorText.Rendered("sotor_sb_lbl_catalyst"),
+                    "+" + PerkText(AbilitySystem.SotorPerkValues.CatalystWindsPerItemId) + " / item", windsIcon));
             }
         }
+
+        private static string PerkText(string valueId) => AbilitySystem.SotorPerkValues.Text(valueId);
 
         private void BuildPerks()
         {
@@ -331,7 +391,6 @@ namespace SOTOR
                     IsPreviousPerkSelected);
 
                 vm.PerkId = "SPPerks\\" + perk.StringId.Replace("Sotor", "");
-                DiagnoseSprite(vm.PerkId);
                 _perks.Add(vm);
             }
         }
@@ -490,7 +549,8 @@ namespace SOTOR
             UnspentFocus = Math.Max(0, dev.UnspentFocusPoints - _pendingFocus);
             AttributeValue = _hero.GetAttributeValue(DefaultCharacterAttributes.Intelligence);
             UnspentAttribute = dev.UnspentAttributePoints;
-            CastingLevelText = SotorSpellcraftHelper.GetCastingLevel(_hero).ToString();
+            CastingLevelText = SotorPowers.IsMythic(_hero) ? SotorText.Rendered("sotor_myth_level_mythic")
+                                                           : SotorSpellcraftHelper.GetCastingLevel(_hero).ToString();
 
             try
             {

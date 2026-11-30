@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <BannerlordDir Condition="'$(BannerlordDir)'==''">C:\Program Files (x86)\Steam\steamapps\common\Mount &amp; Blade II Bannerlord</BannerlordDir>
-    <Bannerlord1315Dir Condition="'$(Bannerlord1315Dir)'==''">$(BannerlordDir)</Bannerlord1315Dir>
-    <Bannerlord145Dir Condition="'$(Bannerlord145Dir)'==''">$(BannerlordDir)</Bannerlord145Dir>
+    <OlderGameDir Condition="'$(OlderGameDir)'==''">$(MSBuildThisFileDirectory)..\..\_bannerlord_bin_backup</OlderGameDir>
   </PropertyGroup>
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
@@ -18,6 +17,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);_tor_decompile_ref\**;tools\**</DefaultItemExcludes>
 
     <DefineConstants Condition="'$(GameVersion)'=='1315'">$(DefineConstants);BL13</DefineConstants>
+    <DefineConstants Condition="'$(GameVersion)'=='148' Or '$(GameVersion)'=='145'">$(DefineConstants);BL14</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -25,6 +25,7 @@
     <NativeBin>$(BannerlordDir)\Modules\Native\bin\Win64_Shipping_Client</NativeBin>
     <SandBoxBin>$(BannerlordDir)\Modules\SandBox\bin\Win64_Shipping_Client</SandBoxBin>
     <HarmonyBin>$(BannerlordDir)\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client</HarmonyBin>
+
     <UiExtenderBin>$(BannerlordDir)\Modules\Bannerlord.UIExtenderEx\bin\Win64_Shipping_Client</UiExtenderBin>
     <McmBin>$(BannerlordDir)\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client</McmBin>
     <NavalBin>$(BannerlordDir)\Modules\NavalDLC\bin\Win64_Shipping_Client</NavalBin>
@@ -33,24 +34,35 @@
   <PropertyGroup Condition="'$(GameVersion)'=='1315'">
 
     <OutputPath>bin\Win64_Shipping_Client_bl13\</OutputPath>
-    <GameBin>$(Bannerlord1315Dir)\GameBin</GameBin>
-    <NativeBin>$(Bannerlord1315Dir)\NativeBin</NativeBin>
-    <SandBoxBin>$(Bannerlord1315Dir)\SandBoxBin</SandBoxBin>
-    <HarmonyBin>$(Bannerlord1315Dir)\HarmonyBin</HarmonyBin>
-    <UiExtenderBin>$(Bannerlord1315Dir)\UiExtenderBin</UiExtenderBin>
-    <McmBin>$(Bannerlord1315Dir)\McmBin</McmBin>
-    <NavalBin>$(Bannerlord1315Dir)\NavalBin</NavalBin>
+    <GameBin>$(OlderGameDir)\1.3.15\GameBin</GameBin>
+    <NativeBin>$(OlderGameDir)\1.3.15\NativeBin</NativeBin>
+    <SandBoxBin>$(OlderGameDir)\1.3.15\SandBoxBin</SandBoxBin>
+    <HarmonyBin>$(OlderGameDir)\1.3.15\HarmonyBin</HarmonyBin>
+    <UiExtenderBin>$(OlderGameDir)\1.3.15\UiExtenderBin</UiExtenderBin>
+    <McmBin>$(OlderGameDir)\1.3.15\McmBin</McmBin>
+    <NavalBin>$(OlderGameDir)\1.3.15\NavalBin</NavalBin>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GameVersion)'=='148'">
+    <OutputPath>bin\Win64_Shipping_Client_bl14\</OutputPath>
+    <GameBin>$(OlderGameDir)\1.4.8\GameBin</GameBin>
+    <NativeBin>$(OlderGameDir)\1.4.8\NativeBin</NativeBin>
+    <SandBoxBin>$(OlderGameDir)\1.4.8\SandBoxBin</SandBoxBin>
+    <HarmonyBin>$(OlderGameDir)\1.4.8\HarmonyBin</HarmonyBin>
+    <UiExtenderBin>$(OlderGameDir)\1.4.8\UiExtenderBin</UiExtenderBin>
+    <McmBin>$(OlderGameDir)\1.4.8\McmBin</McmBin>
+    <NavalBin>$(OlderGameDir)\1.4.8\NavalBin</NavalBin>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(GameVersion)'=='145'">
     <OutputPath>bin\Win64_Shipping_Client_145\</OutputPath>
-    <GameBin>$(Bannerlord145Dir)\GameBin</GameBin>
-    <NativeBin>$(Bannerlord145Dir)\NativeBin</NativeBin>
-    <SandBoxBin>$(Bannerlord145Dir)\SandBoxBin</SandBoxBin>
-    <HarmonyBin>$(Bannerlord145Dir)\HarmonyBin</HarmonyBin>
-    <UiExtenderBin>$(Bannerlord145Dir)\UiExtenderBin</UiExtenderBin>
-    <McmBin>$(Bannerlord145Dir)\McmBin</McmBin>
-    <NavalBin>$(Bannerlord145Dir)\NavalBin</NavalBin>
+    <GameBin>$(OlderGameDir)\1.4.5\GameBin</GameBin>
+    <NativeBin>$(OlderGameDir)\1.4.5\NativeBin</NativeBin>
+    <SandBoxBin>$(OlderGameDir)\1.4.5\SandBoxBin</SandBoxBin>
+    <HarmonyBin>$(OlderGameDir)\1.4.5\HarmonyBin</HarmonyBin>
+    <UiExtenderBin>$(OlderGameDir)\1.4.5\UiExtenderBin</UiExtenderBin>
+    <McmBin>$(OlderGameDir)\1.4.5\McmBin</McmBin>
+    <NavalBin>$(OlderGameDir)\1.4.5\NavalBin</NavalBin>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(EditorBuild)'=='true'">

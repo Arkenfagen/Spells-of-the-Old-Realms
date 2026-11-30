@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+
+  <NPCCharacter id="sotor_spirit_host" default_group="Infantry" level="21" name="{=sotor_troop_sotor_spirit_host}Spirit Host" occupation="Soldier" culture="Culture.sotor_skeleton" is_basic_troop="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="120" />
+      <skill id="Riding" value="120" />
+      <skill id="OneHanded" value="120" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="120" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_cairn_wraith" />
+      <upgrade_target id="NPCCharacter.sotor_hex_wraith" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_spirit_host_sickle" />
+        <equipment slot="Head" id="Item.sotor_spirit_host_head" />
+        <equipment slot="Body" id="Item.sotor_spirit_host_body" />
+        <equipment slot="Gloves" id="Item.sotor_spirit_host_hands" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_cairn_wraith" default_group="Infantry" level="30" name="{=sotor_troop_sotor_cairn_wraith}Cairn Wraith" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="180" />
+      <skill id="Polearm" value="180" />
+      <skill id="Bow" value="180" />
+      <skill id="Crossbow" value="180" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_crypt_wraith" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_001" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_001" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_004" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_002" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_002" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_002" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_006" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_003" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_crypt_wraith" default_group="Infantry" level="36" name="{=sotor_troop_sotor_crypt_wraith}Crypt Wraith" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="210" />
+      <skill id="Riding" value="210" />
+      <skill id="OneHanded" value="210" />
+      <skill id="TwoHanded" value="210" />
+      <skill id="Polearm" value="210" />
+      <skill id="Bow" value="210" />
+      <skill id="Crossbow" value="210" />
+      <skill id="Throwing" value="210" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vampiric_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_005" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vampiric_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_002" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_003" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_002" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_004" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vampiric_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_003" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_002" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_001" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_hex_wraith" default_group="Cavalry" level="30" name="{=sotor_troop_sotor_hex_wraith}Hex Wraith" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="180" />
+      <skill id="Polearm" value="180" />
+      <skill id="Bow" value="180" />
+      <skill id="Crossbow" value="180" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_hell_wraith" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_001" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_001" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_002" />
+        <equipment slot="Horse" id="Item.sotor_spectral_steed_001" />
+        <equipment slot="HorseHarness" id="Item.sotor_spectral_steed_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_004" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_002" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_001" />
+        <equipment slot="Horse" id="Item.sotor_spectral_steed_002" />
+        <equipment slot="HorseHarness" id="Item.sotor_spectral_steed_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_raven_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_006" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_003" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_002" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_002" />
+        <equipment slot="Horse" id="Item.sotor_spectral_steed_003" />
+        <equipment slot="HorseHarness" id="Item.sotor_spectral_steed_harness" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="sotor_hell_wraith" default_group="Cavalry" level="36" name="{=sotor_troop_sotor_hell_wraith}Hell Wraith" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="210" />
+      <skill id="Riding" value="210" />
+      <skill id="OneHanded" value="210" />
+      <skill id="TwoHanded" value="210" />
+      <skill id="Polearm" value="210" />
+      <skill id="Bow" value="210" />
+      <skill id="Crossbow" value="210" />
+      <skill id="Throwing" value="210" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vampiric_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_002" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_001" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_003" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+        <equipment slot="Horse" id="Item.sotor_spectral_steed_001" />
+        <equipment slot="HorseHarness" id="Item.sotor_spectral_steed_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vampiric_scythe" />
+        <equipment slot="Head" id="Item.sotor_cairn_wraith_head_003" />
+        <equipment slot="Body" id="Item.sotor_cairn_wraith_body_003" />
+        <equipment slot="Gloves" id="Item.sotor_cairn_wraith_hands" />
+        <equipment slot="Leg" id="Item.sotor_cairn_wraith_rags_001" />
+        <equipment slot="Cape" id="Item.sotor_cairn_wraith_mantle_003" />
+        <equipment slot="Horse" id="Item.sotor_spectral_steed_003" />
+        <equipment slot="HorseHarness" id="Item.sotor_spectral_steed_harness" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_wight_king" default_group="Infantry" level="41" name="{=sotor_troop_sotor_wight_king}Wight King" occupation="Soldier" culture="Culture.sotor_skeleton" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="250" />
+      <skill id="Riding" value="200" />
+      <skill id="OneHanded" value="250" />
+      <skill id="TwoHanded" value="250" />
+      <skill id="Polearm" value="250" />
+      <skill id="Bow" value="250" />
+      <skill id="Crossbow" value="250" />
+      <skill id="Throwing" value="250" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_005" />
+        <equipment slot="Item1" id="Item.sotor_vc_weapon_shield_vampire_007" />
+        <equipment slot="Head" id="Item.sotor_wight_king_helm" />
+        <equipment slot="Body" id="Item.sotor_wight_king_armour" />
+        <equipment slot="Gloves" id="Item.sotor_wight_king_bracers" />
+        <equipment slot="Leg" id="Item.sotor_wight_king_boots" />
+        <equipment slot="Cape" id="Item.sotor_wight_king_pauldrons" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_vampire_008" />
+        <equipment slot="Item1" id="Item.sotor_vc_weapon_shield_vampire_007" />
+        <equipment slot="Head" id="Item.sotor_wight_king_helm" />
+        <equipment slot="Body" id="Item.sotor_wight_king_armour" />
+        <equipment slot="Gloves" id="Item.sotor_wight_king_bracers" />
+        <equipment slot="Leg" id="Item.sotor_wight_king_boots" />
+        <equipment slot="Cape" id="Item.sotor_wight_king_pauldrons" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

@@ -56,6 +56,7 @@
     </skills>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.sotor_skeleton_warrior" />
+      <upgrade_target id="NPCCharacter.sotor_skeleton_archer" />
     </upgrade_targets>
     <Equipments>
       <EquipmentRoster>
@@ -176,6 +177,212 @@
         <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
         <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
         <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_003" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_skeleton_archer" default_group="Ranged" level="11" name="{=sotor_troop_sotor_skeleton_archer}Skeleton Archer" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="60" />
+      <skill id="Riding" value="60" />
+      <skill id="OneHanded" value="60" />
+      <skill id="TwoHanded" value="60" />
+      <skill id="Polearm" value="60" />
+      <skill id="Bow" value="60" />
+      <skill id="Crossbow" value="60" />
+      <skill id="Throwing" value="60" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_crypt_archer" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_002" />
+        <equipment slot="Item1" id="Item.hunting_bow" />
+        <equipment slot="Item2" id="Item.default_arrows" />
+        <equipment slot="Item3" id="Item.default_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_001" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_003" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_007" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_005" />
+        <equipment slot="Item1" id="Item.mountain_hunting_bow" />
+        <equipment slot="Item2" id="Item.default_arrows" />
+        <equipment slot="Item3" id="Item.default_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_004" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_004" />
+        <equipment slot="Item1" id="Item.hunting_bow" />
+        <equipment slot="Item2" id="Item.default_arrows" />
+        <equipment slot="Item3" id="Item.default_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_003" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_003" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_002" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_crypt_archer" default_group="Ranged" level="16" name="{=sotor_troop_sotor_crypt_archer}Crypt Archer" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="90" />
+      <skill id="Riding" value="90" />
+      <skill id="OneHanded" value="90" />
+      <skill id="TwoHanded" value="90" />
+      <skill id="Polearm" value="90" />
+      <skill id="Bow" value="90" />
+      <skill id="Crossbow" value="90" />
+      <skill id="Throwing" value="90" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_grave_guard_archer" />
+      <upgrade_target id="NPCCharacter.sotor_skeleton_horse_archer" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_002" />
+        <equipment slot="Item1" id="Item.lowland_longbow" />
+        <equipment slot="Item2" id="Item.vlandic_arrows" />
+        <equipment slot="Item3" id="Item.vlandic_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_005" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_003" />
+        <equipment slot="Item1" id="Item.tribal_bow" />
+        <equipment slot="Item2" id="Item.vlandic_arrows" />
+        <equipment slot="Item3" id="Item.vlandic_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_001" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_002" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_003" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_002" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_mace_skeleton_004" />
+        <equipment slot="Item1" id="Item.lowland_longbow" />
+        <equipment slot="Item2" id="Item.vlandic_arrows" />
+        <equipment slot="Item3" id="Item.vlandic_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_003" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_005" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_grave_guard_archer" default_group="Ranged" level="21" name="{=sotor_troop_sotor_grave_guard_archer}Grave Guard Archer" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="120" />
+      <skill id="Riding" value="120" />
+      <skill id="OneHanded" value="120" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="120" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_grave_marksman" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_002" />
+        <equipment slot="Item1" id="Item.woodland_yew_bow" />
+        <equipment slot="Item2" id="Item.barbed_arrows" />
+        <equipment slot="Item3" id="Item.barbed_arrows" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_001" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_003" />
+        <equipment slot="Item1" id="Item.woodland_yew_bow" />
+        <equipment slot="Item2" id="Item.barbed_arrows" />
+        <equipment slot="Item3" id="Item.barbed_arrows" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_002" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_002" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_001" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_mace_skeleton_004" />
+        <equipment slot="Item1" id="Item.woodland_yew_bow" />
+        <equipment slot="Item2" id="Item.barbed_arrows" />
+        <equipment slot="Item3" id="Item.barbed_arrows" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_003" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_003" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_003" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_002" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_grave_marksman" default_group="Ranged" level="31" name="{=sotor_troop_sotor_grave_marksman}Grave Marksman" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="180" />
+      <skill id="Polearm" value="180" />
+      <skill id="Bow" value="180" />
+      <skill id="Crossbow" value="180" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_long_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_002" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_002" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_long_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_001" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_003" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_long_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_003" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_001" />
       </EquipmentRoster>
     </Equipments>
   </NPCCharacter>
@@ -514,6 +721,164 @@
         <equipment slot="Cape" id="Item.sotor_hell_knight_pauldron_001" />
         <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
         <equipment slot="HorseHarness" id="Item.sotor_vc_mountarmor_horsearmor_black_knight_001" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_skeleton_horse_archer" default_group="HorseArcher" level="21" name="{=sotor_troop_sotor_skeleton_horse_archer}Crypt Horse Archer" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="120" />
+      <skill id="Riding" value="120" />
+      <skill id="OneHanded" value="120" />
+      <skill id="TwoHanded" value="120" />
+      <skill id="Polearm" value="120" />
+      <skill id="Bow" value="120" />
+      <skill id="Crossbow" value="120" />
+      <skill id="Throwing" value="120" />
+    </skills>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sotor_grave_horse_archer" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_002" />
+        <equipment slot="Item1" id="Item.steppe_heavy_bow" />
+        <equipment slot="Item2" id="Item.steppe_arrows" />
+        <equipment slot="Item3" id="Item.steppe_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_003" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
+        <equipment slot="HorseHarness" id="Item.light_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_skeleton_003" />
+        <equipment slot="Item1" id="Item.composite_steppe_bow" />
+        <equipment slot="Item2" id="Item.steppe_arrows" />
+        <equipment slot="Item3" id="Item.steppe_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_001" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_002" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_003" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_002" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_002" />
+        <equipment slot="HorseHarness" id="Item.light_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_mace_skeleton_004" />
+        <equipment slot="Item1" id="Item.steppe_heavy_bow" />
+        <equipment slot="Item2" id="Item.steppe_arrows" />
+        <equipment slot="Item3" id="Item.steppe_arrows" />
+        <equipment slot="Head" id="Item.sotor_skeleton_warrior_helmet_002" />
+        <equipment slot="Body" id="Item.sotor_skeleton_warrior_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_003" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_005" />
+        <equipment slot="Cape" id="Item.sotor_skeleton_warrior_shoulder_001" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
+        <equipment slot="HorseHarness" id="Item.light_harness" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_grave_horse_archer" default_group="HorseArcher" level="31" name="{=sotor_troop_sotor_grave_horse_archer}Grave Horse Archer" occupation="Soldier" culture="Culture.sotor_skeleton">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="Athletics" value="180" />
+      <skill id="Riding" value="180" />
+      <skill id="OneHanded" value="180" />
+      <skill id="TwoHanded" value="180" />
+      <skill id="Polearm" value="180" />
+      <skill id="Bow" value="180" />
+      <skill id="Crossbow" value="180" />
+      <skill id="Throwing" value="180" />
+    </skills>
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_002" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_002" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
+        <equipment slot="HorseHarness" id="Item.northern_noble_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_001" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_002" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_003" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_002" />
+        <equipment slot="HorseHarness" id="Item.northern_noble_harness" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_vc_weapon_sword_grave_guard_001" />
+        <equipment slot="Item1" id="Item.noble_bow" />
+        <equipment slot="Item2" id="Item.bodkin_arrows_a" />
+        <equipment slot="Item3" id="Item.bodkin_arrows_a" />
+        <equipment slot="Head" id="Item.sotor_grave_guard_helm_003" />
+        <equipment slot="Body" id="Item.sotor_grave_guard_armor_001" />
+        <equipment slot="Gloves" id="Item.sotor_skeleton_warrior_bracers_001" />
+        <equipment slot="Leg" id="Item.sotor_skeleton_warrior_boots_001" />
+        <equipment slot="Cape" id="Item.sotor_grave_guard_shoulder_001" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
+        <equipment slot="HorseHarness" id="Item.northern_noble_harness" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_skeleton_musician" default_group="Infantry" level="1" name="{=sotor_troop_sotor_skeleton_musician}Skeleton Musician" occupation="Musician" culture="Culture.sotor_skeleton" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.villager_empire" /></face>
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_d_hscarf" />
+        <equipment slot="Body" id="Item.aserai_civil_d" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Head" id="Item.aserai_civil_c_head" />
+        <equipment slot="Body" id="Item.aserai_civil_b" />
+        <equipment slot="Leg" id="Item.wrapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.aserai_civil_a" />
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Leg" id="Item.strapped_leather_boots" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.eastern_silk_clothing" />
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Leg" id="Item.strapped_shoes" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.aserai_civil_a" />
+        <equipment slot="Head" id="Item.desert_headdress" />
+        <equipment slot="Leg" id="Item.strapped_leather_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="sotor_skeleton_dancer" default_group="Infantry" level="1" name="{=sotor_troop_sotor_skeleton_dancer}Skeleton Dancer" is_female="true" occupation="Townsfolk" culture="Culture.sotor_skeleton" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.townswoman_aserai" /></face>
+    <Equipments>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.sotor_dancer_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
+      </EquipmentRoster>
+      <EquipmentRoster>
+        <equipment slot="Body" id="Item.sotor_dancer_dress" />
+        <equipment slot="Leg" id="Item.ladys_shoe" />
       </EquipmentRoster>
     </Equipments>
   </NPCCharacter>

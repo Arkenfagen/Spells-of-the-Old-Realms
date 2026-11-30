@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+
+  <Item id="sotor_chaos_head_hat_chaos_cultist_003" name="{=sotor_item_sotor_chaos_head_hat_chaos_cultist_003}Doomweaver's Cowl" mesh="chs_cultist_hat_003" weight="0.9" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2500">
+    <ItemComponent>
+      <Armor head_armor="24" hair_cover_type="type2" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_chaos_body_robe_cultist_001" name="{=sotor_item_sotor_chaos_body_robe_cultist_001}Doomweaver's Robe" mesh="chs_cultist_robe_001" weight="2" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="5500">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" modifier_group="cloth" material_type="Cloth" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_doomweaver_neckguard" name="{=sotor_item_sotor_doomweaver_neckguard}Doomweaver's Neckguard" mesh="khuzait_leather_shoulder_b_b" weight="1" appearance="4" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="3000">
+    <ItemComponent>
+      <Armor body_armor="10" arm_armor="5" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_doomweaver_gloves" name="{=sotor_item_sotor_doomweaver_gloves}Doomweaver's Gloves" mesh="empire_master_engineer_001_gloves" weight="0.5" appearance="2" Type="HandArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="hand_armor" value="3000">
+    <ItemComponent>
+      <Armor arm_armor="14" modifier_group="leather" material_type="Leather" covers_hands="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_doomweaver_boots" name="{=sotor_item_sotor_doomweaver_boots}Doomweaver's Boots" mesh="empire_master_engineer_001_boots" weight="1" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="3600">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+
+  <CraftedItem id="sotor_vc_weapon_staff_nm_002" name="{=sotor_item_sotor_vc_weapon_staff_nm_002}Doomweaver's Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="12000">
+    <Pieces>
+      <Piece id="sotor_magic_orb_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_nm_staff_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+</Items>

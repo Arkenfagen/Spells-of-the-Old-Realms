@@ -20,9 +20,9 @@ namespace SOTOR
 
         public static int HudMode = 0;
 
-        public static bool EnableArcaneConduit = true;
-
         public static bool EnableSpellDamageLog = true;
+
+        public static bool EnableDeveloperCommands = false;
 
         public static bool EnableWindsOnMagicKill = false;
         public static float WindsOnMagicKillAmount = 0f;
@@ -67,12 +67,24 @@ namespace SOTOR
         public static bool SpellbookRequiresMasters = true;
         public static bool SpellbookPurchasesLocked => SpellbookRequiresMasters && EnableRivalCasters;
 
+        public static readonly System.Collections.Generic.Dictionary<string, int> LorePrices =
+            new System.Collections.Generic.Dictionary<string, int>();
+        public static readonly System.Collections.Generic.Dictionary<int, int> SpellTierPrices =
+            new System.Collections.Generic.Dictionary<int, int>();
+
+        public static bool TeachRefuseSmallerClans = true;
+        public static bool TeachRefuseWeakerCasters = true;
+
+        public static bool TeachFriendsOverlookRank = true;
+        public static int TeachFriendshipRelation = 51;
+
         public static bool SpellsSpareCivilians = false;
 
         public static bool EnableSpellGore = true;
         public static float SpellGoreGibScale = 1.0f;
 
-        public static float SpellGoreShatterScale = 1.3f;
+        public const float SkeletonShatterBoost = 1.3f;
+        public static float SpellGoreShatterScale = SkeletonShatterBoost;
 
         public static int SpellGoreAtOnce = 12;
 
@@ -98,7 +110,23 @@ namespace SOTOR
 
         public static bool RivalIncludeMinorFactions = true;
 
-        public static int RivalRaiseDeadPartyCapPercent = 50;
+        public static int RivalRaiseDeadPartyCapPercent = 100;
+
+        public static bool RestlessDeadKillPlayer = true;
+
+        public static bool NecromancerLordsKillPlayer = false;
+
+        public static bool EnableRestlessDead = true;
+
+        public static int RestlessDeadRisePercent = 40;
+
+        public static bool RestlessDeadCrypts = true;
+
+        public static int RestlessDeadMaxBand = 300;
+
+        public static int RestlessDeadMaxBands = 100;
+
+        public static int RogueNecromancerAt = 100;
 
         public static bool RivalStrongTraditionRelations = false;
 
@@ -197,6 +225,9 @@ namespace SOTOR
             {
                 case "UseThrownAmberSpear":
                     if (bool.TryParse(val, out var b)) UseThrownAmberSpear = b;
+                    break;
+                case "EnableDeveloperCommands":
+                    if (bool.TryParse(val, out var dev)) EnableDeveloperCommands = dev;
                     break;
                 case "JavelinAttackStateTest":
                     if (int.TryParse(val, out var n)) JavelinAttackStateTest = n;

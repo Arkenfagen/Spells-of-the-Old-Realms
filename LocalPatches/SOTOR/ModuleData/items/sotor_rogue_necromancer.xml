@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Items>
+  <Item id="sotor_necromancer_hood" name="{=sotor_item_sotor_necromancer_hood}Necromancer Hood" mesh="necromancer_hood" weight="0.5" appearance="2" Type="HeadArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="head_armor" value="2800">
+    <ItemComponent>
+      <Armor head_armor="24" modifier_group="cloth" material_type="Cloth" hair_cover_type="all" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_necromancer_robe" name="{=sotor_item_sotor_necromancer_robe}Necromancer's Robes" mesh="vc_necromancer_body" weight="1.4" appearance="2" Type="BodyArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="body_armor" value="5600">
+    <ItemComponent>
+      <Armor body_armor="30" leg_armor="12" arm_armor="10" covers_body="true" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_necromancer_shoulders" name="{=sotor_item_sotor_necromancer_shoulders}Necromancer Shoulders" mesh="necromancer_shoulders" weight="1.2" appearance="2" Type="Cape" is_merchandise="false" culture="Culture.neutral_culture" value="5950">
+    <ItemComponent>
+      <Armor body_armor="10" arm_armor="5" modifier_group="leather" material_type="Leather" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <Item id="sotor_necromancer_boots" name="{=sotor_item_sotor_necromancer_boots}Necromancer Boots" mesh="vc_necromancer_boots" weight="0.7" appearance="2" Type="LegArmor" is_merchandise="false" culture="Culture.neutral_culture" subtype="leg_armor" value="3600">
+    <ItemComponent>
+      <Armor leg_armor="20" modifier_group="leather" material_type="Leather" covers_legs="true" />
+    </ItemComponent>
+    <Flags Civilian="true" />
+  </Item>
+  <CraftedItem id="sotor_necromancer_staff" name="{=sotor_item_sotor_necromancer_staff}Necromancer Staff" crafting_template="sotor_tor_staff_template" is_merchandise="false" culture="Culture.neutral_culture" value="5000">
+    <Pieces>
+      <Piece id="sotor_nm_staff_001_head" Type="Blade" scale_factor="100" />
+      <Piece id="sotor_nm_staff_001_handle" Type="Handle" scale_factor="100" />
+    </Pieces>
+  </CraftedItem>
+</Items>

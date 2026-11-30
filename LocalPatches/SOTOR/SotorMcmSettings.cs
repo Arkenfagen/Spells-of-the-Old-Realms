@@ -38,6 +38,18 @@ namespace SOTOR
         private const string GrpRivalPolitics =
             "{=sotor_mcm_grp_rival}Rival Wizards/{=sotor_mcm_grp_rival_politics}Tradition Politics";
 
+        private const string GroupLearning = "{=sotor_mcm_grp_learning}Learning Magic";
+        private const string GrpLorePrices =
+            "{=sotor_mcm_grp_learning}Learning Magic/{=sotor_mcm_grp_lore_prices}Lore Prices";
+        private const string GrpSpellPrices =
+            "{=sotor_mcm_grp_learning}Learning Magic/{=sotor_mcm_grp_spell_prices}Spell Prices";
+        private const string GrpMasters =
+            "{=sotor_mcm_grp_learning}Learning Magic/{=sotor_mcm_grp_masters}Masters";
+
+        private const string GroupUndead = "{=sotor_mcm_grp_undead}Necromancy and Undead";
+        private const string GrpRestless =
+            "{=sotor_mcm_grp_undead}Necromancy and Undead/{=sotor_mcm_grp_restless}Restless Dead";
+
         [SettingPropertyDropdown("{=sotor_mcm_hud_mode}Battle spell HUD", Order = 1, RequireRestart = false,
             HintText = "{=sotor_mcm_hud_mode_hint}When to show the bottom left spell and Winds of Magic panel in battle.")]
         [SettingPropertyGroup(GroupFeatures, GroupOrder = 0)]
@@ -71,9 +83,9 @@ namespace SOTOR
 
         [SettingPropertyBool(
             "{=sotor_mcm_skeleton_armies}Skeleton Armies",
-            Order = 6, RequireRestart = false,
+            Order = 0, RequireRestart = false,
             HintText = "{=sotor_mcm_skeleton_armies_hint}Enables the resurrection of fallen enemies as skeletons after victorious battles.")]
-        [SettingPropertyGroup(GroupFeatures, GroupOrder = 0)]
+        [SettingPropertyGroup(GroupUndead, GroupOrder = 7)]
         public bool EnableSkeletonArmies { get; set; } = true;
 
         [SettingPropertyBool(
@@ -103,13 +115,6 @@ namespace SOTOR
             HintText = "{=sotor_mcm_battle_regen_hint}Recharges Winds of Magic for yourself, allies, and enemies while you are in a battle or town scene. Recharge rate depends on derived stats. Only works if you have a real time mod like Time Pass enabled.")]
         [SettingPropertyGroup(GroupFeatures, GroupOrder = 0)]
         public bool EnableBattleWindsRegen { get; set; } = false;
-
-        [SettingPropertyBool(
-            "{=sotor_mcm_arcane_conduit}Arcane Conduit",
-            Order = 4, RequireRestart = false,
-            HintText = "{=sotor_mcm_arcane_conduit_hint}Lets casters channel to recharge Winds of Magic, at the cost of being sluggish and vulnerable while they do. Higher caster levels reduce the drawbacks. Affects enemy and companion wizards too.")]
-        [SettingPropertyGroup(GroupFeatures, GroupOrder = 0)]
-        public bool EnableArcaneConduit { get; set; } = true;
 
         [SettingPropertyDropdown("{=sotor_mcm_spellcraft_attr}Spellcraft Attribute", Order = 0, RequireRestart = true,
             HintText = "{=sotor_mcm_spellcraft_attr_hint}Which attribute governs the Spellcraft skill's learning rate. Takes effect after a restart. Default Intelligence.")]
@@ -207,17 +212,10 @@ namespace SOTOR
 
         [SettingPropertyFloatingInteger(
             "{=sotor_mcm_gore_gib}Body explosion chance",
-            0f, 200f, "0\\%", Order = 2, RequireRestart = false,
-            HintText = "{=sotor_mcm_gore_gib_hint}Scales how often a spell kill bursts a body apart. 100% is the default rate, 0% turns it off.")]
+            0f, 5f, "0.0x", Order = 2, RequireRestart = false,
+            HintText = "{=sotor_mcm_gore_gib_mult_hint}How often a spell kill bursts a body. 1x is normal, 2x is double, 0 is off.")]
         [SettingPropertyGroup(GroupGore, GroupOrder = 2)]
-        public float SpellGoreGibPercent { get; set; } = 100f;
-
-        [SettingPropertyFloatingInteger(
-            "{=sotor_mcm_gore_shatter}Skeleton shatter chance",
-            0f, 200f, "0\\%", Order = 3, RequireRestart = false,
-            HintText = "{=sotor_mcm_gore_shatter_hint}Scales how often a spell kill scatters skeletons into bones. 130% is the default rate, 0% turns it off.")]
-        [SettingPropertyGroup(GroupGore, GroupOrder = 2)]
-        public float SpellGoreShatterPercent { get; set; } = 130f;
+        public float SpellGoreGibMultiplier { get; set; } = 1f;
 
         [SettingPropertyBool(
             "{=sotor_mcm_ship_dmg}Spells Damage Ships",
@@ -300,31 +298,138 @@ namespace SOTOR
             "{=sotor_mcm_rival_casters}Enable Rival Wizards",
             Order = 0, RequireRestart = true,
             HintText = "{=sotor_mcm_rival_casters_hint}Fills the world with wizard lords who cast in battle. Each clan's tradition is fixed for the campaign. Off stops them casting.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public bool EnableRivalCasters
         {
             get => _enableRivalCasters;
-            set { _enableRivalCasters = value; OnPropertyChanged(); CapturePending(); }
+            set { _enableRivalCasters = value; OnPropertyChanged(); }
         }
 
         private bool _enableRivalCasters;
 
         [SettingPropertyBool(
             "{=sotor_mcm_spellbook_masters}Only Learn Magic From Masters",
-            Order = 1, RequireRestart = false,
+            Order = 0, RequireRestart = false,
             HintText = "{=sotor_mcm_spellbook_masters_hint}The spellbook screen no longer sells anything beyond Minor Magic. Seek out wizard lords and learn from them instead. Does nothing while Rival Wizards is off.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupLearning, GroupOrder = 5)]
         public bool SpellbookRequiresMasters
         {
             get => _spellbookRequiresMasters;
-            set { _spellbookRequiresMasters = value; OnPropertyChanged(); CapturePending(); }
+            set { _spellbookRequiresMasters = value; OnPropertyChanged(); }
         }
 
         private bool _spellbookRequiresMasters = true;
 
+        private static int LoreDefault(string loreId) =>
+            AbilitySystem.SotorLores.Prices.TryGetValue(loreId, out var p) ? p : 0;
+
+        private const int LorePriceMax = 500000;
+        private const string LorePriceHint =
+            "{=sotor_mcm_lore_price_hint}Gold to unlock this lore in the spellbook.";
+
+        [SettingPropertyInteger("{=sotor_lore_title_minormagic}Minor Magic", 0, LorePriceMax, "0", Order = 0,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceMinorMagic { get; set; } = LoreDefault(AbilitySystem.SotorLores.MinorMagic);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreoflight}Lore of Light", 0, LorePriceMax, "0", Order = 1,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceLight { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfLight);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreoflife}Lore of Life", 0, LorePriceMax, "0", Order = 2,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceLife { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfLife);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreofheavens}Lore of Heavens", 0, LorePriceMax, "0", Order = 3,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceHeavens { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfHeavens);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreofbeasts}Lore of Beasts", 0, LorePriceMax, "0", Order = 4,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceBeasts { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfBeasts);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreoffire}Lore of Fire", 0, LorePriceMax, "0", Order = 5,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceFire { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfFire);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreofmetal}Lore of Metal", 0, LorePriceMax, "0", Order = 6,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceMetal { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfMetal);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreofdeath}Lore of Death", 0, LorePriceMax, "0", Order = 7,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceDeath { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfDeath);
+
+        [SettingPropertyInteger("{=sotor_lore_title_loreofnecromancy}Lore of Necromancy", 0, LorePriceMax, "0", Order = 8,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceNecromancy { get; set; } = LoreDefault(AbilitySystem.SotorLores.LoreOfNecromancy);
+
+        [SettingPropertyInteger("{=sotor_lore_title_darkmagic}Dark Magic", 0, LorePriceMax, "0", Order = 9,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceDark { get; set; } = LoreDefault(AbilitySystem.SotorLores.DarkMagic);
+
+        [SettingPropertyInteger("{=sotor_lore_title_highmagic}High Magic", 0, LorePriceMax, "0", Order = 10,
+            RequireRestart = false, HintText = LorePriceHint)]
+        [SettingPropertyGroup(GrpLorePrices, GroupOrder = 0)]
+        public int LorePriceHigh { get; set; } = LoreDefault(AbilitySystem.SotorLores.HighMagic);
+
+        private const int SpellPriceMax = 200000;
+        private const string SpellTierPriceHint =
+            "{=sotor_mcm_price_tier_hint}Gold to learn each spell of this rank. A single spell can be given its own price in sotor_spell_prices.xml.";
+
+        [SettingPropertyInteger("{=sotor_mcm_price_minor}Minor spells", 0, SpellPriceMax, "0", Order = 0,
+            RequireRestart = false, HintText = SpellTierPriceHint)]
+        [SettingPropertyGroup(GrpSpellPrices, GroupOrder = 1)]
+        public int SpellPriceMinor { get; set; } = AbilitySystem.SotorPriceTable.DefaultTierCost(1);
+
+        [SettingPropertyInteger("{=sotor_mcm_price_entry}Entry spells", 0, SpellPriceMax, "0", Order = 1,
+            RequireRestart = false, HintText = SpellTierPriceHint)]
+        [SettingPropertyGroup(GrpSpellPrices, GroupOrder = 1)]
+        public int SpellPriceEntry { get; set; } = AbilitySystem.SotorPriceTable.DefaultTierCost(2);
+
+        [SettingPropertyInteger("{=sotor_mcm_price_adept}Adept spells", 0, SpellPriceMax, "0", Order = 2,
+            RequireRestart = false, HintText = SpellTierPriceHint)]
+        [SettingPropertyGroup(GrpSpellPrices, GroupOrder = 1)]
+        public int SpellPriceAdept { get; set; } = AbilitySystem.SotorPriceTable.DefaultTierCost(3);
+
+        [SettingPropertyInteger("{=sotor_mcm_price_master}Master spells", 0, SpellPriceMax, "0", Order = 3,
+            RequireRestart = false, HintText = SpellTierPriceHint)]
+        [SettingPropertyGroup(GrpSpellPrices, GroupOrder = 1)]
+        public int SpellPriceMaster { get; set; } = AbilitySystem.SotorPriceTable.DefaultTierCost(4);
+
+        [SettingPropertyBool("{=sotor_mcm_refuse_clans}Refuse much smaller clans", Order = 0, RequireRestart = false,
+            HintText = "{=sotor_mcm_refuse_clans_hint}A wizard whose clan is 3 or more tiers above yours turns you away. Does nothing while Rival Wizards is off.")]
+        [SettingPropertyGroup(GrpMasters, GroupOrder = 2)]
+        public bool TeachRefuseSmallerClans { get; set; } = true;
+
+        [SettingPropertyBool("{=sotor_mcm_refuse_casters}Refuse much weaker casters", Order = 1, RequireRestart = false,
+            HintText = "{=sotor_mcm_refuse_casters_hint}A wizard 2 or more caster ranks above you turns you away. Does nothing while Rival Wizards is off.")]
+        [SettingPropertyGroup(GrpMasters, GroupOrder = 2)]
+        public bool TeachRefuseWeakerCasters { get; set; } = true;
+
+        [SettingPropertyBool("{=sotor_mcm_friends_overlook}Friends overlook rank", Order = 2, RequireRestart = false,
+            HintText = "{=sotor_mcm_friends_overlook_hint}A wizard who likes you enough ignores both refusals above. A lore he hates and war still count.")]
+        [SettingPropertyGroup(GrpMasters, GroupOrder = 2)]
+        public bool TeachFriendsOverlookRank { get; set; } = true;
+
+        [SettingPropertyInteger("{=sotor_mcm_friend_relation}Relation needed", 0, 100, "0", Order = 3,
+            RequireRestart = false,
+            HintText = "{=sotor_mcm_friend_relation_hint}How much relation a wizard needs with you before he overlooks your rank. 51 is the game's own line for a friend.")]
+        [SettingPropertyGroup(GrpMasters, GroupOrder = 2)]
+        public int TeachFriendshipRelation { get; set; } = AbilitySystem.Rivals.SotorTeachingLogic.DefaultFriendshipRelation;
+
         [SettingPropertyDropdown("{=sotor_mcm_rival_density}Magic Density", Order = 2, RequireRestart = true,
             HintText = "{=sotor_mcm_rival_density_hint}How common wizard lords are. Picking a preset fills in the Advanced sliders. Editing a slider switches this to Custom.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public Dropdown<string> RivalMagicDensity
         {
             get => _rivalMagicDensity;
@@ -335,7 +440,6 @@ namespace SOTOR
                 _rivalMagicDensity = value;
                 Hook(_rivalMagicDensity);
                 OnPropertyChanged();
-                CapturePending();
             }
         }
 
@@ -359,11 +463,11 @@ namespace SOTOR
         public void ResetRivalToDefaults()
         {
             RivalWorldSeed = string.Empty;
-            SpellbookRequiresMasters = true;
+
             RivalLoreSource = NewLoreSourceDropdown();
             RivalIncludeRulers = true;
             RivalIncludeMinorFactions = true;
-            RivalRaiseDeadPartyCapPercent = 50;
+            RivalRaiseDeadPartyCapPercent = 100;
 
             RivalMinClanTierForCaster = 0;
             StandingLordSharePercent = 100;
@@ -375,7 +479,6 @@ namespace SOTOR
 
             RivalMagicDensity.SelectedIndex = DefaultDensityIndex;
 
-            CapturePending();
             SotorLog.Info("MCM: Rival Wizards settings restored to defaults.");
         }
 
@@ -410,7 +513,6 @@ namespace SOTOR
             OnPropertyChanged(nameof(RivalPowerShift));
             SotorLog.Info($"MCM: density preset {index} applied -> lords {preset.Lords}%, wanderers "
                           + $"{preset.Wanderers}%, forbidden {preset.Forbidden}%, power {preset.Power:+0;-0;0}.");
-            CapturePending();
         }
 
         private bool IsOnSelectedPreset()
@@ -436,11 +538,11 @@ namespace SOTOR
 
         [SettingPropertyDropdown("{=sotor_mcm_rival_lore_source}Lore Assignment", Order = 3, RequireRestart = true,
             HintText = "{=sotor_mcm_rival_lore_source_hint}By Clan gives every wizard clan its own lore. By Culture gives a whole faction the same lore, so Vlandia or Battania read as a single order. Applies on the next load.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public Dropdown<string> RivalLoreSource
         {
             get => _rivalLoreSource;
-            set { _rivalLoreSource = value; OnPropertyChanged(); CapturePending(); }
+            set { _rivalLoreSource = value; OnPropertyChanged(); }
         }
 
         private Dropdown<string> _rivalLoreSource = NewLoreSourceDropdown();
@@ -455,31 +557,87 @@ namespace SOTOR
             "{=sotor_mcm_rival_rulers}Wizard Kings",
             Order = 5, RequireRestart = true,
             HintText = "{=sotor_mcm_rival_rulers_hint}Allows faction leaders to be wizards. Turn off for a world where only lesser nobles practise magic. Applies on the next load.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public bool RivalIncludeRulers
         {
             get => _rivalIncludeRulers;
-            set { _rivalIncludeRulers = value; OnPropertyChanged(); CapturePending(); }
+            set { _rivalIncludeRulers = value; OnPropertyChanged(); }
         }
 
         private bool _rivalIncludeRulers = true;
 
         [SettingPropertyInteger(
             "{=sotor_mcm_rival_raise_cap}Undead raised per battle",
-            0, 100, "0\\%", Order = 7, RequireRestart = false,
+            0, 100, "0\\%", Order = 1, RequireRestart = false,
             HintText = "{=sotor_mcm_rival_raise_cap_hint}Caps how many skeletons an AI necromancer can raise from one battle, as a percent of his party size limit.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
-        public int RivalRaiseDeadPartyCapPercent { get; set; } = 50;
+        [SettingPropertyGroup(GroupUndead, GroupOrder = 7)]
+        public int RivalRaiseDeadPartyCapPercent { get; set; } = 100;
+
+        [SettingPropertyBool(
+            "{=sotor_mcm_dead_no_prisoners}Restless Dead Take No Prisoners",
+            Order = 2, RequireRestart = false,
+            HintText = "{=sotor_mcm_dead_no_prisoners_hint}Restless Dead and Rogue Necromancers kill you instead of taking you prisoner. With no heir, the game will end.")]
+        [SettingPropertyGroup(GroupUndead, GroupOrder = 7)]
+        public bool RestlessDeadKillPlayer { get; set; } = true;
+
+        [SettingPropertyBool(
+            "{=sotor_mcm_necro_lords_no_prisoners}Necromancer Lords Take No Prisoners",
+            Order = 3, RequireRestart = false,
+            HintText = "{=sotor_mcm_necro_lords_no_prisoners_hint}Necromancer lords kill you instead of taking you prisoner. With no heir, the game will end.")]
+        [SettingPropertyGroup(GroupUndead, GroupOrder = 7)]
+        public bool NecromancerLordsKillPlayer { get; set; } = false;
+
+        [SettingPropertyBool(
+            "{=sotor_mcm_restless}Restless Dead",
+            Order = 0, RequireRestart = false,
+            HintText = "{=sotor_mcm_restless_hint}Skeleton deserters band together as the Restless Dead. They hunt the living and grow their numbers.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public bool EnableRestlessDead { get; set; } = true;
+
+        [SettingPropertyInteger(
+            "{=sotor_mcm_restless_rise}Percent of kills raised as skeletons",
+            0, 100, "0\\%", Order = 1, RequireRestart = false,
+            HintText = "{=sotor_mcm_restless_rise_hint}Percent chance each soldier killed by Restless Dead gets up and joins the band.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public int RestlessDeadRisePercent { get; set; } = 40;
+
+        [SettingPropertyInteger(
+            "{=sotor_mcm_restless_max_band}Max Restless Dead band size",
+            50, 600, "0", Order = 2, RequireRestart = false,
+            HintText = "{=sotor_mcm_restless_max_band_hint}Maximum size of a Restless Dead band before it splits in two.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public int RestlessDeadMaxBand { get; set; } = 300;
+
+        [SettingPropertyInteger(
+            "{=sotor_mcm_restless_max_bands}Max Restless Dead bands",
+            0, 200, "0", Order = 3, RequireRestart = false,
+            HintText = "{=sotor_mcm_restless_max_bands_hint}Maximum number of Restless Dead bands that can roam the world at once.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public int RestlessDeadMaxBands { get; set; } = 100;
+
+        [SettingPropertyInteger(
+            "{=sotor_mcm_rogue_necro_at}Rogue Necromancers appear at",
+            0, 600, "0", Order = 4, RequireRestart = false,
+            HintText = "{=sotor_mcm_rogue_necro_at_hint}Size at which a Restless Dead band gets taken over by a Necromancer. 0 disables Rogue Necromancers.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public int RogueNecromancerAt { get; set; } = 100;
+
+        [SettingPropertyBool(
+            "{=sotor_mcm_restless_crypts}Barrows",
+            Order = 5, RequireRestart = false,
+            HintText = "{=sotor_mcm_restless_crypts_hint}Rogue Necromancers take over hideouts and form Barrows.")]
+        [SettingPropertyGroup(GrpRestless)]
+        public bool RestlessDeadCrypts { get; set; } = true;
 
         [SettingPropertyBool(
             "{=sotor_mcm_rival_minor}Minor Faction Wizards",
             Order = 6, RequireRestart = true,
             HintText = "{=sotor_mcm_rival_minor_hint}Lets mercenary companies and outlaw bands field wizards too. Off keeps magic to the great houses.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public bool RivalIncludeMinorFactions
         {
             get => _rivalIncludeMinorFactions;
-            set { _rivalIncludeMinorFactions = value; OnPropertyChanged(); CapturePending(); }
+            set { _rivalIncludeMinorFactions = value; OnPropertyChanged(); }
         }
 
         private bool _rivalIncludeMinorFactions = true;
@@ -492,7 +650,7 @@ namespace SOTOR
         public int StandingLordSharePercent
         {
             get => _standingLordSharePercent;
-            set { _standingLordSharePercent = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingLordSharePercent = value; OnPropertyChanged(); }
         }
 
         private int _standingLordSharePercent = 100;
@@ -505,7 +663,7 @@ namespace SOTOR
         public int StandingLearnLore
         {
             get => _standingLearnLore;
-            set { _standingLearnLore = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingLearnLore = value; OnPropertyChanged(); }
         }
 
         private int _standingLearnLore = 25;
@@ -518,7 +676,7 @@ namespace SOTOR
         public int StandingLearnSpell
         {
             get => _standingLearnSpell;
-            set { _standingLearnSpell = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingLearnSpell = value; OnPropertyChanged(); }
         }
 
         private int _standingLearnSpell = 5;
@@ -531,7 +689,7 @@ namespace SOTOR
         public int StandingExecuteCaster
         {
             get => _standingExecuteCaster;
-            set { _standingExecuteCaster = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingExecuteCaster = value; OnPropertyChanged(); }
         }
 
         private int _standingExecuteCaster = -25;
@@ -544,7 +702,7 @@ namespace SOTOR
         public int StandingFreeCaster
         {
             get => _standingFreeCaster;
-            set { _standingFreeCaster = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingFreeCaster = value; OnPropertyChanged(); }
         }
 
         private int _standingFreeCaster = 10;
@@ -557,7 +715,7 @@ namespace SOTOR
         public int StandingAssistCaster
         {
             get => _standingAssistCaster;
-            set { _standingAssistCaster = value; OnPropertyChanged(); CapturePending(); }
+            set { _standingAssistCaster = value; OnPropertyChanged(); }
         }
 
         private int _standingAssistCaster = 3;
@@ -566,14 +724,14 @@ namespace SOTOR
             "{=sotor_mcm_rival_info}Preview This World", Content = "{=sotor_mcm_rival_info_btn}Preview",
             Order = 8, RequireRestart = false,
             HintText = "{=sotor_mcm_rival_info_hint}Predicts what your current settings and seed would produce, by tradition. Reads the screen, so you can try numbers first. It does not describe the wizards your save already has.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public Action RivalWorldInfo { get; set; } = () => SotorMcmActions.ShowWorldReport();
 
         [SettingPropertyButton(
             "{=sotor_mcm_rival_reset}Restore Default Settings", Content = "{=sotor_mcm_rival_reset_btn}Defaults",
             Order = 9, RequireRestart = false,
             HintText = "{=sotor_mcm_rival_reset_hint}Puts the Rival Wizards settings back to their defaults. Press Done to apply them.")]
-        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 5)]
+        [SettingPropertyGroup(GroupRivalWizards, GroupOrder = 6)]
         public Action RivalResetWorld { get; set; } = () => SotorMcmActions.ResetRivalOptions();
 
         [SettingPropertyInteger(
@@ -592,7 +750,6 @@ namespace SOTOR
                 _rivalPowerShift = value;
                 OnPropertyChanged();
                 if (wasOnPreset) FlipToCustomIfOffPreset();
-                CapturePending();
             }
         }
 
@@ -613,7 +770,6 @@ namespace SOTOR
                 _rivalCasterLordShare = value;
                 OnPropertyChanged();
                 if (wasOnPreset) FlipToCustomIfOffPreset();
-                CapturePending();
             }
         }
 
@@ -632,7 +788,6 @@ namespace SOTOR
                 _rivalCasterWandererShare = value;
                 OnPropertyChanged();
                 if (wasOnPreset) FlipToCustomIfOffPreset();
-                CapturePending();
             }
         }
 
@@ -651,7 +806,6 @@ namespace SOTOR
                 _rivalMemberOnlyLoreClanChance = value;
                 OnPropertyChanged();
                 if (wasOnPreset) FlipToCustomIfOffPreset();
-                CapturePending();
             }
         }
 
@@ -667,7 +821,7 @@ namespace SOTOR
         public int RivalMinClanTierForCaster
         {
             get => _rivalMinClanTierForCaster;
-            set { _rivalMinClanTierForCaster = value; OnPropertyChanged(); CapturePending(); }
+            set { _rivalMinClanTierForCaster = value; OnPropertyChanged(); }
         }
 
         private int _rivalMinClanTierForCaster;
@@ -692,26 +846,51 @@ namespace SOTOR
                         ? string.Empty
                         : value;
                 OnPropertyChanged();
-                CapturePending();
             }
         }
 
         private string _rivalWorldSeed = string.Empty;
 
-        private void CapturePending()
-        {
+        [SettingPropertyBool(
+            "{=sotor_mcm_dev_commands}Developer Console Commands",
+            Order = 0, RequireRestart = false,
+            HintText = "{=sotor_mcm_dev_commands_hint}Turns on SOTOR's sotor. console commands. They are test tools: they can skip quest steps and break a save. Leave off for normal play.")]
+        [SettingPropertyGroup(GroupDeveloper, GroupOrder = 99)]
+        public bool EnableDeveloperCommands { get; set; } = false;
 
-            SotorMcmPending.Instance = this;
-        }
+        private const string GroupDeveloper = "{=sotor_mcm_grp_dev}Developer";
 
         public void SyncToStore()
         {
+            SotorSettings.EnableDeveloperCommands = EnableDeveloperCommands;
             SotorSettings.UseThrownAmberSpear = UseThrownAmberSpear;
             SotorSettings.EnableSkeletonArmies = EnableSkeletonArmies;
             SotorSettings.EnableMindControlledArmies = EnableMindControlledArmies;
             SotorSettings.EnableCompanionSpellcasters = EnableCompanionSpellcasters;
             SotorSettings.EnableRivalCasters = EnableRivalCasters;
             SotorSettings.SpellbookRequiresMasters = SpellbookRequiresMasters;
+
+            var lores = SotorSettings.LorePrices;
+            lores[AbilitySystem.SotorLores.MinorMagic] = LorePriceMinorMagic;
+            lores[AbilitySystem.SotorLores.LoreOfLight] = LorePriceLight;
+            lores[AbilitySystem.SotorLores.LoreOfLife] = LorePriceLife;
+            lores[AbilitySystem.SotorLores.LoreOfHeavens] = LorePriceHeavens;
+            lores[AbilitySystem.SotorLores.LoreOfBeasts] = LorePriceBeasts;
+            lores[AbilitySystem.SotorLores.LoreOfFire] = LorePriceFire;
+            lores[AbilitySystem.SotorLores.LoreOfMetal] = LorePriceMetal;
+            lores[AbilitySystem.SotorLores.LoreOfDeath] = LorePriceDeath;
+            lores[AbilitySystem.SotorLores.LoreOfNecromancy] = LorePriceNecromancy;
+            lores[AbilitySystem.SotorLores.DarkMagic] = LorePriceDark;
+            lores[AbilitySystem.SotorLores.HighMagic] = LorePriceHigh;
+            SotorSettings.SpellTierPrices[1] = SpellPriceMinor;
+            SotorSettings.SpellTierPrices[2] = SpellPriceEntry;
+            SotorSettings.SpellTierPrices[3] = SpellPriceAdept;
+            SotorSettings.SpellTierPrices[4] = SpellPriceMaster;
+            SotorSettings.TeachRefuseSmallerClans = TeachRefuseSmallerClans;
+            SotorSettings.TeachRefuseWeakerCasters = TeachRefuseWeakerCasters;
+            SotorSettings.TeachFriendsOverlookRank = TeachFriendsOverlookRank;
+            SotorSettings.TeachFriendshipRelation = TeachFriendshipRelation;
+
             SotorSettings.EnableEnchanting = EnableEnchanting;
             SotorSettings.SpellsSpareCivilians = SpellsSpareCivilians;
             SotorSettings.EnableMagicItemLoot = EnableMagicItemLoot;
@@ -723,6 +902,15 @@ namespace SOTOR
             SotorSettings.RivalIncludeMinorFactions = RivalIncludeMinorFactions;
             SotorSettings.RivalPowerShift = RivalPowerShift;
             SotorSettings.RivalRaiseDeadPartyCapPercent = RivalRaiseDeadPartyCapPercent;
+
+            SotorSettings.RestlessDeadKillPlayer = RestlessDeadKillPlayer;
+            SotorSettings.NecromancerLordsKillPlayer = NecromancerLordsKillPlayer;
+            SotorSettings.EnableRestlessDead = EnableRestlessDead;
+            SotorSettings.RestlessDeadRisePercent = RestlessDeadRisePercent;
+            SotorSettings.RestlessDeadCrypts = RestlessDeadCrypts;
+            SotorSettings.RestlessDeadMaxBand = RestlessDeadMaxBand;
+            SotorSettings.RestlessDeadMaxBands = RestlessDeadMaxBands;
+            SotorSettings.RogueNecromancerAt = RogueNecromancerAt;
             SotorSettings.StandingLordSharePercent = StandingLordSharePercent;
             SotorSettings.StandingLearnLore = StandingLearnLore;
             SotorSettings.StandingLearnSpell = StandingLearnSpell;
@@ -735,8 +923,8 @@ namespace SOTOR
             SotorSettings.RivalMemberOnlyLoreClanChance = RivalMemberOnlyLoreClanChance;
 
             SotorSettings.RivalMinClanTierForCaster = RivalMinClanTierForCaster;
-            SotorSettings.RivalWorldSeed = RivalWorldSeed ?? string.Empty;
-            SotorSettings.EnableArcaneConduit = EnableArcaneConduit;
+
+            SotorSettings.RivalWorldSeed = _rivalWorldSeed ?? string.Empty;
             SotorSettings.EnableCastSlowMotion = EnableCastSlowMotion;
             int attrIdx = SpellcraftAttribute != null ? SpellcraftAttribute.SelectedIndex : 5;
             SotorSettings.SpellcraftAttributeId =
@@ -750,8 +938,8 @@ namespace SOTOR
             SotorSettings.SpellcraftXpRatePercent = SpellcraftXpRatePercent;
 
             SotorSettings.EnableSpellGore = EnableSpellGore;
-            SotorSettings.SpellGoreGibScale = SpellGoreGibPercent / 100f;
-            SotorSettings.SpellGoreShatterScale = SpellGoreShatterPercent / 100f;
+            SotorSettings.SpellGoreGibScale = SpellGoreGibMultiplier;
+            SotorSettings.SpellGoreShatterScale = SpellGoreGibMultiplier * SotorSettings.SkeletonShatterBoost;
             SotorSettings.SpellGoreAtOnce = SpellGoreAtOnce;
             SotorSettings.SpellDeathsAtOnce = SpellDeathsAtOnce;
             SotorSettings.EnableBattleWindsRegen = EnableBattleWindsRegen;

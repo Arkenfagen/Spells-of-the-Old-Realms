@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<NPCCharacters>
+  <NPCCharacter id="sotor_rogue_necromancer"
+                default_group="HorseArcher"
+                level="36"
+                name="{=sotor_troop_sotor_rogue_necromancer}Necromancer"
+                occupation="Soldier"
+                culture="Culture.neutral_culture">
+    <face>
+      <BodyProperties version="4" age="45" weight="0.1" build="0.1" key="0018140FC04410000EFF9FF0E1F000018F06BA3F788F0F10AB7A7737E90250FF096016920647543800000000000000000000000000000000FFFFFFFFC6D4303F" />
+      <BodyPropertiesMax version="4" age="70" weight="0.4" build="0.4" key="0010F80FC000370FFFFFEFEFFEEFFF7EEEFFFFFFFEF7EFFEFFFFFFFFFEFFFFFF07CBF0780CFFFFEF000000000000000000000000000000000000000061809105" />
+    </face>
+    <skills>
+
+      <skill id="Athletics" value="210" />
+      <skill id="Riding" value="210" />
+      <skill id="OneHanded" value="210" />
+      <skill id="TwoHanded" value="210" />
+      <skill id="Polearm" value="210" />
+      <skill id="Bow" value="210" />
+      <skill id="Crossbow" value="210" />
+      <skill id="Throwing" value="210" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster>
+        <equipment slot="Item0" id="Item.sotor_necromancer_staff" />
+        <equipment slot="Head" id="Item.sotor_necromancer_hood" />
+        <equipment slot="Body" id="Item.sotor_necromancer_robe" />
+        <equipment slot="Cape" id="Item.sotor_necromancer_shoulders" />
+        <equipment slot="Leg" id="Item.sotor_necromancer_boots" />
+        <equipment slot="Horse" id="Item.sotor_vc_mount_horse_skeleton_horse_001" />
+        <equipment slot="HorseHarness" id="Item.sotor_vc_mountarmor_horsearmor_vampire_001" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Item0" id="Item.sotor_necromancer_staff" />
+        <equipment slot="Head" id="Item.sotor_necromancer_hood" />
+        <equipment slot="Body" id="Item.sotor_necromancer_robe" />
+        <equipment slot="Cape" id="Item.sotor_necromancer_shoulders" />
+        <equipment slot="Leg" id="Item.sotor_necromancer_boots" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

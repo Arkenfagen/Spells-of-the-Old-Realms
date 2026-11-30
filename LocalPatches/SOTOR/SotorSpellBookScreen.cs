@@ -127,14 +127,14 @@ namespace SOTOR
 
             EnsureCategoryLoaded("ui_sotor_perks");
 
+            EnsureCategoryLoaded("ui_sotor_book");
+
         }
 
         private static void EnsureCategoryLoaded(string name)
         {
             var spriteData = UIResourceManager.SpriteData;
             bool has = spriteData?.SpriteCategories != null && spriteData.SpriteCategories.ContainsKey(name);
-
-            SotorLog.Info($"[TABTEST] EnsureCategoryLoaded('{name}') registered={has}");
             if (!has)
             {
                 return;
