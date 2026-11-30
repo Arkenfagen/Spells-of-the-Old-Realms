@@ -19,8 +19,6 @@ namespace SOTOR.AbilitySystem.Rivals
 
             "AmberSpearThrown",
 
-            "BironasTimewarp",
-            SotorArcaneConduitHelper.AbilityId,
         };
 
         public static bool IsAiSafeSpell(string abilityId) => !AiUnsafeSpells.Contains(abilityId);
@@ -591,6 +589,18 @@ namespace SOTOR.AbilitySystem.Rivals
             return level;
         }
 
+        public static bool EnsureArcaneConduit(Hero hero)
+        {
+            const string id = SotorArcaneConduitHelper.AbilityId;
+            if (hero == null || AbilityFactory.GetTemplate(id) == null) return false;
+            var info = hero.GetExtendedInfo();
+            if (info == null) return false;
+            bool changed = false;
+            if (!hero.HasAbility(id)) { hero.AddAbility(id); changed = true; }
+            if (!info.IsAbilitySelected(id)) { info.EnsureSelectedAbilityFirst(id); changed = true; }
+            return changed;
+        }
+
         public static void GrantLoreOnlyToWanderer(Hero hero, string loreId)
         {
             if (hero == null || loreId == null) return;
@@ -623,14 +633,37 @@ namespace SOTOR.AbilitySystem.Rivals
             return SotorTraditions.ClanTraditionFromRoll(WandererRoll(hero, SotorTraditions.SaltWandererTradition));
         }
 
-        private const string SkeletonTroopId = "sotor_skeleton_warrior";
+        public static Trad WandererLoreTradition(Hero hero)
+        {
+            if (hero == null) return Trad.None;
+            foreach (var held in SotorTraditions.ClanTraditions)
+            {
+                if (HasLore(hero, SotorTraditions.LoreIdFor(held))) return held;
+            }
+            var pinned = SotorRivalOverrides.CultureTraditionPin(hero.Culture);
+            return pinned != Trad.None ? pinned : WandererTradition(hero);
+        }
+
+        public static readonly string[] SkeletonTopUpTroopIds =
+        {
+            "sotor_skeleton_warrior", "sotor_skeleton_archer", "sotor_skeleton_guard",
+        };
 
         public static bool IsNecromancerArmyLord(Hero hero)
         {
             if (hero == null || !hero.IsLord || !hero.IsAbilityUser()) return false;
             var clan = hero.Clan;
             if (clan == null || clan == Clan.PlayerClan || !IsCasterEligibleClan(clan)) return false;
+
+            if (clan.Culture?.StringId == SotorUndead.RotOthersCultureId) return false;
             return DeriveClanTradition(clan) == Trad.Necromancy;
+        }
+
+        public static int SkeletonFloor(Hero hero)
+        {
+            if (!IsNecromancerArmyLord(hero)) return 0;
+            int level = HeroCasterLevel(hero, hero.Clan.Tier);
+            return System.Math.Min(6 + level * 4, 30);
         }
 
         public static int SeedSkeletonContingent(Hero hero)
@@ -638,15 +671,43 @@ namespace SOTOR.AbilitySystem.Rivals
             if (!IsNecromancerArmyLord(hero)) return 0;
             var party = hero.PartyBelongedTo;
             if (party == null) return 0;
-            var troop = MBObjectManager.Instance.GetObject<CharacterObject>(SkeletonTroopId);
-            if (troop == null) return 0;
+            var troops = new List<CharacterObject>();
+            foreach (var id in SkeletonTopUpTroopIds)
+            {
+                var troop = MBObjectManager.Instance.GetObject<CharacterObject>(id);
+                if (troop != null) troops.Add(troop);
+            }
+            if (troops.Count == 0) return 0;
 
-            int level = HeroCasterLevel(hero, hero.Clan.Tier);
-            int target = System.Math.Min(6 + level * 4, 30);
-            int have = party.MemberRoster.GetTroopCount(troop);
-            int add = target - have;
-            if (add <= 0) return 0;
-            party.MemberRoster.AddToCounts(troop, add);
+            var have = new int[troops.Count];
+            for (int i = 0; i < troops.Count; i++) have[i] = party.MemberRoster.GetTroopCount(troops[i]);
+            var add = SplitSkeletonTopUp(SkeletonFloor(hero), have);
+
+            int added = 0;
+            for (int i = 0; i < troops.Count; i++)
+            {
+                if (add[i] <= 0) continue;
+                party.MemberRoster.AddToCounts(troops[i], add[i]);
+                added += add[i];
+            }
+            return added;
+        }
+
+        public static int[] SplitSkeletonTopUp(int target, int[] have)
+        {
+            var add = new int[have.Length];
+            if (have.Length == 0) return add;
+            int total = 0;
+            foreach (int h in have) total += System.Math.Max(0, h);
+            for (int missing = target - total; missing > 0; missing--)
+            {
+                int pick = 0;
+                for (int i = 1; i < have.Length; i++)
+                {
+                    if (have[i] + add[i] < have[pick] + add[pick]) pick = i;
+                }
+                add[pick]++;
+            }
             return add;
         }
     }

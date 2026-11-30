@@ -114,28 +114,21 @@ namespace SOTOR.AbilitySystem.Rivals
             return SotorPracticeQuest.ActiveForSpell(spellId);
         }
 
-        public static void NoteKill(Agent caster, string spellId)
-        {
-            QuestFor(caster, spellId)?.Advance(1);
-        }
-
-        public static void NoteHealed(Agent caster, string spellId, int amount)
+        private static void Advance(Agent caster, string spellId, Objective what, int amount)
         {
             if (amount <= 0) return;
-            QuestFor(caster, spellId)?.Advance(amount);
+            var quest = QuestFor(caster, spellId);
+            if (quest == null || quest.Objective != what) return;
+            quest.Advance(amount);
         }
 
-        public static void NoteAllyBuffed(Agent caster, string spellId, int allies)
-        {
-            if (allies <= 0) return;
-            QuestFor(caster, spellId)?.Advance(allies);
-        }
+        public static void NoteKill(Agent caster, string spellId) => Advance(caster, spellId, Objective.Kills, 1);
 
-        public static void NoteEnemyAfflicted(Agent caster, string spellId, int enemies)
-        {
-            if (enemies <= 0) return;
-            QuestFor(caster, spellId)?.Advance(enemies);
-        }
+        public static void NoteHealed(Agent caster, string spellId, int amount) => Advance(caster, spellId, Objective.HealedHitPoints, amount);
+
+        public static void NoteAllyBuffed(Agent caster, string spellId, int allies) => Advance(caster, spellId, Objective.AlliesBuffed, allies);
+
+        public static void NoteEnemyAfflicted(Agent caster, string spellId, int enemies) => Advance(caster, spellId, Objective.EnemiesAfflicted, enemies);
 
         public static void NoteCast(Agent caster, string spellId)
         {

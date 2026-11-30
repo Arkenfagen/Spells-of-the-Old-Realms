@@ -86,11 +86,21 @@ namespace SOTOR.AbilitySystem
                 return new Spell(template);
             }
 
+            if (template.AbilityType == AbilityType.Prayer)
+            {
+                return new Prayer(template);
+            }
+
             return null;
         }
 
         public static AbilityCrosshair InitializeCrosshair(AbilityTemplate template, Mission mission, MissionScreen missionScreen, Agent caster)
         {
+
+            if (template.StringID == SotorMythicPowers.BlastOfAgonyId && SotorMythicPowers.AgonySeekerFor(caster) != null)
+            {
+                return new SingleTargetCrosshair(template, mission, missionScreen, caster);
+            }
             switch (template.CrosshairType)
             {
                 case CrosshairType.Missile:

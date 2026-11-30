@@ -18,8 +18,10 @@ namespace SOTOR.AbilitySystem
         public const string VulnerabilityStatusId = "arcane_conduit_res_debuff";
         public const string DamageBuffStatusId = "arcane_conduit_dmg_buff";
 
-        private static readonly float[] RegenPercentByPieces = { 0.02f, 0.025f, 0.03f, 0.035f, 0.04f };
+        private static readonly float[] RegenPercentByPieces = { 0.02f, 0.025f, 0.03f, 0.035f, 0.04f, 0.05f };
         private const float MinRegenPerSec = 1f;
+
+        public const int MythicPieces = 5;
 
         public static int GetPieces(Hero hero)
         {
@@ -27,8 +29,17 @@ namespace SOTOR.AbilitySystem
             {
                 return 0;
             }
+            if (SotorPowers.IsMythic(hero))
+            {
+                return MythicPieces;
+            }
             var level = SotorSpellcraftHelper.GetCastingLevel(hero);
             return CastingLevelToPieces(level);
+        }
+
+        public static int StagedPieces(Hero hero, SpellCastingLevel stagedLevel)
+        {
+            return hero != null && SotorPowers.IsMythic(hero) ? MythicPieces : CastingLevelToPieces(stagedLevel);
         }
 
         public static int CastingLevelToPieces(SpellCastingLevel level)
@@ -43,9 +54,11 @@ namespace SOTOR.AbilitySystem
             }
         }
 
-        public static string GetSpellbookLabel(SpellCastingLevel stagedLevel)
+        public static string GetSpellbookLabel(SpellCastingLevel stagedLevel) => GetSpellbookLabel(null, stagedLevel);
+
+        public static string GetSpellbookLabel(Hero hero, SpellCastingLevel stagedLevel)
         {
-            int uses = 1 + CastingLevelToPieces(stagedLevel);
+            int uses = 1 + StagedPieces(hero, stagedLevel);
 
             var label = SotorText.GetObject(uses == 1
                 ? "sotor_sb_lbl_conduit_one"
@@ -56,7 +69,7 @@ namespace SOTOR.AbilitySystem
 
         public static string GetSpellbookValue(Hero hero, SpellCastingLevel stagedLevel)
         {
-            int pieces = CastingLevelToPieces(stagedLevel);
+            int pieces = StagedPieces(hero, stagedLevel);
 
             int regenPct = (int)System.Math.Round(GetRegenPercent(pieces) * 100f);
 
@@ -131,8 +144,10 @@ namespace SOTOR.AbilitySystem
 
         public static int GetCooldown(Hero hero)
         {
-            return GetPieces(hero) >= 4 ? 45 : 90;
+            return CooldownForPieces(GetPieces(hero));
         }
+
+        public static int CooldownForPieces(int pieces) => pieces >= MythicPieces ? 30 : pieces >= 4 ? 45 : 90;
 
         public static bool ResetsOtherCooldowns(Hero hero)
         {

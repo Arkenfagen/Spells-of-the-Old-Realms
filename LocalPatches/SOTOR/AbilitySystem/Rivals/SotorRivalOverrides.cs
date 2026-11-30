@@ -121,6 +121,17 @@ namespace SOTOR.AbilitySystem.Rivals
         {
             if (!_any || hero == null) return null;
             if (hero == Hero.MainHero || (hero.Clan != null && hero.Clan == Clan.PlayerClan)) return null;
+            return MatchLordPin(hero);
+        }
+
+        public static LordPin FindLordPinAnyClan(Hero hero)
+        {
+            if (!_any || hero == null || hero == Hero.MainHero) return null;
+            return MatchLordPin(hero);
+        }
+
+        private static LordPin MatchLordPin(Hero hero)
+        {
             if (hero.StringId != null && _lordPinsById.TryGetValue(hero.StringId, out var p)) return p;
             if (_lordPinsByName.Count > 0)
             {
@@ -128,6 +139,14 @@ namespace SOTOR.AbilitySystem.Rivals
                 if (!string.IsNullOrEmpty(name) && _lordPinsByName.TryGetValue(Norm(name), out p)) return p;
             }
             return null;
+        }
+
+        public static bool GenesPinnedCaster(Hero hero)
+        {
+            var pin = FindLordPinAnyClan(hero);
+            if (pin == null) return false;
+            if (pin.Caster.HasValue) return pin.Caster.Value;
+            return pin.LoreId != null && SotorTraditions.IsMemberOnly(SotorTraditions.TradForLore(pin.LoreId));
         }
 
         public static bool? LordCasterPin(Hero hero) => FindLordPin(hero)?.Caster;
@@ -522,7 +541,8 @@ namespace SOTOR.AbilitySystem.Rivals
                 sb.AppendLine();
                 sb.AppendLine("  <!-- Which lore a whole CULTURE teaches. Every clan of that culture follows it,");
                 sb.AppendLine("       which saves pinning them one at a time. Culture pins apply whichever way Lore");
-                sb.AppendLine("       Assignment is set in the settings menu.");
+                sb.AppendLine("       Assignment is set in the settings menu. Tavern wanderers of that culture who");
+                sb.AppendLine("       turn out to be casters follow it too; without a pin they get a random lore.");
                 sb.AppendLine("       Find the ids in sotor_overrides_lookup.txt. They are NOT always what you expect:");
                 sb.AppendLine("       total conversions reuse the native ids for their own factions. -->");
                 sb.AppendLine("  <Cultures>");
@@ -545,7 +565,12 @@ namespace SOTOR.AbilitySystem.Rivals
                 sb.AppendLine("         caster=\"true\"   He is a wizard, whatever his roll says. Add lore= to pick his");
                 sb.AppendLine("                         lore, otherwise he follows his clan. Works even in clans the");
                 sb.AppendLine("                         seeding would skip, like low-tier or minor-faction ones.");
+                sb.AppendLine("                         A wanderer has no clan, so without lore= she follows her");
+                sb.AppendLine("                         culture's pin, or a random lore if it has none.");
+                sb.AppendLine("                         He also counts as born with the gift, so his children");
+                sb.AppendLine("                         inherit it, even after he marries into your clan.");
                 sb.AppendLine("         caster=\"false\"  Never a wizard. Seeded magic is taken back on load.");
+                sb.AppendLine("                         His bloodline is untouched and can still pass the gift on.");
                 sb.AppendLine("         lore=\"...\"      His personal lore. Only applies if he is a caster, so set");
                 sb.AppendLine("                         caster=\"true\" too to be sure. DarkMagic or HighMagic make");
                 sb.AppendLine("                         him a hidden master on top of his clan lore.");
@@ -553,8 +578,9 @@ namespace SOTOR.AbilitySystem.Rivals
                 sb.AppendLine("                         Spellcraft and how much of his lore he knows. Never lowers");
                 sb.AppendLine("                         skill a wizard already has. Dark and High holders are always");
                 sb.AppendLine("                         archmages, so level is ignored for them.");
-                sb.AppendLine("       Tavern wanderers are a poor target. The game respawns them with new ids, so a");
-                sb.AppendLine("       wanderer pin only lasts while that individual exists. -->");
+                sb.AppendLine("       Tavern wanderers can be pinned by name before you recruit them. The game");
+                sb.AppendLine("       respawns them with new ids, so a wanderer pin only lasts while that individual");
+                sb.AppendLine("       exists, and it stops applying once she joins your clan. -->");
                 sb.AppendLine("  <Lords>");
                 sb.AppendLine("    <!-- <Lord name=\"Raganvad\" caster=\"true\" lore=\"LoreOfNecromancy\" level=\"4\" /> -->");
                 sb.AppendLine("    <!-- <Lord id=\"lord_2_7\" caster=\"false\" /> -->");

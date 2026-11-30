@@ -43,6 +43,12 @@ namespace SOTOR.AbilitySystem
                 return true;
             }
 
+            if (casterAgent != null && !casterAgent.IsMainAgent && SotorMythicHooks.CastingHeld(casterAgent))
+            {
+                disabledReason = new TextObject("{=sotor_ability_held}Held");
+                return true;
+            }
+
             if (Template != null
                 && Template.AbilityEffectType == AbilityEffectType.Summoning
                 && AbilityMissionModeHelper.IsArenaOrTournamentMission(Mission.Current))
@@ -130,6 +136,37 @@ namespace SOTOR.AbilitySystem
                 return false;
             }
 
+            int summonCount = 0;
+            if (Template != null && Template.AbilityEffectType == AbilityEffectType.Summoning)
+            {
+                summonCount = TriggeredScripts.SummonHelper.SummonCountFor(Template);
+                if (summonCount > 0 && !TriggeredScripts.SummonHelper.HasRoomFor(summonCount))
+                {
+                    SetCoolDown(Template.CoolDown);
+                    failureReason = SotorText.GetObject("sotor_summon_no_room");
+                    if (casterAgent == Agent.Main)
+                    {
+                        InformationManager.DisplayMessage(new InformationMessage(failureReason.ToString(), Colors.Red));
+                    }
+                    SotorLog.Info($"TryCast {StringID}: FAILED for {DescribeCaster(casterAgent)} - no room on the battlefield "
+                                  + $"for {summonCount} ({TriggeredScripts.SummonHelper.GetAvailableSummonSlots()} free); "
+                                  + $"cooldown started ({Template.CoolDown}s), no Winds spent.");
+                    return false;
+                }
+
+                string capped = summonCount > 0 && StringID != SotorNecromanticChampionHelper.AbilityId
+                    ? TriggeredScripts.SummonHelper.AiSummonCapReason(casterAgent, summonCount)
+                    : null;
+                if (capped != null)
+                {
+                    SetCoolDown(Template.CoolDown);
+                    failureReason = SotorText.GetObject("sotor_summon_no_room");
+                    SotorLog.Info($"TryCast {StringID}: held for {DescribeCaster(casterAgent)} - {capped}; "
+                                  + $"cooldown started ({Template.CoolDown}s), no Winds spent.");
+                    return false;
+                }
+            }
+
             if (!IsThrownWeapon)
             {
                 SotorCastAnimation.PlayRelease(casterAgent, Template?.AnimationActionName);
@@ -202,15 +239,22 @@ namespace SOTOR.AbilitySystem
                     script.SetExplicitTargetAgents(list);
                 }
 
-                if (Template.SeekerParameters != null)
+                var seeker = Template.SeekerParameters
+                             ?? (StringID == SotorMythicPowers.BlastOfAgonyId ? SotorMythicPowers.AgonySeekerFor(casterAgent) : null);
+                if (seeker != null)
                 {
 
+                    bool lockOnly = StringID == SotorMythicPowers.BlastOfAgonyId && casterAgent.IsPlayerControlled;
                     var target = (preferredTarget != null && preferredTarget.IsValid)
                         ? preferredTarget
-                        : (AiBrainTarget(casterAgent) ?? FindNearestEnemyTarget(casterAgent));
+                        : lockOnly ? null : (AiBrainTarget(casterAgent) ?? FindNearestEnemyTarget(casterAgent));
+                    if (target == null && lockOnly)
+                    {
+                        SotorLog.Info($"TryCast {StringID}: no lock, flies straight.");
+                    }
                     if (target != null)
                     {
-                        script.SetTargetSeeking(target, Template.SeekerParameters);
+                        script.SetTargetSeeking(target, seeker);
                         SotorLog.Info($"TryCast {StringID}: homing at '{target.Agent?.Name}' (source={(preferredTarget != null ? "crosshair" : "auto")}).");
 
                         AI.SotorAimDiagnostics.LogSeekerTarget(casterAgent, this, target.Agent);
@@ -228,6 +272,11 @@ namespace SOTOR.AbilitySystem
                 failureReason = new TextObject("{=sotor_cast_spawn_failed}Cast spawn failed.");
                 SotorLog.Error($"TryCast {StringID}: spawn EXCEPTION: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
                 return false;
+            }
+
+            if (summonCount > 0)
+            {
+                TriggeredScripts.SummonHelper.Reserve(casterAgent, summonCount);
             }
 
             SetCoolDown(Template.CoolDown);
@@ -284,6 +333,16 @@ namespace SOTOR.AbilitySystem
 
         private string GetScriptTypeName()
         {
+
+            if (StringID == SotorMythicPowers.BlastOfAgonyId)
+            {
+                return nameof(SotorBlastOfAgonyScript);
+            }
+            if (StringID == SotorMythicPowers.MistFormId)
+            {
+                return nameof(SotorMistFormScript);
+            }
+
             switch (Template.AbilityEffectType)
             {
                 case AbilityEffectType.Missile:
@@ -502,6 +561,8 @@ namespace SOTOR.AbilitySystem
             return null;
         }
 
+        private static readonly float PlayerAimConeCos = (float)Math.Cos(15.0 * Math.PI / 180.0);
+
         private SotorTarget FindNearestEnemyTarget(Agent casterAgent)
         {
             var mission = Mission.Current;
@@ -519,6 +580,7 @@ namespace SOTOR.AbilitySystem
             var nearby = new MBList<Agent>();
             nearby = mission.GetNearbyEnemyAgents(origin.AsVec2, range, casterAgent.Team, nearby);
 
+            bool aimed = casterAgent.IsPlayerControlled;
             Agent best = null;
             float bestDist = float.MaxValue;
             foreach (var agent in nearby)
@@ -531,12 +593,13 @@ namespace SOTOR.AbilitySystem
                 var to = agent.CollisionCapsuleCenter - origin;
                 var toFlat = to;
                 toFlat.z = 0f;
-                if (Vec3.DotProduct(lookDir, toFlat.NormalizedCopy()) <= 0f)
+                float facing = Vec3.DotProduct(lookDir, toFlat.NormalizedCopy());
+                if (facing <= (aimed ? PlayerAimConeCos : 0f))
                 {
                     continue;
                 }
 
-                float d = to.Length;
+                float d = aimed ? to.Length + (1f - facing) * 100f : to.Length;
                 if (d < bestDist)
                 {
                     bestDist = d;

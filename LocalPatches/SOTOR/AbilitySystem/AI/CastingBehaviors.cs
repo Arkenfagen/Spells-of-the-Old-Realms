@@ -49,6 +49,11 @@ namespace SOTOR.AbilitySystem.AI
                 return;
             }
 
+            if (CurrentTarget == null || CurrentTarget.UtilityValue <= 0f)
+            {
+                return;
+            }
+
             var spawnLogic = Mission.Current.GetMissionBehavior<SotorSpawnLogic>();
             if (spawnLogic != null)
             {
@@ -156,12 +161,20 @@ namespace SOTOR.AbilitySystem.AI
             }
             float hysteresis = (Component != null && Component.CurrentCastingBehavior == this
                 && target.Formation == CurrentTarget.Formation) ? Hysteresis : 0f;
-            return _axisList.GeometricMean(target) + hysteresis;
+
+            float mean = _axisList.GeometricMean(target);
+            return mean > 0f ? mean + hysteresis : 0f;
         }
 
         public void SetCurrentTarget(Target target)
         {
             CurrentTarget = target;
+        }
+
+        public bool IsReadyToCast()
+        {
+            var ability = Agent.GetAbility(AbilityIndex);
+            return ability != null && !ability.IsOnCooldown() && ability.CanCast(Agent, out _);
         }
 
         public string DescribeZeroScore(Target target)
@@ -303,15 +316,19 @@ namespace SOTOR.AbilitySystem.AI
                 float step = Math.Max(blast * 2f, MinPathStep);
                 var dirToTarget = (pos - from).NormalizedCopy();
 
-                var probeLog = new System.Text.StringBuilder();
+                bool diagnose = SotorAimDiagnostics.Enabled;
+                var probeLog = diagnose ? new System.Text.StringBuilder() : null;
                 for (int i = 1; i <= PathSamples; i++)
                 {
                     float along = step * i;
                     if (along >= rayLen) break;
                     var probe = from + dirToTarget * along;
                     float share = CommonAIFunctions.AllyDensityAtPosition(Agent, probe, blast);
-                    var raw = CommonAIFunctions.AssessBlast(Agent, probe, blast);
-                    probeLog.Append($" [{along:0.0}m share={share:0.00} ally={raw.AllyCount} enemy={raw.EnemyCount}]");
+                    if (diagnose)
+                    {
+                        var raw = CommonAIFunctions.AssessBlast(Agent, probe, blast);
+                        probeLog.Append($" [{along:0.0}m share={share:0.00} ally={raw.AllyCount} enemy={raw.EnemyCount}]");
+                    }
                     if (share > AgentCastingBehaviorConfiguration.ExtremeAllyShare)
                     {
                         SotorAimDiagnostics.LogLineOfSight(Agent, AbilityTemplate, pos, dist, hitAgent,
@@ -321,7 +338,7 @@ namespace SOTOR.AbilitySystem.AI
                         return false;
                     }
                 }
-                pathProbeReport = " probes:" + probeLog;
+                if (diagnose) pathProbeReport = " probes:" + probeLog;
             }
 
             SotorAimDiagnostics.LogLineOfSight(Agent, AbilityTemplate, pos, dist, hitAgent, blockerIsEnemy,
@@ -390,6 +407,98 @@ namespace SOTOR.AbilitySystem.AI
             : base(agent, template, abilityIndex)
         {
             Hysteresis = 0.1f;
+        }
+    }
+
+    public class FightCastingBehavior : AoETargetedCastingBehavior
+    {
+        private readonly SotorFightAI.Need _need;
+        private readonly bool _self;
+        private readonly bool _single;
+        private readonly float _radius;
+        private bool? _lastReady;
+
+        public FightCastingBehavior(Agent agent, AbilityTemplate template, int abilityIndex)
+            : base(agent, template, abilityIndex)
+        {
+            Hysteresis = 0.1f;
+            _need = SotorFightAI.NeedOf(template);
+            _self = template.AbilityTargetType == AbilityTargetType.Self;
+            _single = template.AbilityTargetType == AbilityTargetType.SingleAlly
+                      || template.AbilityTargetType == AbilityTargetType.SingleEnemy;
+            float radius = AgentCastingBehaviorConfiguration.BlastRadiusOf(this);
+            if (radius <= 0f) radius = template.TargetCapturingRadius;
+            _radius = _self || _single ? 0f : Math.Max(1f, radius);
+        }
+
+        public static bool IsSingleOrSelf(AbilityTemplate template)
+        {
+            var t = template?.AbilityTargetType;
+            return t == AbilityTargetType.Self || t == AbilityTargetType.SingleAlly || t == AbilityTargetType.SingleEnemy;
+        }
+
+        protected override float CalculateUtility(Target target)
+        {
+
+            if (Agent.GetAbility(AbilityIndex)?.IsOnCooldown() != false) return 0f;
+            Agent center;
+            int count;
+            if (_self)
+            {
+                center = Agent;
+                count = SotorFightAI.Qualifies(Agent, _need) ? 1 : 0;
+            }
+            else
+            {
+                var spot = SotorFightAI.BestSpot(target.Formation, _need, _radius);
+                center = spot.Center;
+                count = spot.Count;
+            }
+            target.FightCount = count;
+            if (center != null)
+            {
+                target.Agent = center;
+                target.SelectedWorldPosition = center.Position;
+            }
+            int units = target.Formation?.CountOfUnits ?? 1;
+            int needed = _self || _single ? 1 : Math.Max(1, Math.Min(SotorFightAI.MinMenForArea, units));
+            if (count < needed) return 0f;
+            return base.CalculateUtility(target);
+        }
+
+        protected override Target UpdateTarget(Target target)
+        {
+            if (_self)
+            {
+                target.Agent = Agent;
+                target.SelectedWorldPosition = Agent.Position;
+                return target;
+            }
+            var center = target.Agent;
+            if (center != null && center.IsActive())
+            {
+                target.SelectedWorldPosition = center.Position;
+            }
+            return target;
+        }
+
+        public override List<BehaviorOption> CalculateUtility()
+        {
+            var scores = base.CalculateUtility();
+            BehaviorOption best = null;
+            foreach (var option in scores)
+            {
+                if (best == null || option.UtilityValue > best.UtilityValue) best = option;
+            }
+            bool ready = best != null && best.UtilityValue > 0f;
+            if (_lastReady != ready)
+            {
+                _lastReady = ready;
+                SotorLog.Debug(ready
+                    ? $"FightAI {Agent.Name}: {AbilityTemplate.StringID} ready - {best.Target.FightCount} man/men under it ({_need.Describe})."
+                    : $"FightAI {Agent.Name}: {AbilityTemplate.StringID} holds - nobody to cast it on yet ({_need.Describe}).");
+            }
+            return scores;
         }
     }
 
@@ -481,7 +590,7 @@ namespace SOTOR.AbilitySystem.AI
             bool should = SotorConduitAI.ShouldChannel(Agent, out var reason);
             if (reason != _lastReason)
             {
-                SotorLog.Info($"ConduitAI {Agent.Name}: {(should ? "CHANNEL" : "hold")} - {reason}");
+                SotorLog.Debug($"ConduitAI {Agent.Name}: {(should ? "CHANNEL" : "hold")} - {reason}");
                 _lastReason = reason;
             }
             return should ? ChannelUtility : 0f;
@@ -490,6 +599,86 @@ namespace SOTOR.AbilitySystem.AI
         public override List<BehaviorOption> CalculateUtility()
         {
 
+            var target = new Target { Formation = Agent.Formation, Agent = Agent };
+            target.UtilityValue = CalculateUtility(target);
+            LatestScores = new List<BehaviorOption>
+            {
+                new BehaviorOption { Target = target, Behavior = this, UtilityValue = target.UtilityValue }
+            };
+            return LatestScores;
+        }
+    }
+
+    public class ChampionCastingBehavior : AbstractAgentCastingBehavior
+    {
+        private const float RaiseUtility = 0.9f;
+
+        private string _lastReason;
+
+        public ChampionCastingBehavior(Agent agent, AbilityTemplate template, int abilityIndex)
+            : base(agent, template, abilityIndex)
+        {
+            Hysteresis = 0.1f;
+        }
+
+        protected override Target UpdateTarget(Target target)
+        {
+            target.Agent = Agent;
+            target.SelectedWorldPosition = Agent.Position + Agent.LookDirection * 2f;
+            return target;
+        }
+
+        protected override bool HaveLineOfSightToTarget(Target target)
+        {
+            return Agent.GetAbility(AbilityIndex)?.CanCast(Agent, out _) == true
+                   && IsTargetWithinAbilityRange(target) && FightIsHere(out _);
+        }
+
+        private bool FightIsHere(out string reason)
+        {
+
+            if (Mission.Current?.Mode == TaleWorlds.Core.MissionMode.Duel)
+            {
+                reason = "hold - a duel";
+                return false;
+            }
+            float range = AbilityTemplate.MaxDistance > 0f ? AbilityTemplate.MaxDistance : 30f;
+            if (CommonAIFunctions.AssessBlast(Agent, Agent.Position, range).EnemyCount > 0)
+            {
+                reason = $"RAISE - an enemy within {range:0}m";
+                return true;
+            }
+            if (SotorFightAI.MenInMelee(Agent.Team) > 0)
+            {
+                reason = "RAISE - his side is in melee";
+                return true;
+            }
+            reason = $"hold - no melee yet and no enemy within {range:0}m";
+            return false;
+        }
+
+        protected override float CalculateUtility(Target target)
+        {
+            var ability = Agent.GetAbility(AbilityIndex);
+            if (ability == null || ability.Template?.StringID != SotorNecromanticChampionHelper.AbilityId)
+            {
+                return 0f;
+            }
+            if (ability.IsOnCooldown() || !ability.CanCast(Agent, out _))
+            {
+                return 0f;
+            }
+            bool raise = FightIsHere(out var reason);
+            if (reason != _lastReason)
+            {
+                SotorLog.Debug($"ChampionAI {Agent.Name}: {reason}");
+                _lastReason = reason;
+            }
+            return raise ? RaiseUtility : 0f;
+        }
+
+        public override List<BehaviorOption> CalculateUtility()
+        {
             var target = new Target { Formation = Agent.Formation, Agent = Agent };
             target.UtilityValue = CalculateUtility(target);
             LatestScores = new List<BehaviorOption>

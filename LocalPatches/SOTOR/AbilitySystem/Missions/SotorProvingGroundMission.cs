@@ -20,20 +20,67 @@ namespace SOTOR.AbilitySystem.Missions
         private static readonly Vec2 PlayerSpawn = new Vec2(92.863f, 107.609f);
         private static readonly Vec2 ApprenticeSpawn = new Vec2(104.723f, 107.557f);
 
+        public sealed class Ground
+        {
+            public readonly string Scene;
+            public readonly Vec3 PlayerSpot;
+            public readonly Vec3 EnemySpot;
+            public readonly bool OwnAtmosphere;
+
+            public Ground(string scene, Vec3 playerSpot, Vec3 enemySpot, bool ownAtmosphere)
+            {
+                Scene = scene;
+                PlayerSpot = playerSpot;
+                EnemySpot = enemySpot;
+                OwnAtmosphere = ownAtmosphere;
+            }
+        }
+
+        public static readonly Ground ProvingGround = new Ground("sotor_proving_ground_01",
+            new Vec3(PlayerSpawn.x, PlayerSpawn.y, 0f), new Vec3(ApprenticeSpawn.x, ApprenticeSpawn.y, 0f), false);
+
+        public static readonly Ground Graveyard = new Ground(CampaignBehaviors.SotorGraveyardBehavior.GraveyardScene,
+            new Vec3(493.906f, 551.980f, 20.570f), new Vec3(509.065f, 541.550f, 20.655f), true);
+
         private readonly CharacterObject _apprentice;
         private readonly Hero _master;
         private readonly Action<bool> _onFinished;
+        private readonly Ground _ground;
 
         private Agent _playerAgent;
         private Agent _apprenticeAgent;
         private bool _finished;
         private float _endDelay;
 
-        public SotorProvingGroundMission(CharacterObject apprentice, Hero master = null, Action<bool> onFinished = null)
+        private readonly bool _knockoutOnly;
+
+        public SotorProvingGroundMission(CharacterObject apprentice, Hero master = null, Action<bool> onFinished = null, Ground ground = null,
+            bool knockoutOnly = false)
         {
             _apprentice = apprentice;
             _master = master;
             _onFinished = onFinished;
+            _ground = ground ?? ProvingGround;
+            _knockoutOnly = knockoutOnly;
+        }
+
+        public override void OnAgentHit(Agent affectedAgent, Agent affectorAgent, in MissionWeapon affectorWeapon, in Blow blow, in AttackCollisionData attackCollisionData)
+        {
+            base.OnAgentHit(affectedAgent, affectorAgent, affectorWeapon, blow, attackCollisionData);
+            if (!_knockoutOnly || _finished || affectedAgent == null) return;
+            if (affectedAgent != _apprenticeAgent && affectedAgent != _playerAgent) return;
+            if (affectedAgent.Health >= 1f) return;
+            affectedAgent.Health = 1f;
+            foreach (Agent a in new[] { _playerAgent, _apprenticeAgent })
+                if (a != null && a.IsActive()) a.SetMortalityState(Agent.MortalityState.Immortal);
+            try
+            {
+                affectedAgent.SetActionChannel(0, ActionIndexCache.Create("act_death_fall_back_heavy"), true, (AnimFlags)0, 0f, 1f, -0.2f, 0.4f, 0f, false, -0.2f, 0, true);
+            }
+            catch { }
+            try { _apprenticeAgent?.Formation?.SetMovementOrder(MovementOrder.MovementOrderStop); } catch { }
+            SotorLog.Info($"ProvingGround: {(affectedAgent == _playerAgent ? "the player" : _apprentice?.Name?.ToString())} knocked out (knockout-only duel).");
+            Finish(affectedAgent == _apprenticeAgent);
         }
 
         public override void AfterStart()
@@ -104,10 +151,10 @@ namespace SOTOR.AbilitySystem.Missions
 
         private void SpawnCombatants()
         {
-            var playerPos = OnGround(PlayerSpawn);
-            var apprenticePos = OnGround(ApprenticeSpawn);
+            var playerPos = OnGround(_ground.PlayerSpot);
+            var apprenticePos = OnGround(_ground.EnemySpot);
 
-            var toApprentice = (ApprenticeSpawn - PlayerSpawn).Normalized();
+            var toApprentice = (_ground.EnemySpot.AsVec2 - _ground.PlayerSpot.AsVec2).Normalized();
 
             var playerFormation = Mission.DefenderTeam?.GetFormation(FormationClass.Infantry);
             var apprenticeFormation = Mission.AttackerTeam?.GetFormation(FormationClass.Infantry);
@@ -165,9 +212,9 @@ namespace SOTOR.AbilitySystem.Missions
             }
         }
 
-        private Vec3 OnGround(Vec2 flat)
+        private Vec3 OnGround(Vec3 spot)
         {
-            var p = new Vec3(flat.x, flat.y, 0f, -1f);
+            var p = new Vec3(spot.x, spot.y, 0f, -1f);
             try
             {
                 p.z = Mission.Scene.GetGroundHeightAtPosition(p);
@@ -176,6 +223,8 @@ namespace SOTOR.AbilitySystem.Missions
             {
                 SotorLog.Warn($"ProvingGround: ground height lookup failed ({ex.GetType().Name}); using 0.");
             }
+
+            if (spot.z > p.z) p.z = spot.z;
             return p;
         }
 
@@ -335,12 +384,21 @@ namespace SOTOR.AbilitySystem.Missions
             base.OnRemoveBehavior();
         }
 
-        public static Mission Open(CharacterObject apprentice, Hero master = null, Action<bool> onFinished = null)
+        public static Mission Open(CharacterObject apprentice, Hero master = null, Action<bool> onFinished = null, Ground ground = null,
+            bool knockoutOnly = false)
         {
+            ground = ground ?? ProvingGround;
+            var rec = SandBoxMissions.CreateSandBoxMissionInitializerRecord(ground.Scene, "", false, DecalAtlasGroup.All);
+            if (ground.OwnAtmosphere)
+            {
+
+                rec.PlayingInCampaignMode = false;
+                rec.AtmosphereOnCampaign = AtmosphereInfo.GetInvalidAtmosphereInfo();
+            }
             return MissionState.OpenNew(
                 "SotorProvingGround",
 
-                SandBoxMissions.CreateSandBoxMissionInitializerRecord("sotor_proving_ground_01", "", false, DecalAtlasGroup.All),
+                rec,
                 mission => new MissionBehavior[]
                 {
                     new MissionOptionsComponent(),
@@ -349,7 +407,7 @@ namespace SOTOR.AbilitySystem.Missions
                     new MissionAgentLookHandler(),
                     new BasicLeaveMissionLogic(),
                     new AgentHumanAILogic(),
-                    new SotorProvingGroundMission(apprentice, master, onFinished),
+                    new SotorProvingGroundMission(apprentice, master, onFinished, ground, knockoutOnly),
                     new MissionHardBorderPlacer(),
                     new MissionBoundaryPlacer(),
                     new MissionBoundaryCrossingHandler(),

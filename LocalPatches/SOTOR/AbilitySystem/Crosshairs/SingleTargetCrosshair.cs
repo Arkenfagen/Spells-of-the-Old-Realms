@@ -69,6 +69,7 @@ namespace SOTOR.AbilitySystem.Crosshairs
         {
             base.Show();
             _cachedTarget = null;
+            try { SotorLog.Info($"SingleTargetCrosshair ({_template?.StringID}): aiming through the screen center (the hidden cursor sits at {Input.MousePositionRanged})."); } catch { }
         }
 
         public override void Hide()
@@ -89,13 +90,15 @@ namespace SOTOR.AbilitySystem.Crosshairs
                 return;
             }
 
-            _missionScreen.ScreenPointToWorldRay(Input.MousePositionRanged, out Vec3 rayBegin, out Vec3 rayEnd);
+            _missionScreen.ScreenPointToWorldRay(ReticlePoint, out Vec3 rayBegin, out Vec3 rayEnd);
 
+            bool wantsAllyRay = _template.AbilityTargetType == AbilityTargetType.SingleAlly
+                || _template.AbilityTargetType == AbilityTargetType.AlliesInAOE;
             Agent hit;
             float dist;
             using (new TWSharedMutexReadLock(Scene.PhysicsAndRayCastLock))
             {
-                hit = _mission.RayCastForClosestAgent(rayBegin, rayEnd, -1, 0.05f, out dist);
+                hit = _mission.RayCastForClosestAgent(rayBegin, rayEnd, wantsAllyRay ? -1 : _caster.Index, 0.05f, out dist);
             }
 
             if (hit == null)
@@ -131,6 +134,9 @@ namespace SOTOR.AbilitySystem.Crosshairs
 
         private void LockTarget(Agent newTarget, uint? glowColor)
         {
+
+            if (newTarget != _cachedTarget)
+                SotorLog.Info($"Target lock ({_template?.StringID}): '{newTarget?.Name}' glows {(glowColor == friendColor ? "green" : "red")}.");
             _cachedTarget = newTarget;
             SetContour(_cachedTarget, glowColor);
             IsTargetLocked = true;

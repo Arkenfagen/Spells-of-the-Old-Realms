@@ -11,6 +11,8 @@ namespace SOTOR.AbilitySystem
                 return false;
             }
 
+            if (SotorMythicHooks.SpellsOn(mission)) return true;
+
             var mode = (int)mission.Mode;
             return mode == 2 || mode == 4;
         }
@@ -18,6 +20,11 @@ namespace SOTOR.AbilitySystem
         public static bool IsBattleAbilityContext(Mission mission)
         {
             if (mission == null)
+            {
+                return false;
+            }
+
+            if (SotorMythicHooks.BansMagic(mission))
             {
                 return false;
             }
@@ -52,8 +59,10 @@ namespace SOTOR.AbilitySystem
                 foreach (var behavior in mission.MissionBehaviors)
                 {
                     string name = behavior?.GetType().Name;
+
                     if (name == "TournamentFightMissionController"
-                        || name == "ArenaPracticeFightMissionController")
+                        || name == "ArenaPracticeFightMissionController"
+                        || name == "FourbFightClubController")
                     {
                         found = true;
                         break;
@@ -70,9 +79,48 @@ namespace SOTOR.AbilitySystem
             return found;
         }
 
+        private static readonly string[] FourberieMissionControllers =
+        {
+            "FourbMissionController", "BanditryMissionController", "FourbSafeHouseController", "FourbFightClubController",
+            "FourbPitCivilcontroller", "FStealthMissionLogic", "FStealthSubMissionLogic",
+        };
+
+        private static Mission _fourberieCacheMission;
+        private static bool _fourberieCacheResult;
+
+        public static bool IsFourberieMission(Mission mission)
+        {
+            if (mission == null) return false;
+            if (ReferenceEquals(mission, _fourberieCacheMission)) return _fourberieCacheResult;
+            bool found = false;
+            try
+            {
+                foreach (var behavior in mission.MissionBehaviors)
+                {
+                    string name = behavior?.GetType().Name;
+                    if (name != null && System.Array.IndexOf(FourberieMissionControllers, name) >= 0)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            catch
+            {
+                found = false;
+            }
+            _fourberieCacheMission = mission;
+            _fourberieCacheResult = found;
+            return found;
+        }
+
         public static bool IsMagicAllowedInMission(Mission mission)
         {
             if (mission == null) return false;
+
+            if (SotorMythicHooks.BansMagic(mission)) return false;
+
+            if (SotorMythicHooks.SpellsOn(mission)) return true;
 
             if ((int)mission.CombatType == CombatTypeNone) return false;
 

@@ -31,6 +31,13 @@ namespace SOTOR.AbilitySystem.Rivals
             return playerMasteredHighMagic && !HouseIgnoresLoremasters(masterHouseTrad);
         }
 
+        public const int DefaultFriendshipRelation = 51;
+
+        public static bool FriendshipWaivesRank(int relation, int minRelation = DefaultFriendshipRelation)
+        {
+            return relation >= minRelation;
+        }
+
         public static TeachOutcome Resolve(
             bool atWar,
             Trad masterHouseTrad,
@@ -40,10 +47,16 @@ namespace SOTOR.AbilitySystem.Rivals
             int playerClanTier = 0,
             int masterCasterLevel = 0,
             int playerCasterLevel = 0,
-            bool playerMasteredHighMagic = false)
+            bool playerMasteredHighMagic = false,
+            int relation = 0,
+            int friendshipMinRelation = DefaultFriendshipRelation,
+            bool refuseSmallerClans = true,
+            bool refuseWeakerCasters = true)
         {
 
             bool exempt = LoremasterExemptionApplies(playerMasteredHighMagic, masterHouseTrad);
+
+            bool friend = FriendshipWaivesRank(relation, friendshipMinRelation);
 
             if (atWar) return TeachOutcome.VetoWar;
 
@@ -54,12 +67,12 @@ namespace SOTOR.AbilitySystem.Rivals
                 return TeachOutcome.VetoDoctrine;
             }
 
-            if (!exempt && IsBeneathHisNotice(masterClanTier, playerClanTier))
+            if (refuseSmallerClans && !exempt && !friend && IsBeneathHisNotice(masterClanTier, playerClanTier))
             {
                 return TeachOutcome.VetoStanding;
             }
 
-            if (!exempt && IsTooIgnorantToTeach(masterCasterLevel, playerCasterLevel))
+            if (refuseWeakerCasters && !exempt && !friend && IsTooIgnorantToTeach(masterCasterLevel, playerCasterLevel))
             {
                 return TeachOutcome.VetoIgnorance;
             }

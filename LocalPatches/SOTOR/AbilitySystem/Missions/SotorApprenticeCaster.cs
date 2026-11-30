@@ -19,6 +19,8 @@ namespace SOTOR.AbilitySystem.Missions
             public List<string> Abilities;
             public float MaxWinds;
             public SpellCastingLevel Level;
+
+            public Agent Owner;
         }
 
         private static readonly Dictionary<int, Loadout> _byAgent = new Dictionary<int, Loadout>();
@@ -66,7 +68,6 @@ namespace SOTOR.AbilitySystem.Missions
 
             var masterLevel = SotorSpellcraftHelper.GetCastingLevel(master);
             var level = ApprenticeLevelFor(masterLevel);
-            int maxTier = MaxSpellTierFor(level);
 
             var trad = SotorRivalSeeder.SocialTradition(master);
             string loreId = SotorTraditions.LoreIdFor(trad);
@@ -76,13 +77,34 @@ namespace SOTOR.AbilitySystem.Missions
                 return false;
             }
 
+            SotorLog.Info($"ApprenticeCaster: '{agent.Name}' fights for {master.Name} (master={masterLevel}).");
+            return EquipSchool(agent, loreId, level);
+        }
+
+        public static bool EquipSchool(Agent agent, string loreId, SpellCastingLevel level, IEnumerable<string> extra = null, float maxWinds = 0f,
+            bool noHexes = false, ICollection<string> hexesKept = null)
+        {
+            if (agent == null || loreId == null) return false;
+            int maxTier = MaxSpellTierFor(level);
+            bool Barred(AbilityTemplate t) =>
+                noHexes && t.AbilityEffectType == AbilityEffectType.Hex && (hexesKept == null || !hexesKept.Contains(t.StringID));
+
             var abilities = new List<string>();
             foreach (var template in AbilityFactory.GetTemplatesByLore(loreId))
             {
                 if (template?.StringID == null) continue;
                 if (template.SpellTier > maxTier) continue;
+                if (Barred(template)) continue;
                 abilities.Add(template.StringID);
             }
+            if (extra != null)
+                foreach (string id in extra)
+                {
+                    var template = id == null ? null : AbilityFactory.GetTemplate(id);
+                    if (template == null || abilities.Contains(id)) continue;
+                    if (Barred(template)) continue;
+                    abilities.Add(id);
+                }
 
             if (abilities.Count == 0)
             {
@@ -91,10 +113,10 @@ namespace SOTOR.AbilitySystem.Missions
             }
 
             int spellcraft = SotorTraditions.SpellcraftForLevel(SpellcraftBandFor(level), 0.5f);
-            float maxWinds = SotorSpellcraftHelper.BaseMaxWinds
-                             + SotorSpellcraftHelper.MaxWindsPerSpellcraftPoint * spellcraft;
+            if (maxWinds <= 0f)
+                maxWinds = SotorSpellcraftHelper.BaseMaxWinds + SotorSpellcraftHelper.MaxWindsPerSpellcraftPoint * spellcraft;
 
-            _byAgent[agent.Index] = new Loadout { Abilities = abilities, MaxWinds = maxWinds, Level = level };
+            _byAgent[agent.Index] = new Loadout { Abilities = abilities, MaxWinds = maxWinds, Level = level, Owner = agent };
 
             try
             {
@@ -123,13 +145,12 @@ namespace SOTOR.AbilitySystem.Missions
                 var t = AbilityFactory.GetTemplate(id);
                 detail.Add($"{id}(T{t?.SpellTier ?? 0})");
             }
-            SotorLog.Info($"ApprenticeCaster: '{agent.Name}' fights for {master.Name}. "
-                          + $"master={masterLevel} -> apprentice={level} (tier cap {maxTier}), school={loreId}, "
+            SotorLog.Info($"ApprenticeCaster: '{agent.Name}' casts at {level} (tier cap {maxTier}), school={loreId}, "
                           + $"{abilities.Count} spell(s): [{string.Join(", ", detail)}]");
 
             var component = agent.GetComponent<AbilityComponent>();
             bool brain = agent.GetComponent<WizardAIComponent>() != null;
-            SotorLog.Info($"ApprenticeCaster VERIFY '{agent.Name}': isAbilityUser={agent.IsAbilityUser()} "
+            SotorLog.Debug($"ApprenticeCaster VERIFY '{agent.Name}': isAbilityUser={agent.IsAbilityUser()} "
                           + $"isSpellCaster={agent.IsSpellCaster()} selected={agent.GetSelectedAbilities().Count} "
                           + $"known={component?.KnownAbilitySystem.Count ?? 0} "
                           + $"current={component?.CurrentAbility?.StringID ?? "none"} brain={brain} "
@@ -141,9 +162,9 @@ namespace SOTOR.AbilitySystem.Missions
                 foreach (var ability in component?.KnownAbilitySystem ?? new List<Ability>())
                 {
                     var t = ability?.Template;
-                    if (t == null) { SotorLog.Info("ApprenticeCaster LOADOUT: an ability with a NULL template."); continue; }
+                    if (t == null) { SotorLog.Debug("ApprenticeCaster LOADOUT: an ability with a NULL template."); continue; }
                     var eff = TriggeredEffectManager.GetTemplate(t.TriggeredEffectID);
-                    SotorLog.Info($"ApprenticeCaster LOADOUT '{t.StringID}': type={ability.GetType().Name} "
+                    SotorLog.Debug($"ApprenticeCaster LOADOUT '{t.StringID}': type={ability.GetType().Name} "
                                   + $"effect={t.AbilityEffectType} target={t.AbilityTargetType} "
                                   + $"triggeredEffect='{t.TriggeredEffectID}' resolved={eff != null} "
                                   + $"blastRadius={(eff?.Radius ?? 0f):0.##} tickInterval={t.TickInterval} "
@@ -169,7 +190,11 @@ namespace SOTOR.AbilitySystem.Missions
         private static Loadout For(Agent agent)
         {
             if (agent == null) return null;
-            return _byAgent.TryGetValue(agent.Index, out var loadout) ? loadout : null;
+            if (!_byAgent.TryGetValue(agent.Index, out var loadout)) return null;
+            if (ReferenceEquals(loadout.Owner, agent)) return loadout;
+
+            _byAgent.Remove(agent.Index);
+            return null;
         }
 
         public static List<string> AbilitiesFor(Agent agent)

@@ -71,6 +71,10 @@ namespace SOTOR.AbilitySystem.AI
                 { typeof(SummoningCastingBehavior), CreateSummoningAxis() },
 
                 { typeof(ArcaneConduitCastingBehavior), _ => new List<Axis>() },
+
+                { typeof(ChampionCastingBehavior), _ => new List<Axis>() },
+
+                { typeof(FightCastingBehavior), CreateFightAxis() },
             };
 
         public static List<Target> FindTargets(Agent agent, AbilityTemplate abilityTemplate)
@@ -121,6 +125,26 @@ namespace SOTOR.AbilitySystem.AI
                     if (template != null && template.StringID == SotorArcaneConduitHelper.AbilityId)
                     {
                         list.Add(new ArcaneConduitCastingBehavior(agent, template, index));
+                        index++;
+                        continue;
+                    }
+
+                    if (template != null && template.StringID == SotorNecromanticChampionHelper.AbilityId)
+                    {
+                        list.Add(new ChampionCastingBehavior(agent, template, index));
+                        index++;
+                        continue;
+                    }
+
+                    if (template != null && template.StringID == SotorMythicPowers.MistFormId)
+                    {
+                        index++;
+                        continue;
+                    }
+
+                    if (template != null && SotorFightAI.NeedOf(template).Gated)
+                    {
+                        list.Add(new FightCastingBehavior(agent, template, index));
                         index++;
                         continue;
                     }
@@ -256,6 +280,25 @@ namespace SOTOR.AbilitySystem.AI
                 new Axis(0f, 20f, x => 1f - x, CommonAIDecisionFunctions.TargetDistanceToHostiles()),
                 new Axis(0f, CommonAIDecisionFunctions.CalculateTeamTotalPower(behavior.Agent.Team), x => x, CommonAIDecisionFunctions.FormationPower()) { Name = "power" },
                 new Axis(1f, 2.5f, x => 1f - x, CommonAIDecisionFunctions.Dispersedness())
+            };
+        }
+
+        private static Func<AbstractAgentCastingBehavior, List<Axis>> CreateFightAxis()
+        {
+            return behavior =>
+            {
+                float full = FightCastingBehavior.IsSingleOrSelf(behavior.AbilityTemplate) ? 1f : SotorFightAI.AreaSaturation;
+                var fight = new Axis(0f, full, x => x, t => t.FightCount) { Name = "fight" };
+                List<Axis> axes = IsHexLike(behavior)
+                    ? CreateHexAxisList(behavior)
+                    : new List<Axis>
+                    {
+                        new Axis(0f, 50f, x => ScoringFunctions.Logistic(0.4f, 1f, 20f)(1f - x), CommonAIDecisionFunctions.DistanceToTarget(() => behavior.Agent.Position)) { Name = "dist" },
+                        new Axis(0f, CommonAIDecisionFunctions.CalculateTeamTotalPower(behavior.Agent.Team), x => x, CommonAIDecisionFunctions.FormationPower()) { Name = "power" },
+                        new Axis(1f, 2.5f, x => 1f - x, CommonAIDecisionFunctions.Dispersedness()),
+                    };
+                axes.Add(fight);
+                return axes;
             };
         }
 

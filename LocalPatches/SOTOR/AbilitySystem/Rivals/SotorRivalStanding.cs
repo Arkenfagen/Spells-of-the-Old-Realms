@@ -86,7 +86,9 @@ namespace SOTOR.AbilitySystem.Rivals
             if (trad == Trad.None || _tradition == null || delta == 0) return;
             int before = GetTradition(trad);
             ApplyTradition(trad, delta);
-            int lords = affectLords ? ApplyLordRelation(trad, delta) : 0;
+
+            var batch = affectLords ? new RelationBatch() : null;
+            int lords = affectLords ? ApplyLordRelation(trad, delta, batch) : 0;
 
             SotorLog.Info($"RivalStanding: {trad} {before} -> {GetTradition(trad)} ({delta:+#;-#;0})"
                           + (affectLords ? $", {lords} lord(s) moved by {LordShareOf(delta):+#;-#;0} ({SotorSettings.StandingLordSharePercent}% share)." : "."));
@@ -103,7 +105,7 @@ namespace SOTOR.AbilitySystem.Rivals
                     if (spill != 0)
                     {
                         ApplyTradition(other, spill);
-                        if (affectLords) ApplyLordRelation(other, spill);
+                        if (affectLords) ApplyLordRelation(other, spill, batch);
                     }
                 }
             }
@@ -118,10 +120,12 @@ namespace SOTOR.AbilitySystem.Rivals
                     if (spill != 0)
                     {
                         ApplyTradition(other, spill);
-                        if (affectLords) ApplyLordRelation(other, spill);
+                        if (affectLords) ApplyLordRelation(other, spill, batch);
                     }
                 }
             }
+
+            batch?.Flush($"{trad} event");
 
             if (!silent)
             {
@@ -145,6 +149,8 @@ namespace SOTOR.AbilitySystem.Rivals
             var lost = new List<Trad>();
             int gainedLords = 0, lostLords = 0;
 
+            var batch = new RelationBatch();
+
             foreach (var reader in SotorTraditions.AllTraditions)
             {
                 int delta = SotorTraditions.LearnStandingDelta(reader, learned, baseAmount);
@@ -152,10 +158,11 @@ namespace SOTOR.AbilitySystem.Rivals
 
                 ChangeTradition(reader, delta, silent: true);
 
-                int lords = ApplyLearningRelationToLords(reader, delta);
+                int lords = ApplyLearningRelationToLords(reader, delta, batch);
                 if (delta > 0) { gained.Add(reader); gainedLords += lords; }
                 else { lost.Add(reader); lostLords += lords; }
             }
+            batch.Flush($"learning {learned}");
 
             string gainedLine = NotifyLearningBatch(gained, gainedLords, rose: true);
             string lostLine = NotifyLearningBatch(lost, lostLords, rose: false);
@@ -187,14 +194,13 @@ namespace SOTOR.AbilitySystem.Rivals
             return scaled;
         }
 
-        private static int ApplyLordRelation(Trad trad, int standingDelta)
+        private static int ApplyLordRelation(Trad trad, int standingDelta, RelationBatch batch)
         {
-            if (trad == Trad.None || standingDelta == 0) return 0;
+            if (trad == Trad.None || standingDelta == 0 || batch == null) return 0;
 
             int delta = LordShareOf(standingDelta);
             if (delta == 0) return 0;
             int moved = 0;
-            int actuallyChanged = 0;
 
             foreach (var hero in Hero.AllAliveHeroes)
             {
@@ -204,28 +210,64 @@ namespace SOTOR.AbilitySystem.Rivals
                 if (!hero.IsAbilityUser()) continue;
                 if (SotorRivalSeeder.SocialTradition(hero) != trad) continue;
 
-                int before = (int)hero.GetRelationWithPlayer();
-
-                ChangeRelationAction.ApplyPlayerRelation(hero, delta, affectRelatives: false, showQuickNotification: false);
-
-                int after = (int)hero.GetRelationWithPlayer();
-                if (after != before) actuallyChanged++;
+                batch.Add(hero, delta);
                 moved++;
-
-                SotorLog.Info($"  RivalStanding lord: {hero.Name} ({trad}, {hero.Clan?.Name?.ToString() ?? "no clan"}) "
-                              + $"relation {before} -> {after} (asked {delta:+#;-#;0}"
-                              + (after - before != delta ? $", GOT {after - before:+#;-#;0}" : string.Empty) + ").");
             }
 
-            SotorLog.Info($"RivalStanding: {trad} lord pass, {moved} matched the order, {actuallyChanged} actually moved "
-                          + $"(asked {delta:+#;-#;0} each).");
+            SotorLog.Info($"RivalStanding: {trad} lord pass, {moved} matched the order (asked {delta:+#;-#;0} each).");
             return moved;
         }
 
-        private static int ApplyLearningRelationToLords(Trad reader, int traditionDelta)
+        private sealed class RelationBatch
+        {
+            private sealed class Entry
+            {
+                public Hero PlayerSide;
+                public int Delta;
+                public readonly List<string> Wizards = new List<string>();
+            }
+
+            private readonly Dictionary<Hero, Entry> _byLeader = new Dictionary<Hero, Entry>();
+
+            public void Add(Hero lord, int delta)
+            {
+                if (lord == null || delta == 0 || Campaign.Current == null) return;
+                Campaign.Current.Models.DiplomacyModel.GetHeroesForEffectiveRelation(
+                    Hero.MainHero, lord, out var mine, out var theirs);
+                if (mine == null || theirs == null || mine == theirs) return;
+
+                if (!_byLeader.TryGetValue(theirs, out var e))
+                {
+                    e = new Entry { PlayerSide = mine };
+                    _byLeader[theirs] = e;
+                }
+
+                if (System.Math.Abs(delta) > System.Math.Abs(e.Delta)) e.Delta = delta;
+                e.Wizards.Add($"{lord.Name} {delta:+#;-#;0}");
+            }
+
+            public void Flush(string label)
+            {
+                int changed = 0;
+                foreach (var kv in _byLeader)
+                {
+                    var theirs = kv.Key;
+                    var e = kv.Value;
+                    int before = CharacterRelationManager.GetHeroRelation(e.PlayerSide, theirs);
+                    e.PlayerSide.SetPersonalRelation(theirs, before + e.Delta);
+                    int after = CharacterRelationManager.GetHeroRelation(e.PlayerSide, theirs);
+                    if (after != before) changed++;
+                    SotorLog.Info($"  RivalStanding relation: {theirs.Name} {before} -> {after} ({e.Delta:+#;-#;0}) "
+                                  + $"for [{string.Join(", ", e.Wizards)}]");
+                }
+                SotorLog.Info($"RivalStanding: {label} wrote {_byLeader.Count} relation(s), {changed} actually moved.");
+                _byLeader.Clear();
+            }
+        }
+
+        private static int ApplyLearningRelationToLords(Trad reader, int traditionDelta, RelationBatch batch)
         {
             int count = 0;
-            int actuallyChanged = 0;
             foreach (var hero in Hero.AllAliveHeroes)
             {
                 if (hero == null || hero == Hero.MainHero) continue;
@@ -238,22 +280,14 @@ namespace SOTOR.AbilitySystem.Rivals
                 int level = SotorRivalSeeder.HeroCasterLevel(hero, hero.Clan?.Tier ?? 0);
 
                 int delta = ScaleByLordShare(SotorTraditions.LearnRelationForLord(traditionDelta, level));
-                int before = (int)hero.GetRelationWithPlayer();
 
-                ChangeRelationAction.ApplyPlayerRelation(hero, delta, affectRelatives: false, showQuickNotification: false);
-
-                int after = (int)hero.GetRelationWithPlayer();
-                if (after != before) actuallyChanged++;
-
-                SotorLog.Info($"  RivalStanding lord: {hero.Name} ({reader}, lvl {level}) "
-                              + $"relation {before} -> {after} (asked {delta:+#;-#;0}"
-                              + (after - before != delta ? $", GOT {after - before:+#;-#;0}" : string.Empty) + ").");
+                batch.Add(hero, delta);
             }
 
             if (count > 0)
             {
-                SotorLog.Info($"RivalStanding: {reader} learning pass, {count} matched the order, "
-                              + $"{actuallyChanged} actually moved (tradition delta {traditionDelta:+#;-#;0}).");
+                SotorLog.Info($"RivalStanding: {reader} learning pass, {count} matched the order "
+                              + $"(tradition delta {traditionDelta:+#;-#;0}).");
             }
             return count;
         }

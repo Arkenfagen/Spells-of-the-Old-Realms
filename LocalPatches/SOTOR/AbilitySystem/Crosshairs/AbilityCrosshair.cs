@@ -63,6 +63,8 @@ namespace SOTOR.AbilitySystem.Crosshairs
             CrosshairType = template.CrosshairType;
         }
 
+        protected static Vec2 ReticlePoint => new Vec2(0.5f, 0.5f);
+
         public bool TryGetCameraAimDirection(out Vec3 direction)
         {
             direction = Vec3.Forward;
@@ -74,7 +76,7 @@ namespace SOTOR.AbilitySystem.Crosshairs
             try
             {
 
-                _missionScreen.ScreenPointToWorldRay(Input.MousePositionRanged, out Vec3 rayBegin, out Vec3 rayEnd);
+                _missionScreen.ScreenPointToWorldRay(ReticlePoint, out Vec3 rayBegin, out Vec3 rayEnd);
                 Vec3 segment = rayEnd - rayBegin;
                 if (segment.LengthSquared < 1e-6f)
                 {
@@ -86,7 +88,8 @@ namespace SOTOR.AbilitySystem.Crosshairs
                 Agent hitAgent;
                 using (new TWSharedMutexReadLock(Scene.PhysicsAndRayCastLock))
                 {
-                    hitAgent = _mission.RayCastForClosestAgent(rayBegin, rayEnd, -1, 0.05f, out agentDist);
+
+                    hitAgent = _mission.RayCastForClosestAgent(rayBegin, rayEnd, _caster.Index, 0.05f, out agentDist);
                 }
 
                 aimPoint = hitAgent != null ? hitAgent.GetChestGlobalPosition() : rayEnd;

@@ -27,6 +27,8 @@ namespace SOTOR.AbilitySystem
         private bool _battleResultReached;
         private int _timeRequestID = 1338;
 
+        internal static bool MainAgentHeld;
+
         private const float PostCastSuppressDuration = 0.3f;
         private float _postCastSuppressUntil;
 
@@ -66,11 +68,13 @@ namespace SOTOR.AbilitySystem
                     ? "clock frozen - no time-advancing mod active, so nothing was owed"
                     : (_battleRegenGranted > 0.01f
                         ? $"credited {_battleRegenGranted:0.##} Winds at the map rate"
-                        : "nothing credited - the recharge rate is zero, usually armour weight");
+                        : "nothing credited - the recharge rate is zero, usually armor weight");
                 SotorLog.Info($"BattleWindsRegen: mission over, campaign time advanced {elapsed:0.00}h; {what}.");
             }
 
             BleedOverMaxWinds(_battleStartMaxWinds);
+
+            SotorMistFormScript.RestoreAfterMission();
             RemoveMissionOnlyPatches();
             base.OnRemoveBehavior();
         }
@@ -151,8 +155,8 @@ namespace SOTOR.AbilitySystem
 
             try
             {
-                SubModule.HarmonyInstance?.PatchCategory(
-                    typeof(SubModule).Assembly, SotorPatchCategories.MissionOnly);
+                foreach (var assembly in SotorPatchCategories.Assemblies)
+                    SubModule.HarmonyInstance?.PatchCategory(assembly, SotorPatchCategories.MissionOnly);
                 _missionPatchesApplied = true;
                 SotorLog.Info("Mission-only Harmony patches applied (combat-actions lockout live).");
             }
@@ -171,8 +175,8 @@ namespace SOTOR.AbilitySystem
 
             try
             {
-                SubModule.HarmonyInstance?.UnpatchCategory(
-                    typeof(SubModule).Assembly, SotorPatchCategories.MissionOnly);
+                foreach (var assembly in SotorPatchCategories.Assemblies)
+                    SubModule.HarmonyInstance?.UnpatchCategory(assembly, SotorPatchCategories.MissionOnly);
                 SotorLog.Info("Mission-only Harmony patches removed (off the campaign map / doll).");
             }
             catch (System.Exception ex)
@@ -188,6 +192,9 @@ namespace SOTOR.AbilitySystem
         public override void EarlyStart()
         {
             base.EarlyStart();
+            MainAgentHeld = false;
+
+            SotorMistFormScript.RestoreAfterMission();
 
             ApplyMissionOnlyPatches();
 
@@ -213,6 +220,10 @@ namespace SOTOR.AbilitySystem
                 {
                     _castSlotKeys[slot] = sotorCategory?.GetGameKey(SotorGameKeyContext.CastSpellSlot1 + slot);
                 }
+
+                var combat = HotKeyManager.GetCategory("CombatHotKeyCategory");
+                _confirmCastKey = combat?.GetGameKey((int)GameKeyDefinition.Attack);
+                _cancelCastKey = combat?.GetGameKey((int)GameKeyDefinition.Defend);
             }
             catch (System.Exception ex)
             {
@@ -299,6 +310,18 @@ namespace SOTOR.AbilitySystem
             {
                 TickBattleWindsRegen(dt);
 
+                SotorRedFury.Tick();
+
+                if (SotorChampionMissionLogic.IsPossessedChampion(Agent.Main))
+                {
+                    if (Agent.Main.IsActive() && !ScreenManager.GetMouseVisibility() && !Mission.IsOrderMenuOpen
+                        && IsQuickCastMenuKeyPressed())
+                    {
+                        SotorChampionMissionLogic.ReturnFromChampion(Agent.Main);
+                    }
+                    return;
+                }
+
                 if (Agent.Main != null)
                 {
                     EnsureMainAgentAbilityComponent();
@@ -363,6 +386,12 @@ namespace SOTOR.AbilitySystem
             });
         }
 
+        public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
+        {
+            base.OnAgentRemoved(affectedAgent, affectorAgent, agentState, blow);
+            SotorRedFury.OnAgentRemoved(affectedAgent, affectorAgent, agentState);
+        }
+
         private void TryAttachAbilityComponent(Agent agent, string phase)
         {
             if (agent == null || agent.GetComponent<AbilityComponent>() != null)
@@ -378,7 +407,7 @@ namespace SOTOR.AbilitySystem
 
             if (!agent.IsMainAgent)
             {
-                SotorLog.Info(
+                SotorLog.Debug(
                     $"CasterAgent: attached AbilityComponent to '{agent.Name}' at {phase} " +
                     $"(equipped={agent.GetSelectedAbilities().Count}, mode={(int)Mission.Mode}).");
             }
@@ -500,6 +529,28 @@ namespace SOTOR.AbilitySystem
 
         private GameKey[] _castSlotKeys;
 
+        private GameKey _confirmCastKey;
+        private GameKey _cancelCastKey;
+
+        internal static bool IsGameKeyPressed(GameKey key, InputKey fallback)
+        {
+            if (key == null)
+            {
+                return Input.IsKeyPressed(fallback);
+            }
+            var kb = key.KeyboardKey;
+            var ctrl = key.ControllerKey;
+            bool bound = (kb != null && kb.InputKey != InputKey.Invalid)
+                      || (ctrl != null && ctrl.InputKey != InputKey.Invalid);
+            if (!bound)
+            {
+
+                return false;
+            }
+            return (kb != null && kb.InputKey != InputKey.Invalid && Input.IsKeyPressed(kb.InputKey))
+                || (ctrl != null && ctrl.InputKey != InputKey.Invalid && Input.IsKeyPressed(ctrl.InputKey));
+        }
+
         private int PressedCastSlotIndex()
         {
             if (_castSlotKeys == null)
@@ -574,7 +625,7 @@ namespace SOTOR.AbilitySystem
             }
 
             if ((_currentState == AbilityModeState.QuickMenuSelection || _currentState == AbilityModeState.Targeting)
-                && Input.IsKeyPressed(InputKey.RightMouseButton))
+                && IsGameKeyPressed(_cancelCastKey, InputKey.RightMouseButton))
             {
                 DisableAbilityMode();
                 return;
@@ -608,7 +659,7 @@ namespace SOTOR.AbilitySystem
 
                     var aimCrosshair = _abilityComponent?.CurrentAbility?.Crosshair;
                     aimCrosshair?.Tick();
-                    if (Input.IsKeyPressed(InputKey.LeftMouseButton))
+                    if (IsGameKeyPressed(_confirmCastKey, InputKey.LeftMouseButton))
                     {
                         if (IsCrosshairReadyToFire(aimCrosshair))
                         {
@@ -631,9 +682,19 @@ namespace SOTOR.AbilitySystem
                 return;
             }
 
+            if (ability.StringID == SotorNecromanticChampionHelper.AbilityId && SotorChampionMissionLogic.CanPossess(Agent.Main))
+            {
+                DisableAbilityMode(suppressWeaponRestore: true);
+                SotorChampionMissionLogic.Possess(Agent.Main);
+                return;
+            }
+
             if (ability.IsDisabled(Agent.Main, out var disabledReason))
             {
-                SotorLog.Info($"Spell commit: '{ability.StringID}' disabled: {disabledReason?.ToString() ?? "unknown"}");
+                string why = ability.StringID == SotorNecromanticChampionHelper.AbilityId
+                    ? " (possession refused: " + SotorChampionMissionLogic.PossessBlockReason(Agent.Main) + ")"
+                    : "";
+                SotorLog.Info($"Spell commit: '{ability.StringID}' disabled: {disabledReason?.ToString() ?? "unknown"}{why}");
                 DisableAbilityMode();
                 return;
             }
@@ -977,17 +1038,11 @@ namespace SOTOR.AbilitySystem
             for (int i = 0; i < _castStancePsys.Length; i++)
             {
                 var entity = (_castStanceEntities != null && i < _castStanceEntities.Length) ? _castStanceEntities[i] : null;
-                if (entity != null)
+
+                if (entity != null && _castStanceAgent?.AgentVisuals != null && _castStanceAgent.AgentVisuals.IsValid())
                 {
                     entity.RemoveAllParticleSystems();
-                    if (_castStanceAgent != null && _castStanceAgent.AgentVisuals != null)
-                    {
-                        _castStanceAgent.AgentVisuals.RemoveChildEntity(entity, 0);
-                    }
-                    else
-                    {
-                        entity.Remove(0);
-                    }
+                    _castStanceAgent.AgentVisuals.RemoveChildEntity(entity, 0);
                 }
             }
 
@@ -1081,10 +1136,30 @@ namespace SOTOR.AbilitySystem
                     SotorLog.Info($"TESTING: filled Winds of Magic to {SOTOR.Extensions.ExtendedInfoSystem.HeroExtendedInfo.TestingMaxWindsOverride} at battle start.");
                 }
 
-                if (SotorPerks.Improvision != null && hero.GetPerkValue(SotorPerks.Improvision) && hero.GetWindsOfMagic() < 25f)
+                float improvisionFloor = SotorPerkValues.ImprovisionWindsFloor;
+                if (SotorPerks.Improvision != null && hero.GetPerkValue(SotorPerks.Improvision) && hero.GetWindsOfMagic() < improvisionFloor)
                 {
-                    hero.SetWindsOfMagic(25f);
-                    SotorLog.Info("Improvision: floored Winds of Magic to 25 at battle start.");
+                    hero.SetWindsOfMagic(improvisionFloor);
+                    SotorLog.Info($"Improvision: floored Winds of Magic to {improvisionFloor:0.##} at battle start.");
+                }
+
+                try
+                {
+                    var worn = hero.BattleEquipment;
+                    var lines = new System.Collections.Generic.List<string>();
+                    for (var slot = TaleWorlds.Core.EquipmentIndex.WeaponItemBeginSlot; worn != null && slot < TaleWorlds.Core.EquipmentIndex.ArmorItemEndSlot; slot++)
+                    {
+                        var element = worn[slot];
+                        if (element.Item == null || !SOTOR.Items.SotorExtendedItemManager.HasTraits(element.Item)) continue;
+                        var names = System.Linq.Enumerable.Select(SOTOR.Items.SotorExtendedItemManager.GetTraitsOfItem(element.Item),
+                            t => new TaleWorlds.Localization.TextObject(t.ItemTraitName ?? t.ItemTraitStringId).ToString() + " (" + t.ItemTraitStringId + ")");
+                        lines.Add($"{element.Item.Name}: {string.Join(", ", names)}");
+                    }
+                    if (lines.Count > 0) SotorLog.Info($"Your enchantments this battle: {string.Join(" | ", lines)}.");
+                }
+                catch (System.Exception ex)
+                {
+                    SotorLog.Debug($"Your enchantments: could not be listed ({ex.GetType().Name}).");
                 }
 
                 if (SotorPerks.Catalyst != null && hero.GetPerkValue(SotorPerks.Catalyst))
@@ -1105,8 +1180,9 @@ namespace SOTOR.AbilitySystem
 
                     if (enchantedCount > 0)
                     {
-                        hero.AddWindsOfMagic(enchantedCount * 5f, allowOverMax: true);
-                        SotorLog.Info($"Catalyst: +{enchantedCount * 5} Winds at battle start ({enchantedCount} enchanted item(s)).");
+                        float catalystWinds = enchantedCount * SotorPerkValues.CatalystWindsPerItem;
+                        hero.AddWindsOfMagic(catalystWinds, allowOverMax: true);
+                        SotorLog.Info($"Catalyst: +{catalystWinds:0.##} Winds at battle start ({enchantedCount} enchanted item(s)).");
                     }
                 }
             }
@@ -1162,6 +1238,7 @@ namespace SOTOR.AbilitySystem
         private bool IsAbilityModeAvailableForMainAgent()
         {
             return !_battleResultReached
+                && !MainAgentHeld
                 && Agent.Main != null
                 && Agent.Main.IsActive()
                 && !ScreenManager.GetMouseVisibility()

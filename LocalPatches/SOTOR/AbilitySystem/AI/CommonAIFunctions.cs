@@ -28,6 +28,8 @@ namespace SOTOR.AbilitySystem.AI
         public Vec3 SelectedWorldPosition = Vec3.Zero;
         public TacticalPosition TacticalPosition;
 
+        public int FightCount;
+
         public float UtilityValue
         {
             get => ThreatValue;
@@ -386,6 +388,7 @@ namespace SOTOR.AbilitySystem.AI
         {
             _spotMemo.Clear();
             _spotMemoSweep = 0f;
+            SotorFightAI.Clear();
         }
 
         public static BlastSpot FindBestBlastSpot(Agent caster, Formation targetFormation, float blastRadius,

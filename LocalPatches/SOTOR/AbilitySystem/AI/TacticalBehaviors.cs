@@ -81,6 +81,20 @@ namespace SOTOR.AbilitySystem.AI
             }
 
             TickApproach();
+            if (_scripted)
+            {
+                _standing = false;
+            }
+            else
+            {
+                TickStandBack();
+            }
+        }
+
+        private bool CommandedByAI()
+        {
+            var formation = Agent?.Formation;
+            return formation == null || formation.IsAIControlled;
         }
 
         private void TickApproach()
@@ -90,6 +104,11 @@ namespace SOTOR.AbilitySystem.AI
                 var template = _castingBehavior?.AbilityTemplate;
                 if (template == null || !CommonAIStateFunctions.CanAgentMoveFreely(Agent))
                 {
+                    return;
+                }
+                if (!CommandedByAI())
+                {
+                    ReleaseScript();
                     return;
                 }
 
@@ -165,6 +184,104 @@ namespace SOTOR.AbilitySystem.AI
         public override void Terminate()
         {
             ReleaseScript();
+            ReleaseStand();
+        }
+
+        private const float StandBackNear = 18f;
+        private const float StandBackTo = 26f;
+        private const float StandBackHold = 34f;
+        private const float StandBackRecheck = 0.5f;
+
+        private bool _standing;
+        private bool _retreating;
+        private float _nextStandCheck;
+
+        private void TickStandBack()
+        {
+            try
+            {
+                float now = Mission.Current?.CurrentTime ?? 0f;
+                if (now < _nextStandCheck) return;
+                _nextStandCheck = now + StandBackRecheck;
+
+                if (!StandsBack())
+                {
+                    ReleaseStand();
+                    return;
+                }
+                Agent enemy = ClosestEnemy(StandBackHold, out float dist);
+                if (enemy == null)
+                {
+                    ReleaseStand();
+                    return;
+                }
+                if (dist < StandBackNear || (_retreating && dist < StandBackTo))
+                {
+                    var away = Agent.Position - enemy.Position;
+                    away.z = 0f;
+                    if (away.Length < 0.01f) away = -Agent.LookDirection;
+                    var target = Agent.Position + away.NormalizedCopy() * (StandBackTo - dist + 2f);
+                    var worldPos = new WorldPosition(Mission.Current.Scene, target);
+                    Agent.SetScriptedPosition(ref worldPos, false, (Agent.AIScriptedFrameFlags)0);
+                    if (!_retreating) SotorLog.Debug($"StandBack: {Agent.Name} falls back from {enemy.Name} ({dist:0}m).");
+                    _standing = true;
+                    _retreating = true;
+                    return;
+                }
+
+                if (!_standing || _retreating)
+                {
+                    var here = Agent.GetWorldPosition();
+                    Agent.SetScriptedPosition(ref here, false, (Agent.AIScriptedFrameFlags)0);
+                    _standing = true;
+                    _retreating = false;
+                }
+            }
+            catch (System.Exception ex)
+            {
+                SotorLog.Warn($"StandBack failed harmlessly: {ex.GetType().Name}: {ex.Message}");
+                ReleaseStand();
+            }
+        }
+
+        private bool StandsBack()
+        {
+            if (Agent == null || !Agent.IsActive() || Agent.IsMainAgent || Agent.Controller != AgentControllerType.AI) return false;
+            if (!CommandedByAI() || HasUsableRangedWeapon() || !CommonAIStateFunctions.CanAgentMoveFreely(Agent)) return false;
+            var mission = Mission.Current;
+            if (mission == null || mission.IsSiegeBattle || SotorNavalBridge.IsNavalMission(mission)) return false;
+
+            return mission.Mode == MissionMode.Battle;
+        }
+
+        private static readonly MBList<Agent> _enemyScratch = new MBList<Agent>();
+
+        private Agent ClosestEnemy(float radius, out float distance)
+        {
+            distance = float.MaxValue;
+            Agent best = null;
+            _enemyScratch.Clear();
+            var found = Mission.Current.GetNearbyEnemyAgents(Agent.Position.AsVec2, radius, Agent.Team, _enemyScratch);
+            if (found == null) return null;
+            foreach (var e in found)
+            {
+                if (e == null || !e.IsActive()) continue;
+                float d = e.Position.Distance(Agent.Position);
+                if (d < distance)
+                {
+                    distance = d;
+                    best = e;
+                }
+            }
+            return best;
+        }
+
+        private void ReleaseStand()
+        {
+            if (!_standing) return;
+            _standing = false;
+            _retreating = false;
+            if (!_scripted) Agent.DisableScriptedMovement();
         }
 
         public override void ApplyBehaviorParams()

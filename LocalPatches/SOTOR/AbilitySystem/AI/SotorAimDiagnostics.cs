@@ -14,6 +14,8 @@ namespace SOTOR.AbilitySystem.AI
         public static bool ForceEnabled = false;
         public static bool Enabled => ForceEnabled || SotorLog.MinLevel <= SotorLog.Level.Debug;
 
+        public static bool EnabledFor(Agent caster) => Enabled;
+
         private const float PickInterval = 5f;
         private const float LosInterval = 5f;
 
@@ -67,6 +69,8 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogCombatPosture(Agent agent, AbstractAgentCastingBehavior current)
         {
+
+            if (!Enabled) return;
             try
             {
                 if (agent == null || !agent.IsActive()) return;
@@ -135,7 +139,7 @@ namespace SOTOR.AbilitySystem.AI
         public static void LogTargetPick(Agent caster, AbilityTemplate template, string branch,
             Formation formation, Agent picked, Vec3 rawPos, Vec3 lead, Vec3 finalPos, string detail = null)
         {
-            if (!Enabled || caster == null) return;
+            if (caster == null || !EnabledFor(caster)) return;
             try
             {
                 if (!ShouldLog(_lastPick, _lastPickTime, caster.Index, $"{template?.StringID}|{branch}", PickInterval)) return;
@@ -151,7 +155,7 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogTargetPickMedian(Agent caster, AbilityTemplate template, Formation formation, Agent median)
         {
-            if (!Enabled || caster == null) return;
+            if (caster == null || !EnabledFor(caster)) return;
             try
             {
                 if (!ShouldLog(_lastPick, _lastPickTime, caster.Index, $"{template?.StringID}|median", PickInterval)) return;
@@ -167,7 +171,7 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogBehaviorRanking(Agent caster, List<IAgentBehavior> available, BehaviorOption winner)
         {
-            if (!Enabled || caster == null || available == null) return;
+            if (caster == null || !EnabledFor(caster) || available == null) return;
             try
             {
                 if (!ShouldLog(_lastRank, _lastRankTime, caster.Index, "rank", RankInterval)) return;
@@ -221,7 +225,7 @@ namespace SOTOR.AbilitySystem.AI
             Agent blocker, bool blockerIsEnemy, float blockerToTarget, float terrainDist, float rayLen,
             bool verdict, string reason)
         {
-            if (!Enabled || caster == null) return;
+            if (caster == null || !EnabledFor(caster)) return;
             try
             {
 
@@ -238,7 +242,7 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogCastGeometry(Agent caster, Ability ability, MatrixFrame frame)
         {
-            if (!Enabled || caster == null || ability == null) return;
+            if (caster == null || !EnabledFor(caster) || ability == null) return;
             try
             {
                 if (caster.IsPlayerControlled || caster.IsMainAgent) return;
@@ -332,7 +336,7 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogSeekerTarget(Agent caster, Ability ability, Agent seekerTarget)
         {
-            if (!Enabled || caster == null) return;
+            if (caster == null || !EnabledFor(caster)) return;
             try
             {
                 if (caster.IsPlayerControlled || caster.IsMainAgent) return;
@@ -351,7 +355,7 @@ namespace SOTOR.AbilitySystem.AI
 
         public static void LogImpact(Agent caster, Ability ability, Vec3 impactPos, Agent hitAgent, string kind)
         {
-            if (!Enabled || caster == null || ability == null) return;
+            if (caster == null || !EnabledFor(caster) || ability == null) return;
             try
             {
                 if (caster.IsPlayerControlled || caster.IsMainAgent) return;

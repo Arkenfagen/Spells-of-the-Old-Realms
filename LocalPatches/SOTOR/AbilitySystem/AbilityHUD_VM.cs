@@ -210,7 +210,10 @@ namespace SOTOR.AbilitySystem
             AbilityType = "(" + ability.Template.AbilityType + ")";
             IsSpell = ability.Template.AbilityType == SOTOR.AbilitySystem.AbilityType.Spell;
             SpriteName = ability.Template.SpriteName;
-            Name = ability.Template.Name;
+
+            Name = ability.StringID == SotorNecromanticChampionHelper.AbilityId && SotorChampionMissionLogic.CanPossess(Agent.Main)
+                ? SotorText.Rendered("sotor_champion_possess_name")
+                : ability.Template.Name;
             WindsCost = ability.Template.WindsOfMagicCost.ToString();
 
             var hero = Agent.Main?.GetHero();

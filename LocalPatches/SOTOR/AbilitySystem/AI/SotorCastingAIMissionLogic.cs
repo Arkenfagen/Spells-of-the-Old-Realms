@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using SOTOR.Extensions;
 using SOTOR.Extensions.ExtendedInfoSystem;
 using TaleWorlds.CampaignSystem;
@@ -14,8 +15,7 @@ namespace SOTOR.AbilitySystem.AI
         private bool IsActive()
         {
 
-            return (SotorSettings.EnableCompanionSpellcasters || SotorSettings.EnableRivalCasters)
-                && AbilityMissionModeHelper.IsBattleAbilityContext(Mission);
+            return AbilityMissionModeHelper.IsBattleAbilityContext(Mission);
         }
 
         public override void OnBehaviorInitialize()
@@ -52,7 +52,7 @@ namespace SOTOR.AbilitySystem.AI
                 agent.AddComponent(new WizardAIComponent(agent));
 
                 var component = agent.GetComponent<AbilityComponent>();
-                SotorLog.Info(
+                SotorLog.Debug(
                     $"CastingAI: wizard brain attached to '{agent.Name}' " +
                     $"(known={component?.KnownAbilitySystem.Count ?? 0}, mode={(int)Mission.Mode}).");
             }
@@ -73,12 +73,15 @@ namespace SOTOR.AbilitySystem.AI
                 return false;
             }
 
-            bool playerSide = IsPlayerSideAgent(agent);
-            if (playerSide && !SotorSettings.EnableCompanionSpellcasters) return false;
-            if (!playerSide && !SotorSettings.EnableRivalCasters) return false;
+            bool rogue = SotorRogueNecromancer.IsCaster(agent.Character) || SotorWitchHunterCasters.IsCaster(agent.Character);
+            bool playerSide = !rogue && IsPlayerSideAgent(agent);
+            if (!rogue && playerSide && !SotorSettings.EnableCompanionSpellcasters) return false;
+            if (!rogue && !playerSide && !SotorSettings.EnableRivalCasters) return false;
 
             var component = agent.GetComponent<AbilityComponent>();
-            return component != null && component.KnownAbilitySystem.Count > 0;
+
+            return component != null
+                && component.KnownAbilitySystem.Any(a => a != null && a.StringID != SotorArcaneConduitHelper.AbilityId);
         }
 
         private static bool IsPlayerSideAgent(Agent agent)

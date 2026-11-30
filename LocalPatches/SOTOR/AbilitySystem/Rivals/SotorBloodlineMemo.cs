@@ -40,6 +40,7 @@ namespace SOTOR.AbilitySystem.Rivals
 
         private static SotorGenotype Compute(Hero hero)
         {
+            if (SotorRivalOverrides.GenesPinnedCaster(hero)) return new SotorGenotype(true, true);
             if (SotorRivalSeeder.IsGeneticFounder(hero)) return SotorRivalSeeder.FounderGenotype(hero);
 
             var father = hero.Father;
@@ -58,8 +59,10 @@ namespace SOTOR.AbilitySystem.Rivals
         private static SotorGenotype LookupGenes(Hero parent)
         {
             if (parent == null) return new SotorGenotype(false, false);
-            return _genes.TryGetValue(parent.StringId, out var g)
-                ? g
+            if (_genes.TryGetValue(parent.StringId, out var g)) return g;
+
+            return SotorRivalOverrides.GenesPinnedCaster(parent)
+                ? new SotorGenotype(true, true)
                 : SotorRivalSeeder.FounderGenotype(parent);
         }
 

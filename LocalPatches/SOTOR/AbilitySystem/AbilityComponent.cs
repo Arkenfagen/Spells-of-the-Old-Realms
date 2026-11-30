@@ -52,9 +52,37 @@ namespace SOTOR.AbilitySystem
             }
 
             var heroKey = agent.GetHero()?.GetInfoKey() ?? "no-hero";
-            SotorLog.Info(
+            SotorLog.Debug(
                 $"AbilityComponent created. hero={heroKey} main={agent.IsMainAgent} known={_knownAbilitySystem.Count} current={CurrentAbility?.StringID ?? "none"}");
         }
+
+        public Ability AddKnown(string abilityId)
+        {
+            foreach (var known in _knownAbilitySystem)
+            {
+                if (known?.StringID == abilityId)
+                {
+                    CurrentAbility = known;
+                    return known;
+                }
+            }
+            var ability = AbilityFactory.CreateNew(abilityId, Agent);
+            if (ability == null) return null;
+            _knownAbilitySystem.Insert(0, ability);
+            CurrentAbility = ability;
+            SotorLog.Info($"AbilityComponent: {abilityId} added mid-mission (known={_knownAbilitySystem.Count}).");
+            return ability;
+        }
+
+        public bool RemoveKnown(string abilityId)
+        {
+            int removed = _knownAbilitySystem.RemoveAll(a => a?.StringID == abilityId);
+            if (removed == 0) return false;
+            if (CurrentAbility == null || !_knownAbilitySystem.Contains(CurrentAbility)) SelectAbility(0);
+            SotorLog.Info($"AbilityComponent: {abilityId} taken off mid-mission (known={_knownAbilitySystem.Count}).");
+            return true;
+        }
+
         public void SelectAbility(Ability ability)
         {
             if (_knownAbilitySystem.Contains(ability))

@@ -39,6 +39,13 @@ namespace SOTOR.AbilitySystem.Missions
                           + $"{Get(agent):0}. From here he fights with steel.");
         }
 
+        public static void Add(Agent agent, float amount)
+        {
+            if (agent == null || amount <= 0f || !_winds.ContainsKey(agent.Index)) return;
+            _winds[agent.Index] += amount;
+            _reportedDry.Remove(agent.Index);
+        }
+
         public static void Spend(Agent agent, float amount)
         {
             if (agent == null || !_winds.ContainsKey(agent.Index)) return;

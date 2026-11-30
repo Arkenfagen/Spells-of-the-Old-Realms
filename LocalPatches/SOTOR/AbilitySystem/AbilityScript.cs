@@ -468,6 +468,8 @@ namespace SOTOR.AbilitySystem
             return list;
         }
 
+        protected virtual float LifeDuration => _ability?.Template.Duration ?? 0f;
+
         private void UpdateLifeTime(float dt)
         {
             if (_abilityLife < 0f)
@@ -479,11 +481,14 @@ namespace SOTOR.AbilitySystem
                 _abilityLife += dt;
             }
 
-            if (_ability != null && _abilityLife > _ability.Template.Duration && !IsFading)
+            if (_ability != null && _abilityLife > LifeDuration && !IsFading)
             {
                 _lifeTimeExpired = true;
 
                 AI.SotorAimDiagnostics.LogImpact(CasterAgent, _ability, CurrentGlobalPosition, null, "EXPIRED, hit nothing");
+
+                if (_ability.StringID == SotorMythicPowers.BlastOfAgonyId)
+                    SotorLog.Debug($"Blast of Agony by '{CasterAgent?.Name}' died after {_abilityLife:0.0}s at {CurrentGlobalPosition}, hit nothing.");
             }
 
             float armTime = (_ability != null && _ability.Template.Piercing) ? 0.001f : _minArmingTimeForCollision;

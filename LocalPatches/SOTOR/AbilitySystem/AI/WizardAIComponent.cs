@@ -31,6 +31,26 @@ namespace SOTOR.AbilitySystem.AI
             }
         }
 
+        private SotorBossDuelTactics _duel;
+
+        private SotorLichFightTactics _lich;
+        private bool _lichChecked;
+
+        private SotorWitchHunterFightTactics _priest;
+        private bool _priestChecked;
+
+        private static bool InTruce(Team team)
+        {
+            var mission = Mission.Current;
+            if (mission == null || team == null) return false;
+            foreach (Team other in mission.Teams)
+            {
+                if (other == null || other == team || !other.IsValid || other.ActiveAgents.Count == 0) continue;
+                if (team.IsEnemyOf(other)) return false;
+            }
+            return true;
+        }
+
         public override void OnTick(float dt)
         {
             if (Agent.IsPaused)
@@ -38,10 +58,70 @@ namespace SOTOR.AbilitySystem.AI
                 return;
             }
 
-            _dtSinceLastOccasional += dt;
-            if (_dtSinceLastOccasional >= EvalInterval)
+            if (Agent.Team == null || !Agent.Team.IsValid || InTruce(Agent.Team))
             {
-                TickOccasionally();
+                if (CurrentCastingBehavior != null)
+                {
+                    CurrentCastingBehavior.Terminate();
+                    CurrentCastingBehavior.TacticalBehavior?.Terminate();
+                    CurrentCastingBehavior = null;
+                }
+                return;
+            }
+
+            if (!_priestChecked)
+            {
+                _priestChecked = true;
+                if (SotorWitchHunterFightTactics.IsHim(Agent)) _priest = new SotorWitchHunterFightTactics(Agent);
+            }
+            if (_priest != null)
+            {
+                TickPriest(dt);
+                return;
+            }
+
+            if (_duel == null) _duel = new SotorBossDuelTactics(Agent);
+            bool duel = _duel.Tick(out bool duelStarted);
+            if (duelStarted)
+            {
+                CurrentCastingBehavior?.Terminate();
+                CurrentCastingBehavior?.TacticalBehavior?.Terminate();
+                CurrentCastingBehavior = null;
+                _availableCastingBehaviors = null;
+                _dtSinceLastOccasional = SotorBossDuelTactics.DuelEvalInterval;
+            }
+
+            if (!_lichChecked)
+            {
+                _lichChecked = true;
+                if (SotorLichFightTactics.IsHim(Agent)) _lich = new SotorLichFightTactics(Agent);
+            }
+            bool lichFight = _lich != null && _lich.Tick();
+
+            _dtSinceLastOccasional += dt;
+            if (_dtSinceLastOccasional >= (duel ? SotorBossDuelTactics.DuelEvalInterval
+                    : lichFight ? _lich.EvalEvery : EvalInterval))
+            {
+                if (duel)
+                {
+
+                    _dtSinceLastOccasional = 0f;
+                    var picked = _duel.Pick(AvailableCastingBehaviors, CurrentCastingBehavior);
+                    if (picked != CurrentCastingBehavior) CurrentCastingBehavior?.Terminate();
+                    CurrentCastingBehavior = picked;
+                }
+                else if (lichFight)
+                {
+
+                    _dtSinceLastOccasional = 0f;
+                    CurrentCastingBehavior = DetermineBehavior(_lich.Filter(AvailableCastingBehaviors, CurrentCastingBehavior),
+                        CurrentCastingBehavior);
+                    _lich.NotePick(CurrentCastingBehavior);
+                }
+                else
+                {
+                    TickOccasionally();
+                }
             }
 
             var firingOrder = Agent?.Formation?.FiringOrder;
@@ -55,6 +135,28 @@ namespace SOTOR.AbilitySystem.AI
             SotorAimDiagnostics.LogCombatPosture(Agent, CurrentCastingBehavior);
 
             CurrentCastingBehavior?.TacticalBehavior?.Execute();
+            CurrentCastingBehavior?.Execute();
+        }
+
+        private void TickPriest(float dt)
+        {
+            if (!_priest.Tick())
+            {
+                if (CurrentCastingBehavior != null)
+                {
+                    CurrentCastingBehavior.Terminate();
+                    CurrentCastingBehavior = null;
+                }
+                return;
+            }
+            _dtSinceLastOccasional += dt;
+            if (_dtSinceLastOccasional >= SotorWitchHunterFightTactics.EvalEvery)
+            {
+                _dtSinceLastOccasional = 0f;
+                var picked = _priest.Pick(AvailableCastingBehaviors, CurrentCastingBehavior);
+                if (picked != CurrentCastingBehavior) CurrentCastingBehavior?.Terminate();
+                CurrentCastingBehavior = picked;
+            }
             CurrentCastingBehavior?.Execute();
         }
 
@@ -83,6 +185,7 @@ namespace SOTOR.AbilitySystem.AI
             foreach (var candidate in ranked)
             {
                 if (candidate?.Behavior is AbstractAgentCastingBehavior cast
+                    && candidate.Target != null && candidate.Target.UtilityValue > 0f
                     && cast.CanDeliverTo(candidate.Target))
                 {
                     option = candidate;
@@ -107,7 +210,8 @@ namespace SOTOR.AbilitySystem.AI
                     }
                 }
 
-                bool currentStillDeliverable = currentOption != null && current.CanDeliverTo(current.CurrentTarget);
+                bool currentStillDeliverable = currentOption != null && currentOption.Target.UtilityValue > 0f
+                                               && current.CanDeliverTo(current.CurrentTarget);
                 if (currentStillDeliverable
                     && option.Target.UtilityValue < currentOption.Target.UtilityValue + SwitchMargin)
                 {
